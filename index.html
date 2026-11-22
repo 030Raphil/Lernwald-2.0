@@ -1133,6 +1133,233 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 .w-pack { fill: #8a5a34; }
 .w-pack-flap { fill: #6e4527; }
 .w-strap { fill: none; stroke: #5a3a22; stroke-width: 0.5; }
+.chapel-wall { fill: color-mix(in srgb, #f3ede1 86%, var(--ground)); }
+.chapel-shade { fill: #3b3026; opacity: 0.12; }
+.chapel-step { fill: color-mix(in srgb, var(--stone) 80%, #ffffff); }
+.bell { fill: #c9a24a; }
+.cross { fill: none; stroke: color-mix(in srgb, #c9a24a 70%, var(--bark)); stroke-width: 0.8; stroke-linecap: round; }
+.tent { fill: color-mix(in srgb, #d9734a 88%, var(--ground)); }
+.tent-side { fill: color-mix(in srgb, #b45a39 88%, var(--ground)); }
+.tent-in { fill: #3a2a22; }
+.tent-flap { fill: color-mix(in srgb, #ef9a6c 88%, var(--ground)); }
+.obs-wall { fill: color-mix(in srgb, var(--stone) 70%, #e8e2d4); }
+.obs-dome { fill: color-mix(in srgb, #c7ced6 86%, var(--ground)); }
+.obs-dome-hi { fill: #ffffff; opacity: 0.45; }
+.obs-slit { fill: #1c2230; }
+.obs-seam { fill: none; stroke: color-mix(in srgb, #8a939c 80%, var(--ground)); stroke-width: 0.5; }
+.obs-scope { fill: none; stroke: #c9ced4; stroke-width: 1.8; stroke-linecap: round; }
+.obs-scope-end { fill: none; stroke: #8a939c; stroke-width: 2.4; stroke-linecap: round; }
+.obs-star { fill: #fff6c8; animation: twinkle 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.6); } 50% { opacity: 1; transform: scale(1.1); } }
+.lm-branch { fill: none; stroke: var(--bark); stroke-width: 5; stroke-linecap: round; }
+.lm-branch.thin { stroke: #5b9446; stroke-width: 0.8; }
+.lm-swing { animation: lm-swing 3.4s ease-in-out infinite alternate; transform-box: view-box; transform-origin: 0 0; }
+@keyframes lm-swing { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+.soil { fill: color-mix(in srgb, #6b4a33 80%, var(--ground)); }
+.soil-line { fill: none; stroke: #3e2a1d; stroke-width: 0.5; opacity: 0.35; }
+.veg-sprout { fill: none; stroke: #7fbf55; stroke-width: 0.8; stroke-linecap: round; }
+.veg-green { fill: #6fae4e; }
+.sunflower { fill: #f2c14e; }
+.sunflower-in { fill: #6b4a2a; }
+.picket { fill: color-mix(in srgb, #f1ece2 82%, var(--ground)); }
+.picket-rail { fill: none; stroke: color-mix(in srgb, #d8d0c0 82%, var(--ground)); stroke-width: 0.8; }
+.can { fill: #5e8aa0; }
+.can-line { fill: none; stroke: #5e8aa0; stroke-width: 0.8; stroke-linecap: round; }
+.menhir { fill: color-mix(in srgb, var(--stone) 78%, #6d6457); }
+.stone-glow { fill: #a8d8ff; opacity: 0; }
+.field:is([data-tod="evening"], [data-tod="night"]) .stone-glow { opacity: 0.22; animation: stone-glow 5s ease-in-out infinite; }
+@keyframes stone-glow { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.32; } }
+.caravan { fill: color-mix(in srgb, #3f7d6e 86%, var(--ground)); }
+.caravan-roof { fill: color-mix(in srgb, #a0522d 86%, var(--ground)); }
+.caravan-trim { fill: none; stroke: #e8c65a; stroke-width: 0.6; }
+.caravan-trim-dot { fill: #e8c65a; }
+.cw { fill: none; stroke: color-mix(in srgb, #a0522d 80%, #2b1a0e); stroke-width: 0.9; }
+.cw-spoke { fill: none; stroke: color-mix(in srgb, #a0522d 80%, #2b1a0e); stroke-width: 0.5; }
+.tit-body { fill: #f2c94c; }
+.tit-wing, .tit-tail { fill: #6f93b8; }
+.tit-head { fill: #3f6fa8; }
+.tit-cheek { fill: #ffffff; }
+.tit-beak { fill: #3b2a20; }
+.tit-hop { animation: tit-hop 4s ease-in-out infinite; }
+@keyframes tit-hop { 0%, 70%, 100% { transform: translateY(0); } 75% { transform: translateY(-1.6px); } 80% { transform: translateY(0); } 85% { transform: rotate(14deg); } 90% { transform: rotate(0); } }
+.pav-post { fill: color-mix(in srgb, #f3eee4 86%, var(--ground)); }
+.pav-post.back { fill: color-mix(in srgb, #d8d0c2 80%, var(--ground)); }
+.pav-rail { fill: none; stroke: color-mix(in srgb, #f3eee4 86%, var(--ground)); stroke-width: 0.7; }
+.pav-roof { fill: color-mix(in srgb, #4e7d74 86%, var(--ground)); }
+.pav-roof-line { fill: none; stroke: #2f514a; stroke-width: 0.5; opacity: 0.5; }
+.pav-trim { fill: color-mix(in srgb, #f3eee4 86%, var(--ground)); }
+.string-wire { fill: none; stroke: #3b3430; stroke-width: 0.3; }
+.string-bulb { fill: #f4ecd4; }
+.field:is([data-tod="evening"], [data-tod="night"]) .string-bulb { fill: #ffd27a; }
+.spring-water { fill: color-mix(in srgb, var(--water) 70%, #ffffff); }
+.spring-flow { fill: none; stroke: #ffffff; stroke-width: 0.7; stroke-dasharray: 2 3; stroke-linecap: round; opacity: 0.9; animation: rapid 0.7s linear infinite; }
+.icicle { fill: #e6f4fa; }
+.ginger { fill: color-mix(in srgb, #b87a45 90%, var(--ground)); }
+.ginger-roof { fill: color-mix(in srgb, #8a5532 90%, var(--ground)); }
+.icing { fill: #fbf7f0; }
+.icing-line { fill: none; stroke: #fbf7f0; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.icing-line.thin { stroke-width: 0.6; }
+.candy-r { fill: #e0463c; }
+.candy-g { fill: #5fae5a; }
+.candy-p { fill: #f08cb4; }
+.candy-stick { fill: none; stroke: #fbf7f0; stroke-width: 0.8; }
+.choc { fill: #5a3420; }
+.cane { fill: none; stroke: #fbf7f0; stroke-width: 1.5; stroke-linecap: round; }
+.cane-stripe { fill: none; stroke: #e0463c; stroke-width: 1.5; stroke-dasharray: 1 1; }
+.lm-leaf { fill: var(--t0); }
+.lm-leaf-d { fill: var(--t1); }
+.app[data-season="winter"] .lm-leaf-d { fill: var(--win-snow-b); }
+.hammock { fill: color-mix(in srgb, #d8513e 88%, var(--ground)); }
+.hammock-stripe { fill: none; stroke: #f2c14e; stroke-width: 0.7; }
+.hammock-sway { animation: hammock 4.6s ease-in-out infinite alternate; transform-box: view-box; transform-origin: 0 0; }
+@keyframes hammock { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+.book { fill: #3f6fa8; }
+.book-page { fill: none; stroke: #ffffff; stroke-width: 0.3; }
+.ruin { fill: color-mix(in srgb, var(--stone) 72%, #b5aa96); }
+.ruin-shade { fill: #2e2a26; opacity: 0.18; }
+.ruin-eye { fill: #ffd25e; }
+.chest { fill: color-mix(in srgb, var(--bark) 86%, #2b1a0e); }
+.chest-lid { fill: color-mix(in srgb, var(--bark) 66%, #2b1a0e); }
+.chest-band { fill: none; stroke: #c9a24a; stroke-width: 0.8; }
+.lm-gold { fill: #f2c94c; }
+.treasure-spark { fill: #fff6c8; animation: twinkle 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+/* ---------- opening the forest ---------- */
+.mtn-glow { fill: #ff9f8a; opacity: 0; mix-blend-mode: normal; pointer-events: none; }
+.mtn-glow.rock { fill: #ff8a5c; }
+#vista[data-tod="evening"] .mtn-glow { opacity: 0.42; }
+#vista[data-tod="evening"] .mtn-glow.rock { opacity: 0.14; }
+#vista.greet[data-tod="evening"] .mtn-glow { animation: alpenglow 3.6s ease-out both; }
+@keyframes alpenglow { from { opacity: 0; } }
+#vista.greet[data-tod="morning"] :is(.sun, .sun-glow) { animation: sunrise 3.4s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+@keyframes sunrise { from { transform: translateY(44px); opacity: 0.2; } }
+.field.greet:is([data-tod="evening"], [data-tod="night"]) .lamp-glow { transform-box: fill-box; transform-origin: center; animation: lamp-on 1.2s ease-out var(--ld, 0s) both; }
+.field.greet[data-tod="night"] .lamp-glow { animation: lamp-on 1.2s ease-out var(--ld, 0s) both, lamp-flicker 3.2s ease-in-out infinite; }
+.field.greet:is([data-tod="evening"], [data-tod="night"]) .lamp-glass { animation: glass-on 0.6s ease-out var(--ld, 0s) both; }
+@keyframes lamp-on { 0% { transform: scale(0); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+@keyframes glass-on { from { fill: color-mix(in srgb, #9a9578 70%, var(--ground)); } }
+.news { position: absolute; inset: 0; pointer-events: none; z-index: 4; transition: opacity 0.8s ease; }
+.news.out { opacity: 0; }
+.news-burst { position: absolute; width: 0; height: 0; }
+.news-burst b { position: absolute; left: -34px; top: -34px; width: 68px; height: 68px; border-radius: 50%; border: 2px solid #ffe7a0; box-shadow: 0 0 18px #ffe7a0; animation: news-ring 1.4s ease-out 2 both; }
+.news-burst i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; background: #fff3c4; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: news-ray 1.6s ease-out var(--d) 2 both; }
+@keyframes news-ring { from { transform: scale(0.2); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+@keyframes news-ray { 0% { transform: rotate(var(--a)) translateY(0) scale(0.4); opacity: 0; } 25% { opacity: 1; } 100% { transform: rotate(var(--a)) translateY(-52px) scale(1.2); opacity: 0; } }
+.news-note { position: absolute; max-width: 260px; padding: 8px 14px 9px; border-radius: 14px; background: var(--card, #fffdf6); color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.3; box-shadow: 0 6px 22px rgba(30, 40, 20, 0.22); animation: news-in 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.3) both; }
+.news-note span { display: block; font-size: 12px; font-weight: 600; color: var(--muted, #6b7a6b); margin-bottom: 1px; }
+@keyframes news-in { from { transform: translateY(8px) scale(0.92); opacity: 0; } }
+.visitor.greeter { bottom: 12px; left: 64%; width: 46px; height: 36px; }
+.visitor.greeter svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.visitor.greeter.go { display: block; animation: greeter 7.4s ease-in 0.9s both; }
+.visitor.greeter.go svg { animation: greeter-hop 0.34s ease-in-out 5.6s 6 alternate; }
+.visitor.greeter.hedgehog.go { animation-duration: 9s; }
+@keyframes greeter { 0% { opacity: 0; transform: translateX(-8px); } 8% { opacity: 1; transform: none; } 70% { transform: none; } 72% { transform: translate(2px, -3px); } 74% { transform: none; } 99% { opacity: 1; } 100% { opacity: 0; transform: translateX(240px); } }
+@keyframes greeter-hop { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { .visitor.greeter { display: none !important; } #vista.greet *, .field.greet * { animation-delay: 0s !important; } .news-burst { display: none; } }
+.field-sections .mist { opacity: var(--mist, 1); transition: opacity 0.4s linear; }
+.walkers.rest :is(.w-step, .w-bob) { animation: none; }
+.walkers .w-arm { transform-box: view-box; transform-origin: 0 0; }
+.walkers.wave .w-arm.m { animation: wave-m 1.8s ease-in-out both; }
+.walkers.wave .w-arm.p { animation: wave-p 1.8s ease-in-out 0.12s both; }
+@keyframes wave-m { 0%, 100% { transform: rotate(0); } 18%, 82% { transform: rotate(146deg); } 34%, 66% { transform: rotate(126deg); } 50% { transform: rotate(150deg); } }
+@keyframes wave-p { 0%, 100% { transform: rotate(0); } 18%, 82% { transform: rotate(-146deg); } 34%, 66% { transform: rotate(-126deg); } 50% { transform: rotate(-150deg); } }
+.w-hat-m { fill: #b8453a; }
+.w-hat-p { fill: #5d6e4c; }
+.w-hat-band { fill: #973428; }
+.w-hat-band.p { fill: #4a5a3a; }
+.w-pom { fill: #f4eee2; }
+.w-scarf-m { fill: #e3b552; }
+.w-scarf-p { fill: #c8453a; }
+.w-scarf-stripe { fill: none; stroke: #f4eee2; stroke-width: 0.5; }
+.w-straw { fill: #e6c983; }
+.w-ribbon { fill: #c25d47; }
+.w-ribbon.p { fill: #4a3a2c; }
+.w-shaft { fill: none; stroke: #3b3430; stroke-width: 0.6; stroke-linecap: round; }
+.w-umbrella { fill: #2f5d7c; }
+.w-umbrella-rib { fill: none; stroke: #1f4560; stroke-width: 0.45; }
+.print { fill: color-mix(in srgb, #8fa7b8 70%, var(--ground)); opacity: 0.55; }
+.field-sections .sway { animation: sway var(--sw, 6s) ease-in-out var(--sd, 0s) infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes sway { from { transform: rotate(-0.55deg); } to { transform: rotate(0.65deg); } }
+.gust { display: none; position: fixed; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
+.app[data-tab="forest"]:is([data-season="autumn"], [data-season="spring"]) .gust { display: block; }
+.gust i { position: absolute; left: 0; top: 30%; width: 9px; height: 5px; border-radius: 60% 0 60% 0; background: var(--aut-1, #d98a2b); opacity: 0; animation: gust 15s linear infinite; }
+.gust i:nth-child(2) { top: 42%; animation-delay: 0.4s; background: var(--aut-2, #c4552d); }
+.gust i:nth-child(3) { top: 24%; animation-delay: 0.9s; background: var(--aut-3, #e2b43b); width: 7px; }
+.gust i:nth-child(4) { top: 55%; animation-delay: 1.2s; }
+.gust i:nth-child(5) { top: 36%; animation-delay: 1.7s; background: var(--aut-2, #c4552d); width: 8px; }
+.gust i:nth-child(6) { top: 64%; animation-delay: 2.1s; background: var(--aut-3, #e2b43b); }
+.gust i:nth-child(7) { top: 48%; animation-delay: 2.6s; width: 6px; }
+.app[data-season="spring"] .gust i { background: #f6c9d6; border-radius: 50% 50% 50% 0; width: 6px; height: 5px; }
+@keyframes gust { 0% { opacity: 0; transform: translate(-30px, 0) rotate(0); } 2% { opacity: 0.95; } 9% { transform: translate(45vw, -40px) rotate(260deg); } 17% { opacity: 0.95; transform: translate(105vw, -10px) rotate(560deg); } 18%, 100% { opacity: 0; transform: translate(110vw, 0) rotate(600deg); } }
+.cloud-shadows { position: absolute; left: 6px; right: 6px; top: 0; bottom: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+.cloud-shadows i { position: absolute; left: 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(18, 38, 20, 0.15), rgba(18, 38, 20, 0.09) 55%, rgba(18, 38, 20, 0)); animation: cloud-shadow 100s linear infinite; will-change: transform; }
+@keyframes cloud-shadow { from { transform: translateX(-480px); } to { transform: translateX(560px); } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cloud-shadows i { opacity: 0.55; } }
+:root[data-theme="dark"] .cloud-shadows i { opacity: 0.55; }
+.mirror { opacity: 0.34; }
+.glitter { fill: #ffffff; animation: twinkle 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.glitter.moon { fill: #e8eef8; }
+#vista.greet .rainbow { animation: rainbow-in 3.5s ease-out both; }
+@keyframes rainbow-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .gust, .cloud-shadows { display: none !important; } .field-sections .sway, .glitter { animation: none; } }
+.wpk-black { fill: #26221f; }
+.wpk-white { fill: #f4f1ea; }
+.wpk-red { fill: #c8372d; }
+.wpk-beak { fill: #5b4c3c; }
+.wpk-knock { animation: knock 5s ease-in-out infinite; transform-box: fill-box; transform-origin: 70% 100%; }
+@keyframes knock { 0%, 72%, 100% { transform: rotate(0); } 74%, 78%, 82%, 86% { transform: rotate(-12deg); } 76%, 80%, 84%, 88% { transform: rotate(0); } }
+.nut { fill: #8a5a2e; }
+.dig { animation: dig 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes dig { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-9deg) translateY(0.6px); } }
+.df-body { fill: none; stroke: #2f7fa8; stroke-width: 0.8; stroke-linecap: round; }
+.df-head { fill: #2f7fa8; }
+.df-wing { fill: #eaf6ff; opacity: 0.75; }
+.dfly { animation: dfly 7s ease-in-out infinite; }
+@keyframes dfly { 0%, 100% { transform: translate(0, 0); } 18% { transform: translate(9px, -3px); } 30% { transform: translate(9px, -3px); } 46% { transform: translate(-6px, 2px); } 62% { transform: translate(-6px, 2px); } 78% { transform: translate(3px, -6px); } }
+.stork-body { fill: color-mix(in srgb, #ffffff 82%, var(--field-sky)); }
+.stork-wing { fill: color-mix(in srgb, #f6f3ec 82%, var(--field-sky)); }
+.stork-tip { fill: color-mix(in srgb, #1f1f1f 70%, var(--field-sky)); }
+.stork-neck { fill: none; stroke: color-mix(in srgb, #ffffff 82%, var(--field-sky)); stroke-width: 0.9; }
+.stork-beak { fill: #e0603c; }
+.stork-leg { fill: none; stroke: #e0603c; stroke-width: 0.4; }
+.storks { animation: storks 170s linear infinite; animation-delay: -40s; }
+@keyframes storks { from { transform: translate(-30px, 22px); } to { transform: translate(440px, 4px); } }
+.stork-flap { animation: stork-flap 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes stork-flap { 0%, 60%, 100% { transform: scaleY(1); } 80% { transform: scaleY(0.35); } }
+.breath { fill: #ffffff; opacity: 0; animation: breath 6s ease-out infinite; transform-box: fill-box; transform-origin: 0 50%; }
+@keyframes breath { 0%, 70% { opacity: 0; transform: translate(0, 0) scale(0.5); } 76% { opacity: 0.7; } 100% { opacity: 0; transform: translate(4px, -2px) scale(1.8); } }
+.sign-line { fill: none; stroke: #dfe6ff; stroke-width: 0.35; opacity: 0.28; }
+.star.sign { opacity: 0.95; }
+.albino { --animal: #f3efe6; --animal-light: #ffffff; --fox: #f3efe6; }
+.albino :is(.animal-shade, .fox-shade, .leg-shade) { fill: #d9d3c6; }
+.rare-moon { fill: #f4f1d8; opacity: 0.9; }
+.owl-sil { fill: #2b2622; }
+.owl-circle { animation: owl-circle 16s linear infinite; }
+@keyframes owl-circle { from { transform: rotate(0) translate(16px) rotate(0); } to { transform: rotate(360deg) translate(16px) rotate(-360deg); } }
+.rare-in { animation: rare-in 1.4s ease-out both; }
+@keyframes rare-in { from { opacity: 0; } }
+.rare-grid .find-tile.unknown .find-icon { filter: brightness(0); opacity: 0.16; }
+.rare-hint { margin: -4px 0 12px; color: var(--muted, #6b7a6b); font-size: 14px; line-height: 1.4; }
+.rare-count { font-size: 14px; font-weight: 600; color: var(--muted, #6b7a6b); margin-left: 6px; }
+.tapfx { pointer-events: none; }
+.rustle { animation: rustle 0.6s ease-in-out !important; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes rustle { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-1.6deg); } 45% { transform: rotate(1.4deg); } 70% { transform: rotate(-0.8deg); } }
+.leaf-fall { fill: var(--t0); animation: leaf-fall 2.2s ease-in both; }
+@keyframes leaf-fall { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 100% { transform: translate(var(--lx), 40px) rotate(220deg); opacity: 0; } }
+.splash-ring { fill: none; stroke: #ffffff; stroke-width: 0.8; animation: splash-ring 1.4s ease-out both; transform-box: fill-box; transform-origin: center; }
+.splash-ring.s2 { animation-delay: 0.25s; }
+@keyframes splash-ring { from { transform: scale(0.2); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
+.drop { fill: #ffffff; animation: drop 0.9s ease-out both; }
+@keyframes drop { 0% { transform: translate(0, 0); opacity: 1; } 50% { transform: translate(calc(var(--dx) * 0.6), -6px); } 100% { transform: translate(var(--dx), 1px); opacity: 0; } }
+.bell.ring { animation: bell-ring 0.5s ease-in-out 4; transform-box: fill-box; transform-origin: 50% 0; }
+@keyframes bell-ring { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(24deg); } 75% { transform: rotate(-24deg); } }
+.note { font-size: 7px; fill: color-mix(in srgb, var(--ink) 70%, transparent); animation: note 2.2s ease-out both; }
+.note.n2 { animation-delay: 0.3s; }
+@keyframes note { from { transform: translate(0, 0); opacity: 0; } 20% { opacity: 1; } to { transform: translate(4px, -16px); opacity: 0; } }
+.jump { animation: jump 0.6s cubic-bezier(0.3, 0.7, 0.4, 1) !important; }
+@keyframes jump { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-7px); } }
+.fly-up { animation: fly-up 2.4s ease-in both; }
+.fly-up .bird { stroke-width: 1.1; }
+@keyframes fly-up { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(60px, -60px) scale(0.6); opacity: 0; } }
 .lm-text { font-size: 3.6px; font-weight: 700; fill: color-mix(in srgb, var(--bark) 60%, #1a0f08); }
 .water-fill.iced { fill: var(--win-ice, #dceef5); }
 .moon-ref { fill: #f4f1d8; opacity: 0.7; }
@@ -1189,7 +1416,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 .walkers .w-bob { animation: w-bob 0.45s ease-in-out infinite alternate; }
 .walkers .w-bob.b { animation-delay: -0.2s; }
 @keyframes w-bob { from { transform: translateY(0); } to { transform: translateY(-0.5px); } }
-@media (prefers-reduced-motion: reduce) { .rapid-foam, .rapid-splash, .bee, .bat, .fairy-spark, .pond-frog { animation: none; } .walkers :is(.w-step, .w-bob), .flame, .spark, .bulb, .lamp-glow { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .wpk-knock, .dig, .dfly, .breath, .storks, .stork-flap, .owl-circle, .obs-star, .lm-swing, .stone-glow, .tit-hop, .spring-flow, .hammock-sway, .treasure-spark, .rapid-foam, .rapid-splash, .bee, .bat, .fairy-spark, .pond-frog { animation: none; } .walkers .w-arm, .walkers :is(.w-step, .w-bob), .flame, .spark, .bulb, .lamp-glow { animation: none; } }
 .vista { position: absolute; top: 8px; left: 6px; right: 6px; z-index: -1; pointer-events: none; }
 @media (max-width: 519px) { .vista { left: 0; right: 0; } }
 .vista-layer { position: absolute; top: 0; left: 0; width: 100%; height: auto; overflow: visible; will-change: transform; }
@@ -1614,7 +1841,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 @keyframes wingbeat { from { transform: scaleX(1); } to { transform: scaleX(0.3); } }
 .field .hop-frog { animation: frog-hop 8s ease-in-out infinite; animation-delay: var(--d, 0s); }
 @keyframes frog-hop { 0%, 82%, 100% { transform: translate(0, 0); } 86% { transform: translate(-3px, -7px); } 90% { transform: translate(-6px, 0); } 94% { transform: translate(-3px, -4px); } 97% { transform: translate(0, 0); } }
-.field-sections > svg:not(.live) :is(.rapid-foam, .rapid-splash, .bee, .bat, .fairy-spark, .pond-frog, .lamp-glow, .flame, .spark, .bulb, .w-step, .w-bob, .bf-wing, .hop-frog, .seq-spark, .smoke, .bob, .rock, .wheel-turn, .heron-head, .fish-jump, .fish-ring) { animation-play-state: paused; }
+.field-sections > svg:not(.live) :is(.wpk-knock, .dig, .dfly, .breath, .sway, .glitter, .obs-star, .lm-swing, .stone-glow, .tit-hop, .spring-flow, .hammock-sway, .treasure-spark, .rapid-foam, .rapid-splash, .bee, .bat, .fairy-spark, .pond-frog, .lamp-glow, .flame, .spark, .bulb, .w-step, .w-bob, .bf-wing, .hop-frog, .seq-spark, .smoke, .bob, .rock, .wheel-turn, .heron-head, .fish-jump, .fish-ring) { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .field :is(.bf-wing, .hop-frog) { animation: none; }
 }
@@ -2268,6 +2495,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="shooting-star" aria-hidden="true"></div>
       <div class="visitor hopper" aria-hidden="true"><svg id="hopperSvg" viewBox="-2 -2 44 34"></svg></div>
+      <div class="visitor greeter" aria-hidden="true"><svg id="greeterSvg" viewBox="-2 -2 44 34"></svg></div>
       <div class="visitor flutter" aria-hidden="true"><div class="vf-path"><svg viewBox="-8 -6 16 12">
         <path class="vf-wing l" d="M0 0C-3 -5 -7.5 -5 -7 -1.4C-6.6 1.2 -2.4 1 0 0ZM0 0.4C-3 1.2 -5.4 4.4 -3.2 5.2C-1.6 5.6 -0.4 2.6 0 0.4Z"/>
         <path class="vf-wing r" d="M0 0C3 -5 7.5 -5 7 -1.4C6.6 1.2 2.4 1 0 0ZM0 0.4C3 1.2 5.4 4.4 3.2 5.2C1.6 5.6 0.4 2.6 0 0.4Z"/>
@@ -2337,6 +2565,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       <div class="stats" id="forestStats"></div>
     </div>
     <div class="tip" id="forestTip" hidden></div>
+    <div class="gust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="field" id="field">
       <div class="vista" id="vista" aria-hidden="true"></div>
       <div id="fieldSvg" class="field-sections" role="img" aria-label="Dein Wald"></div>
@@ -2359,6 +2588,11 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       <h3 class="finds-title">Entdeckungen</h3>
       <ul class="finds" id="finds"></ul>
       <button class="btn finds-more" id="findsMore" type="button" hidden></button>
+    </div>
+    <div id="rareBlock" hidden>
+      <h3 class="finds-title">Seltene Sichtungen <span class="rare-count" id="rareCount"></span></h3>
+      <p class="rare-hint">Ganz selten zeigt sich vorne auf der Wiese etwas Besonderes. Tippe es an, dann kommt es ins Album.</p>
+      <ul class="finds-grid rare-grid" id="rareAlbum"></ul>
     </div>
     <p class="fine" id="syncNote" hidden></p>
   </section>
@@ -2539,7 +2773,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
   // document (kept with their account, so it follows them across devices), and
   // a copy stays in localStorage as a fallback.
   function emptyState() {
-    return { days: {}, golden: {}, session: null, updatedAt: 0 };
+    return { days: {}, golden: {}, session: null, rare: {}, updatedAt: 0 };
   }
 
   function normalize(s) {
@@ -2548,6 +2782,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       days: s.days && typeof s.days === 'object' ? s.days : {},
       golden: s.golden && typeof s.golden === 'object' ? s.golden : {},
       session: s.session && typeof s.session === 'object' ? s.session : null,
+      rare: s.rare && typeof s.rare === 'object' ? s.rare : {},
       updatedAt: Number(s.updatedAt) || 0,
     };
   }
@@ -2645,6 +2880,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     for (const k of Object.keys(state.golden)) {
       if (!merged.golden[k]) merged.golden[k] = state.golden[k];
     }
+    merged.rare = Object.assign({}, merged.rare || {}, state.rare || {});
     state = merged;
     writeLocal();
     updateUI();
@@ -4974,7 +5210,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
   function lampMarkup(x, y, sd) {
     const lx = x;
     const ly = y - 14.5;
-    return `<g class="lamp"><ellipse class="lamp-pool" cx="${r1(x - sd * 7)}" cy="${r1(y + 1)}" rx="22" ry="6"/>` +
+    return `<g class="lamp" style="--ld:${y < 1200 ? r1(0.3 + y / 420) : 0.2}s"><ellipse class="lamp-pool" cx="${r1(x - sd * 7)}" cy="${r1(y + 1)}" rx="22" ry="6"/>` +
       `<ellipse class="ground" cx="${r1(x + 1.2)}" cy="${r1(y + 0.4)}" rx="2.4" ry="0.8"/>` +
       `<path class="lamp-post" d="M${r1(x - 0.8)} ${r1(y)}V${r1(y - 12)}H${r1(x + 0.8)}V${r1(y)}Z"/>` +
       `<circle class="lamp-glow" cx="${r1(lx)}" cy="${r1(ly)}" r="20"/>` +
@@ -4985,10 +5221,21 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
   }
 
   // ---------- landmarks ----------
-  const LANDMARKS = ['baumhaus', 'teich', 'rast', 'feenring', 'turm', 'brunnen', 'hoehle', 'holz', 'bienen'];
-  const LANDMARK_SIZE = { baumhaus: [40, 128], teich: [46, 24], rast: [36, 31], feenring: [24, 14], turm: [17, 96], brunnen: [13, 32], hoehle: [34, 42], holz: [28, 24], bienen: [26, 24] };
-  const LANDMARK_BY_PATH = ['rast', 'turm', 'brunnen'];
-  const LANDMARK_NAME = { baumhaus: 'Baumhaus', teich: 'Waldteich', rast: 'Rastplatz', feenring: 'Feenring', turm: 'Aussichtsturm', brunnen: 'Ziehbrunnen', hoehle: 'Felsenhöhle', holz: 'Holzfällerplatz', bienen: 'Bienenstöcke' };
+  // The order is fixed: what has been built keeps its place, new kinds only go at the end.
+  const LANDMARKS = ['baumhaus', 'teich', 'rast', 'feenring', 'turm', 'brunnen', 'hoehle', 'holz', 'bienen',
+    'kapelle', 'zelt', 'sternwarte', 'schaukel', 'garten', 'hochsitz', 'steinkreis', 'wagen', 'vogelhaus', 'pavillon', 'quelle', 'hexenhaus', 'haengematte', 'ruine', 'schatz'];
+  const LANDMARK_SIZE = { baumhaus: [40, 128], teich: [46, 24], rast: [36, 31], feenring: [24, 14], turm: [17, 96], brunnen: [13, 32], hoehle: [34, 42], holz: [28, 24], bienen: [26, 24],
+    kapelle: [14, 42], zelt: [24, 22], sternwarte: [14, 40], schaukel: [40, 128], garten: [28, 18], hochsitz: [11, 44], steinkreis: [26, 22], wagen: [22, 30], vogelhaus: [8, 32],
+    pavillon: [22, 40], quelle: [24, 28], hexenhaus: [20, 32], haengematte: [30, 46], ruine: [32, 48], schatz: [14, 14] };
+  // Drawn larger than they are laid out, so a chapel stands well above a fox and a deer.
+  const LANDMARK_SCALE = { baumhaus: 1.22, schaukel: 1.22, teich: 1.2, rast: 1.5, feenring: 1.3, turm: 1.3, brunnen: 1.5, hoehle: 1.45, holz: 1.4, bienen: 1.4,
+    kapelle: 1.6, zelt: 1.55, sternwarte: 1.6, garten: 1.3, hochsitz: 1.5, steinkreis: 1.4, wagen: 1.5, vogelhaus: 1.4, pavillon: 1.5, quelle: 1.4, hexenhaus: 1.55,
+    haengematte: 1.4, ruine: 1.4, schatz: 1.3 };
+  const LANDMARK_BY_PATH = ['rast', 'turm', 'brunnen', 'kapelle', 'vogelhaus'];
+  const LANDMARK_TREE = ['baumhaus', 'schaukel'];
+  const LANDMARK_NAME = { baumhaus: 'Baumhaus', teich: 'Waldteich', rast: 'Rastplatz', feenring: 'Feenring', turm: 'Aussichtsturm', brunnen: 'Ziehbrunnen', hoehle: 'Felsenhöhle', holz: 'Holzfällerplatz', bienen: 'Bienenstöcke',
+    kapelle: 'Waldkapelle', zelt: 'Zeltplatz', sternwarte: 'Sternwarte', schaukel: 'Baumschaukel', garten: 'Gemüsegarten', hochsitz: 'Hochsitz', steinkreis: 'Steinkreis', wagen: 'Bauwagen', vogelhaus: 'Vogelhäuschen',
+    pavillon: 'Pavillon', quelle: 'Waldquelle', hexenhaus: 'Knusperhäuschen', haengematte: 'Hängematte', ruine: 'Burgruine', schatz: 'Schatzkiste' };
   function landmarkKind(n) {
     return LANDMARKS[(n - 1 - Math.floor(n / 5)) % LANDMARKS.length];
   }
@@ -5028,7 +5275,8 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
         `<path class="hut-jetty" d="M20 -1L30 -1L27 -10L19 -10Z"/><path class="hut-jetty-line" d="M19.6 -7.4H27.8M20 -4.6H28.8"/>` +
         `<path class="hut-post" d="M19.4 -1v3M29.4 -1v3"/>` +
         `<path class="reed" d="${reeds}"/><path class="cattail" d="${tails}"/>` +
-        (tod === 'morning' ? `<ellipse class="pond-mist" cx="0" cy="-10" rx="44" ry="6"/>` : '');
+        (tod === 'morning' ? `<ellipse class="pond-mist" cx="0" cy="-10" rx="44" ry="6"/>` : '') +
+        (season === 'summer' && tod !== 'night' ? dragonflyMarkup(-8, -18, 0) + dragonflyMarkup(10, -22, 1.6) : '');
     } else if (k === 'rast') {
       b = `<ellipse class="ground" cx="1" cy="0.5" rx="24" ry="2.6"/>` +
         // signpost
@@ -5076,7 +5324,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
         `<path class="rope" d="M74 ${r1(py + 2)}L72 214M80 ${r1(py + 2)}L78 214"/>` +
         Array.from({ length: Math.floor((214 - py) / 9) }, (_, i) => { const yy = py + 8 + i * 9; const t = (yy - py) / (214 - py); return `M${r1(74 - 2 * t)} ${r1(yy)}H${r1(80 - 2 * t)}`; }).map((d) => `<path class="ladder" d="${d}"/>`).join('');
       // The house sits in the crown: the leaves above it are drawn again on top.
-      return `<g class="pick lm baumhaus" data-info="l|baumhaus|${it.hours}" transform="translate(${r1(x - 100 * 0.64)} ${r1(y - 214 * 0.64)}) scale(0.64)">` +
+      return `<g class="pick lm baumhaus" data-info="l|baumhaus|${it.hours}" transform="translate(${r1(x - 100 * 0.78)} ${r1(y - 214 * 0.78)}) scale(0.78)">` +
         `<title>Baumhaus</title>${tree}${house}</g>`;
     } else if (k === 'feenring') {
       let ring = '';
@@ -5129,6 +5377,215 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
         `<path class="axe-handle" d="M17.6 -6.4L21 -15"/><path class="axe-head" d="M19.6 -14.4L23.6 -13L22.4 -10.6L19.4 -11.8Z"/>` +
         `<path class="chips" d="${oval(8, -0.6, 1, 0.4)}${oval(25, -0.4, 1.1, 0.4)}${oval(11, 0.6, 0.8, 0.3)}${oval(27, 0.8, 0.9, 0.35)}"/>` +
         (winter ? `<path class="snow" d="M-17.6 -16Q-6 -19 4.6 -16L4 -14.6Q-6 -16.6 -17 -14.6Z"/>` : '');
+    } else if (k === 'schaukel') {
+      const tree = buildBroadleaf(420, it.key + '#schaukel' + it.hours, false);
+      const top = Number((/data-top="([-\d.]+)"/.exec(tree) || [0, 20])[1]) + 18;
+      const by = Math.min(150, top + (214 - top) * 0.6);
+      const len = r1(192 - by);
+      const swing = `<path class="lm-branch" d="M101 ${r1(by + 10)}Q124 ${r1(by + 2)} 150 ${r1(by - 6)}"/>` +
+        `<g transform="translate(136 ${r1(by + 1)})"><g class="lm-swing"><path class="ladder" d="M-7 0V${len}M7 0V${len}"/>` +
+        `<path class="wood" d="M-9.6 ${len}H9.6V${r1(+len + 3)}H-9.6Z"/></g></g>`;
+      return `<g class="pick lm schaukel" data-info="l|schaukel|${it.hours}" transform="translate(${r1(x - 100 * 0.78)} ${r1(y - 214 * 0.78)}) scale(0.78)">` +
+        `<title>Baumschaukel</title>${tree}${swing}</g>`;
+    } else if (k === 'kapelle') {
+      b = `<ellipse class="ground" cx="1" cy="0.5" rx="16" ry="2.4"/>` +
+        `<path class="chapel-wall" d="M-9 0V-16H9V0ZM-9.4 -14.6L0 -24.4L9.4 -14.6Z"/>` +
+        `<path class="chapel-shade" d="${L > 0 ? 'M4.6 0V-16H9V0Z' : 'M-9 0V-16H-4.6V0Z'}"/>` +
+        `<path class="chapel-wall" d="M-2.2 -23.6V-31H2.2V-23.6Z"/><path class="hut-door" d="M-1.2 -26V-28.8A1.2 1.2 0 0 1 1.2 -28.8V-26Z"/>` +
+        `<path class="bell" d="M-0.9 -26.1Q-0.9 -28.2 0 -28.2Q0.9 -28.2 0.9 -26.1Z"/>` +
+        `<path class="hut-roof" d="M-11.6 -14.4L0 -26.6L11.6 -14.4L10 -13.8L0 -24.4L-10 -13.8Z"/>` +
+        `<path class="hut-roof" d="M-3.2 -30.6L0 -36.2L3.2 -30.6Z"/><path class="cross" d="M0 -36V-40.6M-1.5 -39.2H1.5"/>` +
+        `<circle class="hut-glow" cx="0" cy="-11" r="13"/><circle class="hut-window" cx="0" cy="-18.4" r="1.8"/><path class="hut-frame" d="M0 -20.2V-16.6M-1.8 -18.4H1.8"/>` +
+        `<path class="hut-window" d="M-6.8 -8.4V-12A1.2 1.2 0 0 1 -4.4 -12V-8.4ZM4.4 -8.4V-12A1.2 1.2 0 0 1 6.8 -12V-8.4Z"/>` +
+        `<path class="hut-door" d="M-2.6 0V-5.6A2.6 2.6 0 0 1 2.6 -5.6V0Z"/><path class="chapel-step" d="M-4.2 -0.4H4.2V1H-4.2Z"/>` +
+        (winter ? `<path class="snow" d="M-12 -14.4L0 -27L12 -14.4L10.8 -14.6L0 -25.4L-10.8 -14.6ZM-3.4 -30.6L0 -36.6L3.4 -30.6L2.6 -31L0 -35.4L-2.6 -31Z"/>`
+          : warm ? `<circle class="flower" cx="-7.4" cy="-0.8" r="1.1"/><circle class="flower alt" cx="-5.6" cy="-0.4" r="1"/><circle class="flower" cx="6.2" cy="-0.6" r="1.1"/><circle class="flower alt" cx="8" cy="-0.9" r="1"/>` : '');
+    } else if (k === 'zelt') {
+      b = `<ellipse class="ground" cx="2" cy="0.5" rx="24" ry="2.6"/>` +
+        `<path class="tent-side" d="M0 -16L10 -19.4L22 -3L12 0Z"/>` +
+        `<path class="tent" d="M-12 0L0 -16L12 0Z"/><path class="tent-in" d="M-4.6 0L0 -11.8L4.6 0Z"/><path class="tent-flap" d="M0 -11.8L4.6 0L7.8 -0.4Z"/>` +
+        `<path class="rope" d="M0 -16L-16 0.8M10 -19.4L24 -3.6M22 -3L25 -1.4"/><path class="lamp-post" d="M-16.4 0.4h1.2v1h-1.2ZM24.2 -2.6h1v1h-1Z"/>` +
+        `<path class="lamp-post" d="M-21.4 0V-10.6H-20.6V0ZM-21.4 -10.6H-18V-10H-21.4Z"/>` +
+        `<circle class="lamp-glow" cx="-18.4" cy="-8" r="11"/><path class="lamp-glass" d="M-19.4 -9.6H-17.4V-6.4H-19.4Z"/>` +
+        `<path class="wood" d="M9 -0.4Q9 -3.4 12 -3.4H19Q20.4 -1.8 19 0Z"/><ellipse class="log-end" cx="19.2" cy="-1.7" rx="1.2" ry="1.7"/>` +
+        (winter ? `<path class="snow" d="M-1.2 -15.4L0 -16.8L10 -20L11.4 -18.6L1 -15.2Z"/>` : '');
+    } else if (k === 'sternwarte') {
+      const open = tod === 'night' || tod === 'evening';
+      let stars = '';
+      if (open) for (const [sx, sy, d] of [[-9, -40, 0], [5, -44, 1.3], [12, -36, 2.4]]) stars += `<path class="obs-star" style="animation-delay:-${d}s" d="M${sx} ${sy - 1.8}L${sx + 0.5} ${sy - 0.5}L${sx + 1.8} ${sy}L${sx + 0.5} ${sy + 0.5}L${sx} ${sy + 1.8}L${sx - 0.5} ${sy + 0.5}L${sx - 1.8} ${sy}L${sx - 0.5} ${sy - 0.5}Z"/>`;
+      b = `<ellipse class="ground" cx="1" cy="0.5" rx="15" ry="2.4"/>` +
+        `<path class="obs-wall" d="M-10 0V-18H10V0Z"/><path class="chapel-shade" d="${L > 0 ? 'M5 0V-18H10V0Z' : 'M-10 0V-18H-5V0Z'}"/>` +
+        `<path class="mill-joint" d="M-10 -6H10M-10 -12H10M-5 0V-6M4 0V-6M-1 -6V-12M6 -6V-12M-7 -12V-18M2 -12V-18"/>` +
+        `<path class="hut-door" d="M-2.6 0V-6A2.6 2.6 0 0 1 2.6 -6V0Z"/><circle class="hut-glow" cx="6" cy="-10" r="9"/><path class="hut-window" d="M5 -13H7.4V-9H5Z"/>` +
+        `<path class="obs-dome" d="M-11 -17.6A11 10 0 0 1 11 -17.6Z"/><path class="obs-dome-hi" d="M-8.4 -20.4A9 8.6 0 0 1 -1.6 -26.6Q-6.4 -24.4 -6.8 -18.4Z"/>` +
+        (open ? `<path class="obs-slit" d="M-1.8 -27.4H1.8L2.6 -17.8H-2.6Z"/><path class="obs-scope" d="M0.2 -21L8.4 -28.8"/><path class="obs-scope-end" d="M7.2 -29.8L9.6 -27.6"/>` : `<path class="obs-seam" d="M-1.6 -27.4V-17.8M1.6 -27.4V-17.8"/>`) +
+        `<path class="bridge-side" d="M-11.6 -18.4H11.6V-16.8H-11.6Z"/>` +
+        (winter ? `<path class="snow" d="M-8.4 -22.6A10.6 9.6 0 0 1 8.4 -22.6Q0 -20.6 -8.4 -22.6Z"/>` : '') + stars;
+    } else if (k === 'garten') {
+      let plants = '';
+      let pumpkins = '';
+      for (let r = 0; r < 3; r++) {
+        for (let i = 0; i < 7; i++) {
+          const px = r1(-18.6 + i * 5.6 + (r % 2) * 2.6);
+          const py = r1(-10.4 + r * 2.8);
+          if (season === 'spring') plants += `M${px} ${py}v-2.6M${px} ${r1(py - 1.4)}l-1.3 -0.9M${px} ${r1(py - 1.4)}l1.3 -0.9`;
+          else if (season === 'summer') plants += oval(px, py - 1.2, 1.7, 1.4);
+          else if (season === 'autumn' && r === 1 && i % 2 === 0) pumpkins += oval(px, py - 1, 2, 1.5);
+        }
+      }
+      let pickets = '';
+      for (let px = -26; px <= 26; px += 3.7) pickets += `M${r1(px - 1)} 0V-6L${r1(px)} -7.2L${r1(px + 1)} -6V0Z`;
+      b = `<ellipse class="ground" cx="1" cy="0.5" rx="28" ry="2.4"/>` +
+        `<path class="soil" d="M-24 -3Q-25.6 -11 -20 -13.2H20Q25.6 -11 24 -3Z"/><path class="soil-line" d="M-21 -10.4H21M-22 -7.6H22M-23 -4.8H23"/>` +
+        (season === 'spring' ? `<path class="veg-sprout" d="${plants}"/>` : season === 'summer' ? `<path class="veg-green" d="${plants}"/>` : '') +
+        (pumpkins ? `<path class="pk" d="${pumpkins}"/>` : '') +
+        (season === 'summer' ? `<path class="lm-branch thin" d="M-23 -5V-20"/><path class="veg-green" d="${oval(-24.4, -14, 2, 0.9)}${oval(-21.6, -11, 2, 0.9)}"/><circle class="sunflower" cx="-23" cy="-21" r="2.6"/><circle class="sunflower-in" cx="-23" cy="-21" r="1.2"/>` : '') +
+        (winter ? `<path class="snow" d="M-24 -4Q-21 -13.6 0 -13.2Q21 -13.6 24 -4Z"/>` : '') +
+        `<path class="picket" d="${pickets}"/><path class="picket-rail" d="M-27 -2.2H27M-27 -5H27"/>` +
+        `<path class="can" d="M21 0V-4.6H25.6V0Z"/><path class="can-line" d="M25.6 -3.6L28.4 -6.2M21.6 -4.6Q23.3 -7.6 25 -4.6"/>`;
+    } else if (k === 'hochsitz') {
+      let rungs = '';
+      for (let yy = -4; yy > -28; yy -= 4) { const t = -yy / 28; rungs += `M${r1(-3.4 + t * 0.8)} ${yy}H${r1(3.4 - t * 0.8)}`; }
+      b = `<ellipse class="ground" cx="1" cy="0.5" rx="12" ry="2.2"/>` +
+        `<path class="tower-leg" d="M-9 0L-6 -28H-4.8L-7.6 0ZM9 0L6 -28H4.8L7.6 0Z"/>` +
+        `<path class="tower-brace" d="M-8.4 -4L6.4 -22M8.4 -4L-6.4 -22M-8.6 -4H8.6"/>` +
+        `<path class="bridge-deck" d="M-8.8 -28H8.8V-26.6H-8.8Z"/>` +
+        `<path class="hut-wall" d="M-7 -38V-28H7V-38Z"/><path class="hut-plank" d="M-7 -31.4H7M-7 -34.8H7"/>` +
+        `<path class="hut-window" d="M-5 -36.6H5V-34H-5Z"/>` +
+        `<path class="hut-roof" d="M-9 -37.4L9 -40V-41.8L-9 -39.2Z"/>` +
+        `<path class="tower-rail" d="M-3.4 0L-2.6 -28M3.4 0L2.6 -28${rungs}"/>` +
+        (winter ? `<path class="snow" d="M-9.2 -39.2L9 -41.8L9 -42.8L-9.2 -40.2Z"/>` : '');
+    } else if (k === 'steinkreis') {
+      const stones = [];
+      for (let i = 0; i < 9; i++) {
+        const a = (i / 9) * Math.PI * 2 + 0.35;
+        const sy = Math.sin(a) * 5.4 - 6;
+        const depth = 0.8 + (sy + 11.4) / 10.8 * 0.25;
+        stones.push({ sx: Math.cos(a) * 22, sy, h: (11 + rnd() * 6) * depth, w: (2.8 + rnd() * 1.2) * depth });
+      }
+      stones.sort((p, q) => p.sy - q.sy);
+      let back = '';
+      let front = '';
+      for (const st of stones) {
+        const { sx, sy, h, w } = st;
+        // Rough, angular standing stones with a slanted top.
+        const tl = sy - h * (0.84 + rnd() * 0.12);
+        const tr = sy - h * (0.7 + rnd() * 0.2);
+        const d = `M${r1(sx - w)} ${r1(sy)}L${r1(sx - w * 0.86)} ${r1(tl + 1.2)}L${r1(sx - w * 0.3)} ${r1(sy - h)}L${r1(sx + w * 0.8)} ${r1(tr)}L${r1(sx + w)} ${r1(sy)}Z`;
+        const sh = L > 0 ? `M${r1(sx + w * 0.2)} ${r1(sy)}L${r1(sx + w * 0.25)} ${r1((sy - h + tr) / 2)}L${r1(sx + w * 0.8)} ${r1(tr)}L${r1(sx + w)} ${r1(sy)}Z`
+          : `M${r1(sx - w)} ${r1(sy)}L${r1(sx - w * 0.86)} ${r1(tl + 1.2)}L${r1(sx - w * 0.3)} ${r1(sy - h)}L${r1(sx - w * 0.2)} ${r1(sy)}Z`;
+        const one = `<path class="menhir" d="${d}"/><path class="boulder-shade" d="${sh}"/>` +
+          (winter ? `<path class="snow" d="M${r1(sx - w * 0.86)} ${r1(tl + 1.2)}L${r1(sx - w * 0.3)} ${r1(sy - h)}L${r1(sx + w * 0.8)} ${r1(tr)}L${r1(sx + w * 0.7)} ${r1(tr + 1)}L${r1(sx - w * 0.3)} ${r1(sy - h + 1)}Z"/>` : '');
+        if (sy < -6) back += one; else front += one;
+      }
+      b = `<ellipse class="ground" cx="1" cy="0.5" rx="26" ry="3"/><ellipse class="fairy-grass" cx="0" cy="-6" rx="22" ry="6"/><ellipse class="stone-glow" cx="0" cy="-7" rx="20" ry="6.4"/>` +
+        back + `<path class="menhir" d="M-6 -5.2H6L5 -7.6H-5Z"/><path class="boulder-hi" d="M-5 -7.6H5L4.6 -7H-4.6Z"/>` + front;
+    } else if (k === 'wagen') {
+      const cw = (cx) => `<circle class="cw" cx="${cx}" cy="-3.8" r="3.6"/><path class="cw-spoke" d="M${cx - 3.4} -3.8H${cx + 3.4}M${cx} -7.2V-0.4M${r1(cx - 2.4)} -6.2L${r1(cx + 2.4)} -1.4M${r1(cx + 2.4)} -6.2L${r1(cx - 2.4)} -1.4"/>`;
+      b = `<ellipse class="ground" cx="1" cy="0.5" rx="22" ry="2.6"/>` +
+        `<path class="wood" d="M14 -5L21 -1.4L20.4 -0.6L13.6 -4.2Z"/>` +
+        `<path class="hut-chimney" d="M-10.6 -21V-28H-8V-23Z"/><circle class="smoke" cx="-9.3" cy="-29.4" r="1.4"/><circle class="smoke" style="animation-delay:-2.4s" cx="-9.3" cy="-29.4" r="1.2"/>` +
+        `<path class="caravan" d="M-16 -6V-20H14V-6Z"/>` +
+        `<path class="caravan-roof" d="M-17.6 -19.2Q-1 -28.6 15.6 -19.2Z"/>` +
+        `<path class="caravan-trim" d="M-16 -8H14M-16 -18.8H14"/>` +
+        `<circle class="hut-glow" cx="-8.5" cy="-13.5" r="11"/><path class="hut-window" d="M-12.4 -16.4H-4.6V-10.8H-12.4Z"/><path class="hut-frame" d="M-8.5 -16.4V-10.8M-12.4 -13.6H-4.6"/>` +
+        (warm ? `<path class="wood" d="M-13 -10.6H-4V-9.2H-13Z"/><circle class="flower" cx="-11.4" cy="-11.2" r="1"/><circle class="flower alt" cx="-8.6" cy="-11.4" r="1"/><circle class="flower" cx="-5.8" cy="-11.2" r="1"/>` : '') +
+        `<path class="hut-door" d="M3 -6V-16.6H9V-6Z"/><circle class="caravan-trim-dot" cx="7.8" cy="-11" r="0.5"/>` +
+        `<path class="wood" d="M2.6 -4.8H9.4V-3.8H2.6ZM3.2 -2.2H8.8V-1.2H3.2Z"/>` +
+        `<path class="hut-floor" d="M-17 -6H15V-4.8H-17Z"/>` + cw(-11) + cw(-1.6) +
+        (winter ? `<path class="snow" d="M-17.8 -19.2Q-1 -29.2 15.8 -19.2L14.8 -19.4Q-1 -27.2 -16.8 -19.4Z"/>` : '');
+    } else if (k === 'vogelhaus') {
+      const tit = (tx, ty, dir, d) => `<g transform="translate(${tx} ${ty}) scale(${dir} 1)"><g class="tit-hop" style="animation-delay:-${d}s">` +
+        `<path class="tit-tail" d="M-1.4 -1.2L-3.4 -0.4L-1.2 -0.5Z"/><ellipse class="tit-body" cx="0" cy="-1.3" rx="1.8" ry="1.3"/>` +
+        `<path class="tit-wing" d="M-1.7 -1.7Q-0.2 -2.3 0.7 -0.9Q-0.6 -0.4 -1.7 -1.7Z"/><circle class="tit-head" cx="1.4" cy="-2.6" r="1"/>` +
+        `<circle class="tit-cheek" cx="1.7" cy="-2.4" r="0.45"/><path class="tit-beak" d="M2.3 -2.7l0.8 0.25l-0.8 0.25Z"/></g></g>`;
+      b = `<ellipse class="ground" cx="0.6" cy="0.4" rx="8" ry="1.8"/>` +
+        `<path class="wood" d="M-0.9 0V-18.4H0.9V0Z"/><path class="wood" d="M-6.4 -18.4H6.4V-17.2H-6.4Z"/>` +
+        `<path class="chips" d="${oval(-3, -18.7, 0.5, 0.3)}${oval(-1.6, -18.6, 0.4, 0.3)}${oval(2.8, -18.7, 0.5, 0.3)}"/>` +
+        `<path class="hut-wall" d="M-4.6 -26.2V-18.4H4.6V-26.2Z"/><path class="hut-roof-in" d="M-5.4 -24.8L0 -29.6L5.4 -24.8Z"/>` +
+        `<path class="hut-roof" d="M-6.8 -25.4L0 -31.2L6.8 -25.4L5.8 -24.6L0 -29.6L-5.8 -24.6Z"/>` +
+        `<circle class="cave" cx="0" cy="-22.8" r="1.4"/><path class="tower-brace" d="M-1 -20.2H1"/>` +
+        (winter ? `<path class="snow" d="M-7 -25.4L0 -31.6L7 -25.4L6 -25L0 -30.2L-6 -25Z"/>` : '') +
+        (tod === 'night' ? '' : tit(-4.4, -18.4, 1, 0) + tit(4.6, -18.4, -1, 1.3));
+    } else if (k === 'pavillon') {
+      const eave = (ex) => -20 - 1.4 * (ex / 21) * (ex / 21);
+      let trim = `M-21 ${r1(eave(-21))}`;
+      for (let ex = -21; ex < 21; ex += 5.25) trim += `Q${r1(ex + 2.6)} ${r1(eave(ex + 2.6) + 2.2)} ${r1(ex + 5.25)} ${r1(eave(ex + 5.25))}`;
+      let bulbs = '';
+      for (let i = 0; i < 10; i++) { const bx = -18.9 + i * 4.2; bulbs += `<circle class="string-bulb" cx="${r1(bx)}" cy="${r1(eave(bx) + 2.6)}" r="0.75"/>`; }
+      let bal = '';
+      for (let bx = -15; bx < 16; bx += 2) if (Math.abs(bx) > 5) bal += `M${bx} -6.6V-9.4`;
+      b = `<ellipse class="ground" cx="1" cy="0.6" rx="22" ry="2.8"/>` +
+        `<path class="bridge-deck" d="${oval(0, -2, 18.4, 3.6)}"/><path class="hut-floor" d="M-18.4 -2Q0 1.6 18.4 -2V-0.6Q0 3 -18.4 -0.6Z"/>` +
+        `<path class="pav-post back" d="M-9.6 -3.6V-20.6H-8.4V-3.6ZM8.4 -3.6V-20.6H9.6V-3.6Z"/>` +
+        `<circle class="hut-glow" cx="0" cy="-14" r="17"/>` +
+        `<path class="pav-post" d="M-16.6 -1V-21.2H-15.2V-1ZM-6 0.6V-21H-4.6V0.6ZM4.6 0.6V-21H6V0.6ZM15.2 -1V-21.2H16.6V-1Z"/>` +
+        `<path class="pav-rail" d="M-15.4 -9.6H-5.6M5.6 -9.6H15.4M-15.4 -6.4H-5.6M5.6 -6.4H15.4${bal}"/>` +
+        `<path class="pav-roof" d="M-21.4 ${r1(eave(-21))}Q0 -17.6 21.4 ${r1(eave(21))}L1 -33.6H-1Z"/><path class="pav-trim" d="${trim}"/>` +
+        `<path class="pav-roof-line" d="M-10.6 -19.4L-0.6 -33M10.6 -19.4L0.6 -33M0 -18.8V-33"/>` +
+        `<circle class="pav-trim" cx="0" cy="-34.6" r="1.3"/><path class="cross" d="M0 -35.8V-38.4"/>` +
+        `<path class="string-wire" d="M-18.9 ${r1(eave(-18.9) + 2)}${Array.from({ length: 9 }, (_, i) => { const a = -18.9 + i * 4.2; const c = a + 4.2; return `Q${r1(a + 2.1)} ${r1(eave(a + 2.1) + 3.6)} ${r1(c)} ${r1(eave(c) + 2)}`; }).join('')}"/>` + bulbs +
+        (winter ? `<path class="snow" d="M-21.6 ${r1(eave(-21) - 0.2)}Q0 -18.6 21.6 ${r1(eave(21) - 0.2)}L20 ${r1(eave(21) - 1.6)}Q0 -20.4 -20 ${r1(eave(-21) - 1.6)}Z"/>` : '');
+    } else if (k === 'quelle') {
+      b = `<ellipse class="ground" cx="1" cy="0.5" rx="24" ry="2.6"/>` +
+        `<path class="boulder" d="M-22 -1Q-24 -12 -15 -20Q-5 -26.4 5 -22.6Q14 -19 13 -9Q12 -4 6 -3H-14Z"/>` +
+        `<path class="boulder-shade" d="${L > 0 ? 'M-22 -1Q-24 -12 -15 -20Q-12 -12 -14 -3Z' : 'M13 -9Q14 -19 5 -22.6Q8 -14 6 -3Q12 -4 13 -9Z'}"/>` +
+        `<path class="boulder-hi" d="M-12 -21Q-2 -26.6 6 -22Q-2 -23 -10 -19.4Z"/>` +
+        `<path class="moss" d="M-16 -19.6Q-6 -26 4 -23Q12 -20 13 -13Q8 -18 2 -19.4Q-6 -21.4 -16 -19.6Z"/>` +
+        `<path class="spring-water" d="M-0.6 -16.6Q2.4 -16.4 2.8 -12.6V-3H-0.8V-12.8Q-0.8 -15.4 -2.2 -16Z"/>` +
+        (winter ? `<path class="icicle" d="M-1.8 -16L-1 -9.6L-0.2 -16ZM0.6 -15.6L1.4 -8.6L2.2 -15.2ZM2.6 -14.4L3.2 -10.6L3.8 -14Z"/>` : `<path class="spring-flow" d="M0.4 -15.4V-3.4M1.8 -14.2V-3.6"/>`) +
+        `<ellipse class="bank" cx="2" cy="-2" rx="14" ry="3.8"/><ellipse class="water-fill${winter ? ' iced' : ''}" cx="2" cy="-2.2" rx="12" ry="2.9"/>` +
+        `<path class="glint" d="M-6 -3.2h5M6 -1.6h4"/>` +
+        (winter ? '' : `<circle class="rapid-splash" cx="1" cy="-3.4" r="1.1"/><circle class="rapid-splash" style="animation-delay:-0.8s" cx="2.6" cy="-3" r="0.9"/>`) +
+        `<path class="reed" d="M14 -1q-1 -4 -3 -7M15.4 -1q0 -4 1 -8M17 -1q1 -3 3 -5"/>`;
+    } else if (k === 'hexenhaus') {
+      let drips = '';
+      for (const t of [0.2, 0.38, 0.56, 0.74]) {
+        drips += oval(-16.4 + 16.4 * t, -12.6 - 15.4 * t + 1.1, 0.6, 1.2) + oval(16.4 - 16.4 * t, -12.6 - 15.4 * t + 1.1, 0.6, 1.2);
+      }
+      let zig = 'M-13 -13';
+      for (let zx = -13; zx < 13; zx += 2.6) zig += `l1.3 1.4l1.3 -1.4`;
+      b = `<ellipse class="ground" cx="1" cy="0.5" rx="20" ry="2.6"/>` +
+        `<path class="choc" d="M6.6 -17V-25.4H10V-15Z"/>` +
+        `<path class="ginger" d="M-13 0V-14H13V0Z"/><path class="ginger-roof" d="M-16.4 -12.6L0 -28L16.4 -12.6Z"/>` +
+        `<path class="icing-line" d="M-16.4 -12.6L0 -28L16.4 -12.6M6.4 -25.4H10.2"/><path class="icing" d="${drips}"/>` +
+        `<path class="icing-line thin" d="${zig}"/>` +
+        `<circle class="candy-r" cx="-6" cy="-17" r="1.3"/><circle class="candy-g" cx="0" cy="-21.6" r="1.3"/><circle class="candy-p" cx="5.4" cy="-16.4" r="1.3"/><circle class="candy-g" cx="-1.6" cy="-15.6" r="1"/>` +
+        `<circle class="hut-glow" cx="0" cy="-7" r="12"/><circle class="hut-window" cx="-7.6" cy="-7.4" r="2.2"/><circle class="hut-window" cx="7.6" cy="-7.4" r="2.2"/>` +
+        `<circle class="icing-line thin" cx="-7.6" cy="-7.4" r="2.4"/><circle class="icing-line thin" cx="7.6" cy="-7.4" r="2.4"/>` +
+        `<path class="choc" d="M-3 0V-6.4A3 3 0 0 1 3 -6.4V0Z"/><path class="candy-p" d="M0 -4.2l-1.1 -1.1a0.6 0.6 0 0 1 1.1 -0.5a0.6 0.6 0 0 1 1.1 0.5Z"/>` +
+        `<path class="candy-stick" d="M-17.4 0V-8"/><circle class="candy-r" cx="-17.4" cy="-9.6" r="2.8"/><path class="icing-line thin" d="M-17.4 -9.6m-0.8 0a0.8 0.8 0 1 1 1.6 0a1.6 1.6 0 1 1 -3.2 0a2.4 2.4 0 1 1 4.8 0"/>` +
+        `<path class="cane" d="M17.4 0V-8.2Q17.4 -10.6 19.4 -10.2"/><path class="cane-stripe" d="M17.4 0V-8.2Q17.4 -10.6 19.4 -10.2"/>`;
+    } else if (k === 'haengematte') {
+      b = `<ellipse class="ground" cx="0" cy="0.5" rx="28" ry="2.6"/>` +
+        `<path class="wood" d="M-23.6 0L-22.4 -32H-20.2L-19 0ZM19 0L20.2 -32H22.4L23.6 0ZM-21.6 -26L-26 -31L-25.2 -31.6L-21.4 -28ZM21.6 -24L26.4 -30L27.2 -29.4L22 -22.4Z"/>` +
+        `<path class="lm-leaf-d" d="${[-1, 1].map((sd) => oval(sd * 21.4, -31, 10, 6.4) + oval(sd * 21.4 - 6, -33, 5, 4) + oval(sd * 21.4 + 6.4, -32.6, 5, 4)).join('')}"/>` +
+        `<path class="lm-leaf" d="${[-1, 1].map((sd) => oval(sd * 21.4, -37, 8.4, 6) + oval(sd * 21.4 - 6.4, -34.6, 5.4, 4.4) + oval(sd * 21.4 + 6.4, -35, 5.6, 4.4) + oval(sd * 21.4 + 2, -41.4, 5, 3.8)).join('')}"/>` +
+        (winter ? '' : `<g transform="translate(0 -16)"><g class="hammock-sway"><path class="rope" d="M-20 0L-15.4 3.2M20 0L15.4 3.2"/>` +
+          `<path class="hammock" d="M-15.6 3Q0 13.4 15.6 3Q0 9.6 -15.6 3Z"/><path class="hammock-stripe" d="M-11 5.8Q0 11.6 11 5.8M-13.4 4.4Q0 12.2 13.4 4.4"/>` +
+          `<path class="book" d="M2 8.4L6.2 7.8L6.6 9.2L2.4 9.8Z"/><path class="book-page" d="M2.4 8.6L6 8.1"/></g></g>`);
+    } else if (k === 'ruine') {
+      b = `<ellipse class="ground" cx="0" cy="0.5" rx="32" ry="2.8"/>` +
+        `<path class="ruin" fill-rule="evenodd" d="M-30 0V-15L-28 -17V-14L-25 -14V-19L-21 -19V-23L-17 -23V-20L-13 -20V-25L-9 -25V-21L-6 -21V0ZM-20.4 -6V-11.6A2.6 2.6 0 0 1 -15.2 -11.6V-6Z"/>` +
+        `<path class="ruin" d="M-6 0V-40H-3.4V-44.4H0V-40H3.2V-44.4H6.4V-38L8.2 -36.4V-30.6L10.4 -28.4V0Z"/>` +
+        `<path class="ruin-shade" d="${L > 0 ? 'M4.4 0V-38.6H6.4L8.2 -36.4V-30.6L10.4 -28.4V0Z' : 'M-6 0V-40H-3.4V-44.4H-2V0Z'}"/>` +
+        `<path class="mill-joint" d="M-6 -8H10.4M-6 -16H10.4M-6 -24H10.4M-6 -32H8.2M-1 0V-8M5 -8V-16M-1 -16V-24M5 -24V-32M-30 -7H-21M-14 -7H-6M-24 -14H-6M-18 -14V-7M-11 -21V-14"/>` +
+        `<path class="cave" d="M-0.6 -24.6V-29.4A1.9 1.9 0 0 1 3.2 -29.4V-24.6ZM-2 0V-6.4A2.6 2.6 0 0 1 3.2 -6.4V0Z"/>` +
+        (tod === 'night' || tod === 'evening' ? `<circle class="ruin-eye" cx="0.6" cy="-26.6" r="0.55"/><circle class="ruin-eye" cx="2" cy="-26.6" r="0.55"/>` : '') +
+        `<path class="moss" d="${oval(-5.4, -33, 2.4, 4.4)}${oval(-4.6, -26, 2, 3)}${oval(-28.6, -10, 2.4, 4)}${oval(9.6, -12, 1.6, 4.4)}${oval(-12, -21.4, 2.6, 1.6)}"/>` +
+        `<path class="menhir" d="${oval(15, -1.2, 2.6, 1.6)}${oval(19.4, -0.8, 1.8, 1.2)}${oval(-33, -0.8, 1.6, 1.1)}"/>` +
+        (winter ? `<path class="snow" d="M-3.6 -44.4H0.2V-45.4H-3.6ZM3 -44.4H6.6V-45.4H3ZM-21.2 -23H-16.8V-24H-21.2ZM-13.2 -25H-8.8V-26H-13.2Z"/>` : '');
+    } else if (k === 'schatz') {
+      let sparks = '';
+      for (const [sx, sy, d] of [[-4, -15, 0], [3.6, -17.6, 0.9], [8.6, -12.4, 1.7]]) sparks += `<path class="treasure-spark" style="animation-delay:-${d}s" d="M${sx} ${sy - 2}L${sx + 0.5} ${sy - 0.5}L${sx + 2} ${sy}L${sx + 0.5} ${sy + 0.5}L${sx} ${sy + 2}L${sx - 0.5} ${sy + 0.5}L${sx - 2} ${sy}L${sx - 0.5} ${sy - 0.5}Z"/>`;
+      b = `<ellipse class="ground" cx="0" cy="0.5" rx="14" ry="2.2"/>` +
+        `<path class="soil" d="M-13 0.4Q-9 -4.4 -1 -3.8Q7 -4.6 13 0.4Z"/>` +
+        `<path class="chest-lid" d="M-7 -8L-6.4 -13.6Q0 -15.6 6.4 -13.6L7 -8Z"/><path class="chest-band" d="M-3.6 -8.2L-3.4 -14.6M3.6 -8.2L3.4 -14.6"/>` +
+        `<path class="lm-gold" d="M-6.8 -8Q-4.6 -11.2 -1.4 -9.8Q1.6 -12.2 4.4 -10Q6 -10 6.8 -8Z"/>` +
+        `<path class="chest" d="M-7 -1.2V-8.2H7V-1.2Z"/><path class="chest-band" d="M-7 -5.6H7M-3.6 -8.2V-1.2M3.6 -8.2V-1.2"/><path class="lm-gold" d="M-0.9 -6.6H0.9V-4.4H-0.9Z"/>` +
+        `<path class="lm-gold" d="${oval(-9.6, -0.6, 1.1, 0.5)}${oval(8.4, -0.2, 1.1, 0.5)}${oval(10.6, -1, 1, 0.45)}"/>` +
+        `<path class="axe-handle" d="M11.4 -1.6L14.4 -12.6"/><path class="axe-head" d="M9.4 0.6L12.8 1.4L13 -2L10.2 -2.6Z"/>` +
+        (winter ? `<path class="snow" d="M-6.8 -13.8Q0 -16.2 6.8 -13.8L6.4 -13Q0 -15 -6.4 -13Z"/>` : '') + sparks;
     } else if (k === 'bienen') {
       const hive = (hx, h2) => `<path class="hive" d="M${hx - 6} -6H${hx + 6}V${-6 - h2}H${hx - 6}Z"/>` +
         `<path class="hive-line" d="M${hx - 6} ${-6 - h2 / 2}H${hx + 6}"/>` +
@@ -5143,7 +5600,126 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
         `<path class="wood" d="M-20 -6H20V-4.4H-20ZM-18 -4.4V0H-16.6V-4.4ZM16.6 -4.4V0H18V-4.4Z"/>` +
         hive(-10, 10) + hive(4, 12) + `<path class="gf" d="M-24 0l-1 -4M-22 0l0.6 -3.6M22 0l1 -4M24 0l-0.4 -3.4"/>` + flowers + bees;
     }
-    return `<g class="pick lm ${k}" data-info="l|${k}|${it.hours}" transform="translate(${r1(x)} ${r1(y)})"><title>${LANDMARK_NAME[k]}</title>${b}</g>`;
+    return `<g class="pick lm ${k}" data-info="l|${k}|${it.hours}" transform="translate(${r1(x)} ${r1(y)}) scale(${LANDMARK_SCALE[k] || 1})"><title>${LANDMARK_NAME[k]}</title>${b}</g>`;
+  }
+
+  // ---------- small life ----------
+  function woodpeckerMarkup(x, y, seed) {
+    return `<g class="wpk" transform="translate(${r1(x)} ${r1(y)})"><g class="wpk-knock" style="animation-delay:-${hashStr(seed) % 5}s">` +
+      `<path class="wpk-black" d="M1.6 2.4L2.6 5.6L0.8 3.2Z"/><ellipse class="wpk-black" cx="1.2" cy="0" rx="1.6" ry="3"/>` +
+      `<path class="wpk-white" d="M0.2 -1.6Q1 -0.6 0.4 1.2Q-0.2 0 0.2 -1.6Z"/><ellipse class="wpk-white" cx="1.9" cy="-0.6" rx="0.5" ry="1.1"/>` +
+      `<ellipse class="wpk-red" cx="1.2" cy="2.2" rx="0.7" ry="0.6"/>` +
+      `<circle class="wpk-white" cx="0.4" cy="-3.3" r="1.25"/><path class="wpk-black" d="M-0.6 -4.2Q0.6 -5 1.6 -3.8L1.2 -3.4Q0.4 -4 -0.4 -3.6Z"/><circle class="wpk-red" cx="1.5" cy="-3.6" r="0.55"/>` +
+      `<path class="wpk-beak" d="M-0.7 -3.4L-2.4 -3.1L-0.7 -2.8Z"/><circle class="animal-dark" cx="0" cy="-3.4" r="0.28"/></g></g>`;
+  }
+  function squirrelDigMarkup(x, y) {
+    const k = 0.4;
+    return `<g class="sq-dig"><ellipse class="soil" cx="${r1(x - 7)}" cy="${r1(y)}" rx="2.6" ry="0.9"/><ellipse class="nut" cx="${r1(x - 10)}" cy="${r1(y - 0.4)}" rx="0.9" ry="0.75"/>` +
+      `<g transform="translate(${r1(x + 20 * k)} ${r1(y - 30 * k)}) scale(${-k} ${k})"><g class="dig">${SPRITES.squirrel}</g></g></g>`;
+  }
+  function dragonflyMarkup(x, y, d) {
+    return `<g class="dfly" style="animation-delay:-${r1(d)}s"><g transform="translate(${r1(x)} ${r1(y)})">` +
+      `<path class="df-wing" d="${oval(-0.6, -1, 1.9, 0.6)}${oval(0.8, -1, 1.9, 0.6)}${oval(-0.4, 0.9, 1.6, 0.5)}${oval(0.6, 0.9, 1.6, 0.5)}" transform="rotate(90 0 0)"/>` +
+      `<path class="df-body" d="M-4 0H2.6"/><circle class="df-head" cx="3" cy="0" r="0.75"/></g></g>`;
+  }
+  // Storks gliding over the far mountains in spring and summer.
+  function storksMarkup() {
+    const stork = (x, y, sc, d) => `<g transform="translate(${x} ${y}) scale(${sc})"><g class="stork-flap" style="animation-delay:-${d}s">` +
+      `<path class="stork-wing" d="M-2 -0.6Q-1 -7.6 2.4 -9.4Q1.6 -5 3 -0.6Z"/><path class="stork-tip" d="M-1.2 -4.6Q-0.6 -8 2.4 -9.4Q1.8 -6.6 2 -4.6Z"/></g>` +
+      `<ellipse class="stork-body" cx="0" cy="0" rx="4.2" ry="1.3"/><path class="stork-neck" d="M3.6 -0.3L7.4 -0.8"/><circle class="stork-body" cx="7.8" cy="-0.9" r="0.9"/>` +
+      `<path class="stork-beak" d="M8.5 -0.9L11.6 -0.4L8.5 -0.4Z"/><path class="stork-leg" d="M-3.8 0.4L-8.4 1.2M-3.8 0.8L-8.2 1.8"/></g>`;
+    return `<g class="storks">${stork(0, 6, 0.8, 0)}${stork(-16, 13, 0.7, 0.6)}</g>`;
+  }
+  // The stars of the Plough, Cassiopeia and, in winter, Orion, faintly joined.
+  function constellationsMarkup(h) {
+    const fig = (pts, ox, oy, w, ht, lines) => {
+      const P = pts.map(([a, b]) => [ox + a * w, oy + b * ht]);
+      let st = '';
+      for (const [x, y] of P) st += oval(x, y, 1.05, 1.05);
+      const ln = lines.map((seq) => seq.map((i, j) => `${j ? 'L' : 'M'}${r1(P[i][0])} ${r1(P[i][1])}`).join('')).join('');
+      return `<path class="sign-line" d="${ln}"/><path class="star sign" d="${st}"/>`;
+    };
+    const k = h / 100;
+    let out = fig([[0, 0.1], [0.18, 0], [0.34, 0.08], [0.47, 0.24], [0.5, 0.78], [0.82, 0.86], [0.86, 0.32]], 24, 14 * k, 86, 34 * k, [[0, 1, 2, 3, 4, 5, 6, 3]]);
+    out += fig([[0, 0.2], [0.25, 0.85], [0.5, 0.4], [0.75, 0.9], [1, 0.1]], 176, 8 * k, 56, 18 * k, [[0, 1, 2, 3, 4]]);
+    if (seasonNow() === 'winter') out += fig([[0, 0], [0.7, 0.06], [0.28, 0.5], [0.38, 0.46], [0.48, 0.42], [0.08, 0.95], [0.66, 0.9]], 240, 34 * k, 34, 40 * k, [[0, 2, 5], [1, 4, 6], [2, 3, 4], [0, 1]]);
+    return out;
+  }
+
+  // ---------- rare sightings ----------
+  // Now and then, on opening the forest, something rare stands on the meadow up front.
+  // Tap it and it goes into the album; there are five to find.
+  const RARE = {
+    hirsch: { name: 'Weißer Hirsch', when: (s, t) => t !== 'night' },
+    polarfuchs: { name: 'Polarfuchs', when: (s, t) => s === 'winter' && t !== 'night' },
+    eisvogel: { name: 'Eisvogel', when: (s, t) => s !== 'winter' && (t === 'day' || t === 'morning') },
+    dachs: { name: 'Dachs', when: (s, t) => t === 'evening' || t === 'night' },
+    mondeule: { name: 'Eule vor dem Mond', when: (s, t) => t === 'night' },
+  };
+  function rareSprite(kind) {
+    if (kind === 'hirsch') return `<g class="albino">${SPRITES.deer}</g>`;
+    if (kind === 'polarfuchs') return `<g class="albino">${SPRITES.fox}</g>`;
+    if (kind === 'eisvogel') return SPRITES.kingfisher;
+    if (kind === 'dachs') return SPRITES.badger;
+    return `<circle class="rare-moon" cx="20" cy="15" r="12"/><g transform="translate(20 16)">${owlFlight()}</g>`;
+  }
+  function owlFlight() {
+    return `<path class="owl-sil" d="M0 -3.4Q-1.6 -3.4 -1.8 -1.6Q-6 -4.6 -10.6 -2.6Q-6.6 -1.6 -5 1.2Q-2.6 0.2 -1.2 1.8L0 3.4L1.2 1.8Q2.6 0.2 5 1.2Q6.6 -1.6 10.6 -2.6Q6 -4.6 1.8 -1.6Q1.6 -3.4 0 -3.4Z"/><path class="owl-sil" d="M-1.2 -3.1L-1.6 -4.6L-0.4 -3.6ZM1.2 -3.1L1.6 -4.6L0.4 -3.6Z"/>`;
+  }
+  let rareShown = null;
+  function maybeRare() {
+    const sec0 = fieldSvg.children[0];
+    if (!sec0 || !sec0.dataset.done || sec0.querySelector('.rare')) return;
+    if (Math.random() > 0.17) return;
+    const season = seasonNow();
+    const tod = timeOfDay();
+    const pool = Object.keys(RARE).filter((k) => RARE[k].when(season, tod));
+    if (!pool.length) return;
+    const kind = pool[Math.floor(Math.random() * pool.length)];
+    let g;
+    if (kind === 'mondeule') {
+      // Circles slowly in front of the moon.
+      g = `<g class="pick rare" data-info="x|mondeule"><g transform="translate(334 31)"><g class="owl-circle"><circle r="14" fill="transparent"/>${owlFlight()}</g></g></g>`;
+    } else {
+      // In the open: the spot furthest from anything standing near the meadow's front.
+      const y = forestCrestY + 22 + Math.random() * 24;
+      let x = 200;
+      let room = -1;
+      for (let k = 0; k < 16; k++) {
+        const cx = 40 + Math.random() * 320;
+        if (Math.abs(cx - pathX(y)) < PATH_W / 2 + 22) continue;
+        let near = 999;
+        for (const m of forestMarks) if (m.y > y - 30 && m.y - m.h < y + 10) near = Math.min(near, Math.abs(m.x - cx));
+        if (near > room) { room = near; x = cx; }
+      }
+      const k = kind === 'eisvogel' ? 0.7 : 0.9;
+      let sparks = '';
+      for (let i = 0; i < 4; i++) sparks += `<path class="treasure-spark" style="animation-delay:-${r1(i * 0.6)}s" d="M${r1(6 + i * 9)} ${r1(2 + (i % 2) * 6)}l0.6 1.6l1.6 0.6l-1.6 0.6l-0.6 1.6l-0.6 -1.6l-1.6 -0.6l1.6 -0.6Z"/>`;
+      g = `<g class="pick rare" data-info="x|${kind}" transform="translate(${r1(x - 20 * k)} ${r1(y - 30 * k)}) scale(${k})"><g class="rare-in">${rareSprite(kind)}</g>${sparks}</g>`;
+    }
+    sec0.insertAdjacentHTML('beforeend', g);
+    rareShown = kind;
+  }
+  function recordRare(kind) {
+    if (!state.rare) state.rare = {};
+    const r = state.rare[kind];
+    const first = !r;
+    state.rare[kind] = { first: r ? r.first : dayKey(), n: (r ? r.n : 0) + 1 };
+    touch();
+    renderRare();
+    return first;
+  }
+  function renderRare() {
+    const box = $('rareAlbum');
+    if (!box) return;
+    const got = state.rare || {};
+    const kinds = Object.keys(RARE);
+    $('rareCount').textContent = `${kinds.filter((k) => got[k]).length} von ${kinds.length}`;
+    box.innerHTML = kinds.map((k) => {
+      const r = got[k];
+      return `<li class="find-tile${r ? '' : ' unknown'}"><svg class="find-icon" viewBox="0 0 40 30" aria-hidden="true">${rareSprite(k)}</svg>` +
+        `<strong>${r ? RARE[k].name : '???'}</strong><span>${r ? parseKey(r.first).toLocaleDateString('de-DE', { day: 'numeric', month: 'short' }) : 'Noch nicht gesehen'}</span></li>`;
+    }).join('');
   }
 
   // ---------- seasonal things ----------
@@ -5250,37 +5826,93 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
   // ---------- Mathilda and Philipp ----------
   // Two small hikers seen from behind, hand in hand, walking up the path towards the
   // mountains: Mathilda with long brown hair, Philipp with short blond hair.
-  function walkersMarkup(x, y, left, scale) {
+  // Footprints in the snow along the path, two people side by side, shrinking with distance.
+  function footprintsMarkup(y0, y1) {
+    let d = '';
+    for (let y = Math.ceil(y0 / 7) * 7; y < y1; y += 7) {
+      const k = Math.max(0.5, Math.min(1.25, pathW(y) / PATH_W));
+      const x = pathX(y);
+      const alt = (Math.round(y / 7) % 2 ? 1 : -1) * 1.1 * k;
+      d += oval(x - 3.6 * k + alt, y, 0.75 * k, 1.15 * k) + oval(x + 3.2 * k - alt, y + 3.5, 0.8 * k, 1.2 * k);
+    }
+    return d ? `<path class="print" d="${d}"/>` : '';
+  }
+  // A short line of paw prints leading off from where an animal stands.
+  function pawTrailMarkup(seed, x, y) {
+    const rnd = mulberry32(hashStr(seed + '#paws'));
+    const dir = rnd() < 0.5 ? -1 : 1;
+    let d = '';
+    for (let i = 1; i < 8; i++) {
+      const px = x + dir * (14 + i * 5.4);
+      const py = y + 2 + i * 1.6 + (i % 2 ? 1.2 : -0.6);
+      d += oval(px, py, 0.8, 0.6);
+    }
+    return `<path class="print" d="${d}"/>`;
+  }
+  function walkersMarkup(x, y, left, scale, rest) {
     const s = scale || 1.2;
-    return `<g class="pick walkers" data-info="w|walkers|${left}" transform="translate(${r1(x)} ${r1(y)}) scale(${s})">` +
+    const season = seasonNow();
+    const weather = weatherNow();
+    const rain = weather === 'rain';
+    const cold = season === 'winter';
+    const sunny = season === 'summer' && !rain;
+    // When they stand still by something, their heads turn towards it.
+    const look = rest ? rest.side * 0.7 : 0;
+    const head = (inner) => look ? `<g transform="translate(${look} 0)">${inner}</g>` : inner;
+    const armM = `<path class="w-coat-m" d="${band(-8, -18.8, -9, -12, 1.7, 1.4)}"/><circle class="w-skin" cx="-9.1" cy="-11.4" r="0.85"/>`;
+    const armP = rain
+      ? `<path class="w-coat-p" d="${band(8.3, -19.8, 7.6, -26, 1.8, 1.5)}"/><circle class="w-skin" cx="7.5" cy="-26.4" r="0.9"/>`
+      : `<path class="w-coat-p" d="${band(8.3, -19.8, 9.4, -12.4, 1.8, 1.5)}"/><circle class="w-skin" cx="9.5" cy="-11.8" r="0.9"/>`;
+    const wave = (inner, sx, sy, cls) => `<g transform="translate(${sx} ${sy})"><g class="w-arm ${cls}"><g transform="translate(${-sx} ${-sy})">${inner}</g></g></g>`;
+    let hatM = '';
+    let hatP = '';
+    let scarfM = '';
+    let scarfP = '';
+    if (cold) {
+      hatM = `<path class="w-hat-m" d="M-7.9 -24.3Q-8.2 -28.7 -5 -28.8Q-1.8 -28.7 -2.1 -24.3Z"/><path class="w-hat-band" d="M-8.1 -25H-1.9V-23.7H-8.1Z"/><circle class="w-pom" cx="-5" cy="-29.3" r="1.15"/>`;
+      hatP = `<path class="w-hat-p" d="M2.3 -25.4Q2 -29.9 5.1 -30Q8.2 -29.9 7.9 -25.4Z"/><path class="w-hat-band p" d="M2.1 -26H8.1V-24.6H2.1Z"/><circle class="w-pom" cx="5.1" cy="-30.5" r="1.15"/>`;
+      scarfM = `<path class="w-scarf-m" d="M-7.8 -21.5Q-5 -20.5 -2.2 -21.5V-19.9Q-5 -18.9 -7.8 -19.9ZM-3.6 -20.2H-2.1V-16.2H-3.6Z"/>`;
+      scarfP = `<path class="w-scarf-p" d="M2.1 -22.7Q5.1 -21.7 8.1 -22.7V-21.1Q5.1 -20.1 2.1 -21.1Z"/><path class="w-scarf-stripe" d="M3.4 -22.3v1.4M5.1 -22v1.4M6.8 -22.3v1.4"/>`;
+    } else if (sunny) {
+      hatM = `<path class="w-straw" d="${oval(-5, -25.9, 4.9, 1.15)}"/><path class="w-straw" d="M-7.5 -25.8Q-7.6 -29 -5 -29Q-2.4 -29 -2.5 -25.8Z"/><path class="w-ribbon" d="M-7.5 -26.6H-2.5V-25.7H-7.5Z"/>`;
+      hatP = `<path class="w-straw" d="${oval(5.1, -27.1, 4.5, 1.05)}"/><path class="w-straw" d="M2.9 -27Q2.9 -30 5.1 -30Q7.3 -30 7.3 -27Z"/><path class="w-ribbon p" d="M2.9 -27.8H7.3V-27H2.9Z"/>`;
+    }
+    const umbrella = rain
+      ? `<path class="w-shaft" d="M7.6 -25.4L1.2 -39.6"/><path class="w-umbrella" d="M-12.6 -35.6Q-11 -45.6 1.6 -45.4Q13.6 -45.2 15.4 -35.2Q12.2 -36.8 8.6 -35.4Q5.2 -37.2 1.4 -35.4Q-2.6 -37.2 -5.8 -35.4Q-9.2 -37.2 -12.6 -35.6Z"/>` +
+        `<path class="w-umbrella-rib" d="M1.6 -45.4Q-4 -41 -5.8 -35.4M1.6 -45.4Q1.2 -40 1.4 -35.4M1.6 -45.4Q7.4 -41 8.6 -35.4"/><path class="w-shaft" d="M1.6 -45.4V-46.8"/>`
+      : '';
+    const restCls = rest ? ' rest' : '';
+    const tipRest = rest ? `|${rest.kind}` : '';
+    return `<g class="pick walkers${restCls}" data-info="w|walkers|${left}${tipRest}" transform="translate(${r1(x)} ${r1(y)}) scale(${s})">` +
       `<title>Mathilda und Philipp</title>` +
-      `<rect x="-11" y="-29" width="22" height="30" fill="transparent"/>` +
+      `<rect x="-11" y="${rain ? -46 : -29}" width="22" height="${rain ? 47 : 30}" fill="transparent"/>` +
       `<ellipse class="ground" cx="1" cy="0.3" rx="11" ry="1.6"/>` +
       // Mathilda
       `<g class="w-step"><path class="w-leg-m" d="M-7.2 -10.2H-5.3V-0.8H-7.2Z"/><ellipse class="w-boot" cx="-6.2" cy="-0.6" rx="1.4" ry="0.8"/></g>` +
       `<g class="w-step b"><path class="w-leg-m" d="M-4.7 -10.2H-2.8V-0.8H-4.7Z"/><ellipse class="w-boot" cx="-3.8" cy="-0.6" rx="1.4" ry="0.8"/></g>` +
       `<g class="w-bob">` +
       `<path class="w-coat-m" d="M-8.3 -18.6Q-8.4 -20.8 -6.4 -21H-3.6Q-1.6 -20.8 -1.7 -18.6L-1.4 -9.6Q-5 -8.8 -8.6 -9.6Z"/>` +
-      `<path class="w-coat-m" d="${band(-8, -18.8, -9, -12, 1.7, 1.4)}"/><circle class="w-skin" cx="-9.1" cy="-11.4" r="0.85"/>` +
+      wave(armM, -8, -18.8, 'm') +
       `<path class="w-coat-m" d="${band(-2.1, -18.8, -0.4, -12.6, 1.7, 1.4)}"/>` +
-      `<circle class="w-skin" cx="-5" cy="-23.6" r="2.6"/>` +
-      `<path class="w-hair-m" d="M-7.7 -23.4Q-7.9 -26.6 -5 -26.7Q-2.1 -26.6 -2.3 -23.4Q-1.9 -19 -2.3 -14.4Q-3 -12.8 -3.9 -13.8Q-5 -12.3 -6.1 -13.8Q-7 -12.8 -7.7 -14.4Q-8.1 -19 -7.7 -23.4Z"/>` +
-      `<path class="w-hair-line" d="M-6.2 -25.4Q-6.6 -20 -6.2 -15M-3.8 -25.4Q-3.4 -20 -3.9 -15.2M-5 -26Q-5.2 -21 -5 -14.4"/>` +
-      `<path class="w-hair-hi" d="M-6.6 -25.6Q-5 -26.6 -3.4 -25.6Q-5 -25.9 -6.6 -25.6Z"/></g>` +
+      head(`<circle class="w-skin" cx="-5" cy="-23.6" r="2.6"/>` +
+        `<path class="w-hair-m" d="M-7.7 -23.4Q-7.9 -26.6 -5 -26.7Q-2.1 -26.6 -2.3 -23.4Q-1.9 -19 -2.3 -14.4Q-3 -12.8 -3.9 -13.8Q-5 -12.3 -6.1 -13.8Q-7 -12.8 -7.7 -14.4Q-8.1 -19 -7.7 -23.4Z"/>` +
+        `<path class="w-hair-line" d="M-6.2 -25.4Q-6.6 -20 -6.2 -15M-3.8 -25.4Q-3.4 -20 -3.9 -15.2M-5 -26Q-5.2 -21 -5 -14.4"/>` +
+        `<path class="w-hair-hi" d="M-6.6 -25.6Q-5 -26.6 -3.4 -25.6Q-5 -25.9 -6.6 -25.6Z"/>` + hatM) + scarfM + `</g>` +
       // Philipp
       `<g class="w-step b"><path class="w-leg-p" d="M3 -10.6H5V-0.8H3Z"/><ellipse class="w-boot" cx="4" cy="-0.6" rx="1.5" ry="0.8"/></g>` +
       `<g class="w-step"><path class="w-leg-p" d="M5.6 -10.6H7.6V-0.8H5.6Z"/><ellipse class="w-boot" cx="6.6" cy="-0.6" rx="1.5" ry="0.8"/></g>` +
       `<g class="w-bob b">` +
       `<path class="w-coat-p" d="M1.6 -19.8Q1.5 -22 3.6 -22.2H6.6Q8.7 -22 8.6 -19.8L8.9 -10Q5.2 -9.2 1.3 -10Z"/>` +
-      `<path class="w-coat-p" d="${band(8.3, -19.8, 9.4, -12.4, 1.8, 1.5)}"/><circle class="w-skin" cx="9.5" cy="-11.8" r="0.9"/>` +
+      (rain ? armP : wave(armP, 8.3, -19.8, 'p')) +
       `<path class="w-coat-p" d="${band(2, -19.8, 0.4, -12.8, 1.8, 1.5)}"/>` +
       `<path class="w-pack" d="M2.6 -20.6H7.6Q8 -16 7.6 -12.6Q5.1 -11.6 2.6 -12.6Q2.2 -16 2.6 -20.6Z"/><path class="w-pack-flap" d="M2.6 -20.6H7.6V-17.6Q5.1 -16.6 2.6 -17.6Z"/>` +
       `<path class="w-strap" d="M3.2 -20.4V-13M7 -20.4V-13"/>` +
-      `<path class="w-skin" d="M4.3 -23H5.9V-21.8H4.3Z"/><circle class="w-skin" cx="5.1" cy="-24.8" r="2.7"/>` +
-      `<ellipse class="w-skin" cx="2.4" cy="-24.6" rx="0.5" ry="0.8"/><ellipse class="w-skin" cx="7.8" cy="-24.6" rx="0.5" ry="0.8"/>` +
-      `<path class="w-hair-p" d="M2.4 -24.6Q2.2 -27.9 5.1 -27.9Q8 -27.9 7.8 -24.6Q7.6 -23.2 7 -22.9Q5.1 -22.4 3.2 -22.9Q2.6 -23.3 2.4 -24.6Z"/>` +
-      `<path class="w-hair-line p" d="M3.6 -27.2l-0.4 3.4M5.1 -27.6v4.2M6.6 -27.2l0.4 3.4"/></g>` +
-      `<circle class="w-skin" cx="0" cy="-12.6" r="1"/></g>`;
+      `<path class="w-skin" d="M4.3 -23H5.9V-21.8H4.3Z"/>` +
+      head(`<circle class="w-skin" cx="5.1" cy="-24.8" r="2.7"/>` +
+        `<ellipse class="w-skin" cx="2.4" cy="-24.6" rx="0.5" ry="0.8"/><ellipse class="w-skin" cx="7.8" cy="-24.6" rx="0.5" ry="0.8"/>` +
+        `<path class="w-hair-p" d="M2.4 -24.6Q2.2 -27.9 5.1 -27.9Q8 -27.9 7.8 -24.6Q7.6 -23.2 7 -22.9Q5.1 -22.4 3.2 -22.9Q2.6 -23.3 2.4 -24.6Z"/>` +
+        `<path class="w-hair-line p" d="M3.6 -27.2l-0.4 3.4M5.1 -27.6v4.2M6.6 -27.2l0.4 3.4"/>` + hatP) + scarfP + `</g>` +
+      `<circle class="w-skin" cx="0" cy="-12.6" r="1"/>` + umbrella + `</g>`;
   }
 
   // Where a river's footpath bridge sits: the point of its course closest to the path.
@@ -5353,7 +5985,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     const halfAt = (i) => (10.5 + Math.sin(i / 4.2 + ph2) * 4) * wide;
     return { centre, normal, halfAt, n };
   }
-  function riverMarkup(y0, h, seed) {
+  function riverMarkup(y0, h, seed, refl = []) {
     const style = riverStyle(seed);
     const wide = style === 'brook' ? 0.58 : 1;
     const rnd = mulberry32(hashStr(seed + '#river'));
@@ -5563,10 +6195,47 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       }
       if (k0 >= 0) rapids = rapidsMarkup(centre[k0], normal(k0), halfAt(k0), rr, season === 'winter');
     }
+    // Mirror images of the trees on the bank, and light glittering on the water.
+    let mirror = '';
+    if (refl.length && !(season === 'winter')) {
+      const cid = 'rc' + (hashStr(seed) % 1e8);
+      let inner = '';
+      for (const m of refl) {
+        const sc = r3(0.6 * (0.92 + mulberry32(hashStr(m.it.key + '#size'))() * 0.16));
+        inner += `<g transform="translate(${r1(m.x - 100 * sc)} ${r1(m.y + 214 * sc)}) scale(${sc} ${-sc})">${treeMarkup(m.it.sec / 60, m.it.key)}</g>`;
+      }
+      mirror = `<clipPath id="${cid}"><path d="${ribbon(0, 1)}"/></clipPath><g class="mirror" clip-path="url(#${cid})">${inner}</g>`;
+    }
+    let glitter = '';
+    {
+      const todNow = timeOfDay();
+      const wx = weatherNow();
+      if (season !== 'winter' && wx !== 'rain' && wx !== 'snow') {
+        const rg = mulberry32(hashStr(seed + '#glitter'));
+        const night = todNow === 'night';
+        for (let i = 0; i < (night ? 3 : 6); i++) {
+          const k = Math.floor(n * (0.08 + rg() * 0.84));
+          const [gx, gy] = centre[k];
+          const [gnx, gny] = normal(k);
+          const a = (rg() - 0.5) * halfAt(k) * 1.2;
+          const px = gx + gnx * a;
+          const py = gy + gny * a;
+          const r = night ? 1.4 : 1.6 + rg() * 0.8;
+          glitter += `<path class="glitter${night ? ' moon' : ''}" style="animation-delay:-${r1(rg() * 3)}s" d="M${r1(px)} ${r1(py - r)}L${r1(px + r * 0.25)} ${r1(py - r * 0.25)}L${r1(px + r)} ${r1(py)}L${r1(px + r * 0.25)} ${r1(py + r * 0.25)}L${r1(px)} ${r1(py + r)}L${r1(px - r * 0.25)} ${r1(py + r * 0.25)}L${r1(px - r)} ${r1(py)}L${r1(px - r * 0.25)} ${r1(py - r * 0.25)}Z"/>`;
+        }
+      }
+    }
+    if (season === 'summer' && timeOfDay() !== 'night') {
+      const rd = mulberry32(hashStr(seed + '#dfly'));
+      for (let i = 0; i < 2; i++) {
+        const k = Math.floor(n * (0.15 + rd() * 0.7));
+        glitter += dragonflyMarkup(centre[k][0], centre[k][1] - 4 - rd() * 4, rd() * 3);
+      }
+    }
     return way + `<path class="bank" d="${ribbon(4.2, 1)}"/>` +
       `<path class="bank-wet" d="${ribbon(1.3, 1)}"/>` +
-      `<path class="water-fill" d="${ribbon(0, 1)}"/>` +
-      `<path class="water-deep" d="${ribbon(-3.5, 0.75)}"/>` +
+      `<path class="water-fill" d="${ribbon(0, 1)}"/>` + mirror +
+      `<path class="water-deep" d="${ribbon(-3.5, 0.75)}"/>` + glitter +
       `<path class="glint" d="${glint}"/>` +
       `<path class="ripple" d="${ripples}"/>` +
       `<path class="stone" d="${stones}"/><path class="stone-hi" d="${stonesHi}"/>` +
@@ -5857,7 +6526,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
         if (i % 4 === 0) twinkle += `<circle class="star twinkle" style="animation-delay:${r1(rnd() * 6)}s" cx="${x}" cy="${y}" r="${r}"/>`;
         else stars += oval(x, y, r, r);
       }
-      return `<path class="star" d="${stars}"/>${twinkle}` + moonMarkup(moonAt[0], moonAt[1], 10) +
+      return `<path class="star" d="${stars}"/>${twinkle}` + constellationsMarkup(starH) + moonMarkup(moonAt[0], moonAt[1], 10) +
         (specialNow() === 'newyear' ? fireworksMarkup(mulberry32(hashStr('fw' + horizon)), 400, starH) : '') + clouds;
     }
     // While it rains or snows, clouds hide the sun.
@@ -5877,7 +6546,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     const tod = timeOfDay();
     const rnd = mulberry32(hashStr(seed + '#air'));
     let out = '';
-    if (season === 'summer' && (tod === 'evening' || tod === 'night')) {
+    if ((season === 'summer' || (season === 'spring' && new Date().getMonth() === 4)) && (tod === 'evening' || tod === 'night')) {
       for (let i = 0; i < n; i++) {
         const x = r1(10 + rnd() * 380);
         const y = r1(yTop + rnd() * (yBot - yTop));
@@ -5885,7 +6554,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
           `<circle class="firefly-glow" cx="${x}" cy="${y}" r="4"/><circle class="firefly-dot" cx="${x}" cy="${y}" r="1.1"/></g>`;
       }
     }
-    if (season === 'autumn' && tod === 'morning') {
+    if (tod === 'morning') {
       // A soft veil with no hard edges: it fades out above and below.
       const y = yTop + (yBot - yTop) * (0.4 + rnd() * 0.3);
       out += `<path class="mist" style="animation-delay:${r1(-rnd() * 20)}s" d="M-60 ${r1(y)}Q60 ${r1(y - 14)} 160 ${r1(y - 6)}T380 ${r1(y - 9)}T470 ${r1(y)}` +
@@ -6741,6 +7410,21 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
   }
   // The hare that hops across the clearing while you learn.
   { const hs = document.getElementById('hopperSvg'); if (hs) hs.innerHTML = SPRITES.rabbit; }
+  // Once per start, an animal sits waiting on the clearing, looks about and runs off.
+  {
+    const gs = document.getElementById('greeterSvg');
+    let once = false;
+    try { once = sessionStorage.getItem('lernwald.greeter') === '1'; sessionStorage.setItem('lernwald.greeter', '1'); } catch (e) { /* show it */ }
+    if (gs && !once && !reducedMotion()) {
+      const season = seasonNow();
+      const pool = season === 'winter' ? ['fox', 'rabbit', 'squirrel'] : ['squirrel', 'fox', 'rabbit', 'hedgehog'];
+      const kind = pool[hashStr(dayKey() + '#greeter') % pool.length];
+      gs.innerHTML = `<g class="motif">${SPRITES[kind]}</g>`;
+      const box = gs.parentElement;
+      box.classList.add('go', kind);
+      box.addEventListener('animationend', (e) => { if (e.target === box) box.remove(); });
+    }
+  }
   // ---------- depth when scrolling ----------
   // The mountains and the sky lag behind as the forest scrolls, the hills a little less,
   // so the view at the top of the forest has real depth.
@@ -6759,8 +7443,86 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     requestAnimationFrame(applyParallax);
   }, { passive: true });
   let pathFadeSeq = 0;
+  let forestMarks = [];
+  let forestCrestY = 180;
   let sectionWatch = null;
   let liveWatch = null;
+
+  // ---------- opening the forest ----------
+  // A short welcome that fits the hour: in the morning the sun rises over the mountains,
+  // in the evening their snow glows pink, after dark the lanterns light one after another.
+  // Then, if anything has come into the forest since the last visit, the view glides
+  // there and it sparkles, with a small note saying what it is.
+  const SEEN_KEY = 'lernwald.seen';
+  let greetTimer = 0;
+  let newsTimer = 0;
+  function greetForest() {
+    const tod = timeOfDay();
+    vistaEl.dataset.tod = tod;
+    mistFrom = window.scrollY;
+    fieldEl.style.setProperty('--mist', '1');
+    for (const el of [vistaEl, fieldEl]) { el.classList.remove('greet'); void el.offsetWidth; el.classList.add('greet'); }
+    clearTimeout(greetTimer);
+    greetTimer = setTimeout(() => { vistaEl.classList.remove('greet'); fieldEl.classList.remove('greet'); }, 9000);
+    showNews();
+    maybeRare();
+  }
+  function showNews() {
+    clearTimeout(newsTimer);
+    let seen = null;
+    try { seen = JSON.parse(localStorage.getItem(SEEN_KEY)); } catch (e) { seen = null; }
+    try { localStorage.setItem(SEEN_KEY, JSON.stringify(forestMarks.map((m) => m.id))); } catch (e) { /* fine */ }
+    if (!Array.isArray(seen) || !forestMarks.length) return;
+    const old = new Set(seen);
+    const fresh = forestMarks.filter((m) => !old.has(m.id));
+    if (!fresh.length) return;
+    const target = fresh[fresh.length - 1];
+    const startY = window.scrollY;
+    const calm = reducedMotion();
+    newsTimer = setTimeout(() => {
+      if (views.forest.hidden || Math.abs(window.scrollY - startY) > 40) return;
+      const scale = fieldSvg.clientWidth / 400;
+      const y0 = forestSections.length ? forestSections[0].y0 : 0;
+      const top = fieldSvg.getBoundingClientRect().top + window.scrollY;
+      const py = top + (target.y - y0 - target.h * 0.5) * scale;
+      window.scrollTo({ top: Math.max(0, py - window.innerHeight * 0.45), behavior: calm ? 'auto' : 'smooth' });
+      newsTimer = setTimeout(() => sparkleAt(target, fresh), calm ? 50 : 1000);
+    }, calm ? 200 : 1900);
+  }
+  function sparkleAt(target, fresh) {
+    if (views.forest.hidden) return;
+    const scale = fieldSvg.clientWidth / 400;
+    const y0 = forestSections.length ? forestSections[0].y0 : 0;
+    const host = fieldEl.getBoundingClientRect();
+    const svgBox = fieldSvg.getBoundingClientRect();
+    const cx = svgBox.left - host.left + target.x * scale;
+    const cy = svgBox.top - host.top + (target.y - y0 - target.h * 0.55) * scale;
+    const names = [];
+    for (let i = fresh.length - 1; i >= 0 && names.length < 3; i--) if (!names.includes(fresh[i].label)) names.push(fresh[i].label);
+    const more = new Set(fresh.map((m) => m.label)).size - names.length;
+    const el = document.createElement('div');
+    el.className = 'news';
+    el.setAttribute('role', 'status');
+    let rays = '';
+    for (let i = 0; i < 10; i++) rays += `<i style="--a:${i * 36}deg;--d:${(i % 3) * 0.08}s"></i>`;
+    el.innerHTML = `<div class="news-burst" style="left:${Math.round(cx)}px;top:${Math.round(cy)}px">${rays}<b></b></div>` +
+      `<div class="news-note"><span>Neu im Wald</span>${names.join(', ')}${more > 0 ? ` und ${more} mehr` : ''}</div>`;
+    fieldEl.appendChild(el);
+    const note = el.querySelector('.news-note');
+    const w = note.offsetWidth;
+    note.style.left = `${Math.round(Math.max(8, Math.min(host.width - w - 8, cx - w / 2)))}px`;
+    note.style.top = `${Math.round(Math.max(8, cy - target.h * scale * 0.6 - 44))}px`;
+    setTimeout(() => el.classList.add('out'), 4200);
+    setTimeout(() => el.remove(), 5200);
+  }
+  // Morning mist hangs between the trees and thins away as you scroll on.
+  let mistFrom = 0;
+  window.addEventListener('scroll', () => {
+    if (views.forest.hidden) return;
+    const o = Math.max(0, 1 - Math.abs(window.scrollY - mistFrom) / 900);
+    const cur = Number(fieldEl.style.getPropertyValue('--mist') || 1);
+    if (o < cur - 0.02) fieldEl.style.setProperty('--mist', o.toFixed(2));
+  }, { passive: true });
 
   function renderForest() {
     if (!forestTip.hidden) closeTip();
@@ -6828,9 +7590,13 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
         return [a + L * k, 14 + L * 10.5];
       }
       if (it.type === 'deco') return DECO_SIZE[it.kind] || [16, 20];
-      if (it.type === 'landmark') return LANDMARK_SIZE[it.kind] || [20, 30];
+      if (it.type === 'landmark') {
+        const [lw, lh] = LANDMARK_SIZE[it.kind] || [20, 30];
+        const ls = LANDMARK_SCALE[it.kind] || 1;
+        return [lw * ls, lh * ls];
+      }
       return it.type === 'golden' ? [58, 132] : it.type === 'milestone' ? [52, 225] : it.type === 'month' ? [30, 34]
-        : it.type === 'family' ? [26, 36] : [14, 22];
+        : it.type === 'family' ? [22, 30] : [11, 18];
     };
     const small = (it) => it.type === 'animal' || it.type === 'month' || it.type === 'family';
     const overlap = (ax0, ax1, ay0, ay1, bx0, bx1, by0, by1) =>
@@ -6841,9 +7607,11 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     let lastRiver = false;
     let riverEnd = null;
     const strips = [];
+    const riverMarks = [];
     pathBends = [];
     // The path comes into the forest over the crest of the meadow below the hills.
     const crestY = vMeadow(pathX(190)) + VISTA_SKY + 1.5;
+    forestCrestY = crestY;
     const openGlade = () => {
       glade = { y0: y, cursor: y + 14, items: [], trees: 0, no: gladeNo++, afterRiver: lastRiver, pathFrom: lastRiver ? riverEnd : gladeNo === 1 ? crestY : null };
     };
@@ -6875,7 +7643,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
           const f = overlap(cx0, cx1, cy0, by, o.x - o.hw, o.x + o.hw, o.y - o.h, o.y) / Math.min(area, o.area);
           // Something small standing behind must not be hidden at all.
           // Neither may something that was built (the treehouse is a tree, so it may).
-          const shy = (q) => small(q) || (q.type === 'landmark' && q.kind !== 'baumhaus');
+          const shy = (q) => small(q) || (q.type === 'landmark' && !LANDMARK_TREE.includes(q.kind));
           const hidden = (shy(o.it) && o.y < by) || (shy(it) && by < o.y);
           crowd += Math.pow(f, 1.4) * (hidden ? 5 : 1);
           // Neighbours standing at the same depth would make a line: stagger them.
@@ -6883,7 +7651,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
           if (tree || small(it)) nearest = Math.min(nearest, Math.hypot((x - o.x) / 1.4, by - o.y));
         }
         // No trunk stands on the path.
-        const trunk = it.type === 'milestone' ? 44 : it.type === 'golden' ? 14 : it.type === 'landmark' ? hw0 * (it.kind === 'baumhaus' ? 0.3 : 0.85) : hw0 * 0.3;
+        const trunk = it.type === 'milestone' ? 44 : it.type === 'golden' ? 14 : it.type === 'landmark' ? hw0 * (LANDMARK_TREE.includes(it.kind) ? 0.3 : 0.85) : hw0 * 0.3;
         if (!small(it) && Math.abs(x - pathX(by)) < PATH_W / 2 + trunk + 4) crowd += 40;
         // The resting place, the tower and the well stand right by the path.
         if (it.type === 'landmark' && LANDMARK_BY_PATH.includes(it.kind)) crowd += Math.min(0.7, Math.abs(Math.abs(x - pathX(by)) - (PATH_W / 2 + hw0 * 0.85 + 7)) / 50);
@@ -6925,6 +7693,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     };
     const grassTotal = grassCount(shown);
     const totalTrees = Math.max(1, shown.length);
+    let footFrom = null;
     const stripMaker = (top, bottom, members, g, strip, last) => {
       const seed = (members[0] ? members[0].it.key : 'g' + g.no) + '#' + strip;
       const make = () => {
@@ -6951,19 +7720,24 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
           got++;
         }
         const fall = seasonNow() === 'autumn';
+        // In snow, the two leave a trail of footprints behind them, and animals their tracks.
+        if (seasonNow() === 'winter') {
+          if (footFrom !== null && bottom > footFrom) body += footprintsMarkup(Math.max(top, footFrom), bottom);
+          for (const m of members) if (m.it.type === 'animal' && !['ducks', 'butterflies', 'frog', 'bird', 'owl'].includes(m.it.kind)) body += pawTrailMarkup(m.it.key + m.it.kind, Math.max(22, Math.min(378, m.x)), m.y);
+        }
         // Lanterns along the path, a little way off it, never inside a trunk.
         const lamps = lampSpots(top, bottom).filter(([lx, ly]) => !members.some((m) => !['animal', 'month'].includes(m.it.type) && Math.abs(m.x - lx) < 9 && Math.abs(m.y - ly) < 12))
           .map(([lx, ly, sd]) => ({ it: { type: 'lamp', side: sd }, x: lx, y: ly }));
         for (const m of members.concat(lamps).sort((p, q) => p.y - q.y)) {
           const { it } = m;
           if (it.type === 'lamp') body += lampMarkup(m.x, m.y, it.side);
-          else if (it.type === 'walkers') body += walkersMarkup(m.x, m.y, it.left, it.s);
+          else if (it.type === 'walkers') body += walkersMarkup(m.x, m.y, it.left, it.s, it.rest);
           else if (it.type === 'deco') body += decoMarkup(it, m.x, m.y);
           else if (it.type === 'landmark') body += landmarkMarkup(it, m.x, m.y);
           else if (it.type === 'month') body += signMarkup(it.key, m.x, m.y);
           else if (it.type === 'animal') body += animalItem(it, Math.max(22, Math.min(378, m.x)), m.y);
           else if (it.type === 'family') {
-            body += `<g class="pick" data-info="a|${it.key}|family" transform="translate(${r1(m.x - 23)} ${r1(m.y - 34.5)}) scale(1.15)">` +
+            body += `<g class="pick" data-info="a|${it.key}|family" transform="translate(${r1(m.x - 18.4)} ${r1(m.y - 27.6)}) scale(0.92)">` +
               `<title>Rehfamilie, entdeckt ${labelFor(it.key)}</title><g class="motif" style="--d:-${hashStr(it.key) % 9}s">${SPRITES.family}</g></g>`;
           } else if (it.type === 'milestone') body += milestoneItem(it, Math.max(70, Math.min(330, m.x)), m.y);
           else if (it.type === 'golden') body += treeItem(it, m.x, m.y);
@@ -6971,7 +7745,14 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
             const sp = speciesFor(it.key);
             if (fall && levelFor(it.sec) >= 2 && sp !== 'tanne' && sp !== 'kiefer') body += litterMarkup(it.key, m.x, m.y, 10 + levelFor(it.sec) * 3);
             const rnd = mulberry32(hashStr(it.key + '#size'));
-            body += treeItem(it, m.x, m.y, 0.92 + rnd() * 0.16);
+            const vary = 0.92 + rnd() * 0.16;
+            body += treeItem(it, m.x, m.y, vary);
+            const lv = levelFor(it.sec);
+            const ts = 0.6 * vary;
+            // A woodpecker knocks on some of the bigger trunks.
+            if (lv >= 4 && hashStr(it.key + '#specht') % 6 === 0 && timeOfDay() !== 'night') body += woodpeckerMarkup(m.x + (sp === 'tanne' || sp === 'kiefer' ? 4.6 : 7) * ts, m.y - 44 * ts, it.key);
+            // In autumn a squirrel digs in its nuts beside some broadleaf trees.
+            if (fall && lv >= 3 && (sp === 'laub' || sp === 'kirsche') && hashStr(it.key + '#nuss') % 4 === 1) body += squirrelDigMarkup(Math.min(386, m.x + 22 * ts + 10), m.y + 1);
           }
         }
         return body;
@@ -6982,7 +7763,16 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       const h = riverStyle(key) === 'brook' ? BROOK_H : RIVER_H;
       const top = y - 6;
       const bottom = top + h;
-      placed.push({ top, bottom, make: () => `<g class="pick" data-info="r|${key}">${riverMarkup(top, h, key)}</g>` });
+      riverMarks.push({ id: 'r|' + key, x: 200, y: top + h * 0.55, h: 20, label: 'Neuer Fluss' });
+      placed.push({ top, bottom, make: () => {
+        // Trees standing right above the bank show in the water, upside down.
+        const refl = [];
+        for (const st of strips) for (const m of st.members) {
+          if (m.it.type !== 'tree' || m.y > top + 8 || m.y < top - 46 || levelFor(m.it.sec) < 3 || refl.length >= 2) continue;
+          refl.push(m);
+        }
+        return `<g class="pick" data-info="r|${key}">${riverMarkup(top, h, key, refl)}</g>`;
+      } });
       // The path bends to run straight over the bridge, and goes on from its far end.
       const cr = riverCrossing(top, h, key);
       pathBends.push({ yA: cr.far[1], xA: cr.far[0], yB: cr.near[1], xB: cr.near[0] });
@@ -7038,7 +7828,14 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
         if (yy < st.top + 10 || yy > st.bottom - 16) continue;
         if (!hidden(yy)) { yw = yy; break; }
       }
-      st.members.push({ it: { type: 'walkers', s: ws, left: Math.round((MILESTONE_SEC - (allSec % MILESTONE_SEC)) / 3600) }, x: pathX(yw), y: yw, hw: 11 * ws, h: 29 * ws });
+      // Something built close by the path: they stop and look at it a while.
+      let rest = null;
+      for (const t of strips) for (const m of t.members) {
+        if (m.it.type !== 'landmark' || Math.abs(m.y - yw) > 46 || Math.abs(m.x - pathX(yw)) > 90) continue;
+        if (!rest || Math.abs(m.y - yw) < Math.abs(rest.y - yw)) rest = m;
+      }
+      st.members.push({ it: { type: 'walkers', s: ws, left: Math.round((MILESTONE_SEC - (allSec % MILESTONE_SEC)) / 3600), rest: rest ? { kind: rest.it.kind, side: rest.x < pathX(yw) ? -1 : 1 } : null }, x: pathX(yw), y: yw, hw: 11 * ws, h: 29 * ws });
+      footFrom = yw + 3;
     }
     // At the bottom, the path runs on out of the picture, fading into the page.
     if (placed.length) {
@@ -7066,6 +7863,23 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     }
     if (!sections.length) sections.push({ y0: 0, y1: y, rows: [] });
     sections[sections.length - 1].y1 += 8;
+    // Everything worth pointing out when it is new, with where it stands.
+    forestMarks = riverMarks.slice();
+    for (const st of strips) {
+      for (const m of st.members) {
+        const it = m.it;
+        let id = null;
+        let label = '';
+        if (it.type === 'tree') { id = 't|' + it.key; label = it.key === dayKey() ? 'Heutiger Baum' : 'Neuer Baum'; }
+        else if (it.type === 'animal') { id = 'a|' + it.key + '|' + it.kind; label = (KIND_INFO[it.kind] || ['', 'Tier'])[1]; }
+        else if (it.type === 'landmark') { id = 'l|' + it.kind + '|' + it.hours; label = LANDMARK_NAME[it.kind]; }
+        else if (it.type === 'milestone') { id = 'm|' + it.hours; label = 'Mammutbaum'; }
+        else if (it.type === 'golden') { id = 'g|' + it.key; label = 'Goldbaum'; }
+        else if (it.type === 'family') { id = 'f|' + it.key; label = 'Rehfamilie'; }
+        if (id) forestMarks.push({ id, x: m.x, y: m.y, h: Math.min(90, m.h || 30), label });
+      }
+    }
+    forestMarks.sort((a, b) => a.y - b.y);
     const vista = vistaMarkup();
     const head = vista.meadow;
     vistaEl.innerHTML = vista.layers.map(([svg, k]) =>
@@ -7080,6 +7894,25 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     fieldSvg.innerHTML = sections.map((sec, i) =>
       `<svg viewBox="0 ${r1(sec.y0)} 400 ${r1(sec.y1 - sec.y0)}" data-i="${i}" aria-hidden="true"></svg>`).join('');
     const els = Array.from(fieldSvg.children);
+    // Shadows of clouds drift slowly over the forest on bright days.
+    {
+      let cs = fieldEl.querySelector('.cloud-shadows');
+      const wx = weatherNow();
+      const show = timeOfDay() !== 'night' && wx !== 'rain' && wx !== 'snow' && shown.length > 0;
+      if (!show) { if (cs) cs.remove(); } else {
+        if (!cs) { cs = document.createElement('div'); cs.className = 'cloud-shadows'; cs.setAttribute('aria-hidden', 'true'); fieldEl.insertBefore(cs, fieldSvg.nextSibling); }
+        const units = sections[sections.length - 1].y1 - sections[0].y0;
+        const n = Math.max(1, Math.round(units / 520));
+        const rc = mulberry32(hashStr('wolkenschatten' + n));
+        let html = '';
+        for (let i = 0; i < n; i++) {
+          const top = ((i + 0.3 + rc() * 0.5) / n) * 100;
+          const w = 300 + rc() * 160;
+          html += `<i style="top:${top.toFixed(2)}%;width:${Math.round(w)}px;height:${Math.round(w * 0.55)}px;animation-duration:${Math.round(80 + rc() * 50)}s;animation-delay:-${Math.round(rc() * 120)}s"></i>`;
+        }
+        cs.innerHTML = html;
+      }
+    }
     const fill = (el) => {
       if (el.dataset.done) return;
       el.dataset.done = '1';
@@ -7131,6 +7964,8 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     forestStats.innerHTML = shown.length ? stats.join('') : '';
 
     findsBlock.hidden = finds.length === 0;
+    $('rareBlock').hidden = shown.length === 0;
+    renderRare();
     renderFinds(finds);
     forestDirty = false;
     forestShownOnce = true;
@@ -7398,7 +8233,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       }
       flush();
     }
-    return `<g class="mtn ${cls}"><path class="mtn-rock" d="${body}"/><path class="mtn-snow" d="${snow}"/>` +
+    return `<g class="mtn ${cls}"><path class="mtn-rock" d="${body}"/><path class="mtn-glow rock" d="${body}"/><path class="mtn-snow" d="${snow}"/><path class="mtn-glow" d="${snow}"/>` +
       `<path class="mtn-shade" d="${shade}"/><path class="mtn-shade deep" d="${deepShade}"/>` +
       `<rect x="-24" y="${base - 34}" width="448" height="40" fill="url(#vhaze-${cls})"/></g>`;
   }
@@ -7435,7 +8270,8 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     // Fair-weather clouds hang over the mountains, in front of the far peaks.
     far += `<g class="vista-clouds" transform="translate(0 -30)"><g class="vc-drift">${fairCloudsMarkup('aussicht')}</g></g>`;
     // In front of the clouds and the far peaks, a balloon drifts by.
-    far += (clear && tod !== 'night' ? balloonMarkup() : '') + `</g>`;
+    far += (clear && tod !== 'night' ? balloonMarkup() : '') +
+      (clear && tod !== 'night' && (season === 'spring' || season === 'summer') ? storksMarkup() : '') + `</g>`;
     // Layer 2: the near range with a waterfall, and low cloud in the valley.
     let near = `<g transform="translate(0 ${VISTA_SKY})">`;
     near += massif('nahe-berge', [
@@ -7833,7 +8669,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     }
     return `<g class="pick" data-info="t|${it.key}|${Math.round(it.sec)}" transform="translate(${tx} ${ty}) scale(${s})">` +
       `<title>${labelFor(it.key)}: ${fmtDur(it.sec)}, ${levelText(it.sec)}</title>` + glow +
-      `<g class="tree${growClass('f:' + it.key, levelFor(it.sec))}">${markup}</g></g>` +
+      `<g class="${levelFor(it.sec) >= 3 ? 'sway' : 'still'}" style="--sw:${r1(5 + (hashStr(it.key) % 40) / 10)}s;--sd:-${hashStr(it.key + '#w') % 9}s"><g class="tree${growClass('f:' + it.key, levelFor(it.sec))}">${markup}</g></g></g>` +
       (it.companion ? companionItem(it, cx, baseY, s) : '') + mushroomsBy(it, cx, baseY, half);
   }
 
@@ -7901,11 +8737,14 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
   }
 
   // Animals that roam get a wrapper for where they are, how they bob and which way they face.
+  const ANIMAL_SCALE = 0.8;
   function animalItem(it, cx, baseY) {
     const [, name] = KIND_INFO[it.kind];
     let body = SPRITES[it.kind];
+    // On cold mornings and in the rutting season the buck's breath shows.
+    if (it.kind === 'deer' && ['autumn', 'winter'].includes(seasonNow())) body += `<g class="breath"><circle cx="38.6" cy="10.6" r="1.4"/><circle cx="40.2" cy="9.8" r="1.1"/></g>`;
     if (MOVERS[it.kind]) body = `<g class="roam" data-k="${it.kind}" data-x="${r1(cx)}"><g class="gait"><g class="face">${body}</g></g></g>`;
-    return `<g class="pick" data-info="a|${it.key}|${it.kind}" transform="translate(${r1(cx - 20)} ${r1(baseY - 30)})">` +
+    return `<g class="pick" data-info="a|${it.key}|${it.kind}" transform="translate(${r1(cx - 20 * ANIMAL_SCALE)} ${r1(baseY - 30 * ANIMAL_SCALE)}) scale(${ANIMAL_SCALE})">` +
       `<title>${name}, entdeckt ${labelFor(it.key)}</title>` +
       `<g class="motif${enterClass(it.key + it.kind, it.key === dayKey())}" style="--d:-${hashStr(it.key) % 9}s">${body}</g></g>`;
   }
@@ -8389,7 +9228,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     // The sky is measured against the clearing, which has no size while hidden.
     if (name === 'timer') renderHero();
     if (name === 'forest' && forestDirty) renderForest();
-    if (name === 'forest') { startMoving(); applyParallax(); }
+    if (name === 'forest') { startMoving(); applyParallax(); greetForest(); }
     requestAnimationFrame(updateToToday);
     if (name === 'weeks') curveAnimate = !reducedMotion();
     if (name === 'weeks' && ringAnimatePending) {
@@ -8606,7 +9445,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
   }
 
   function tipContent(info) {
-    const [type, key, extra] = info.split('|');
+    const [type, key, extra, more] = info.split('|');
     const line = (t) => `<span>${t}</span>`;
     if (type === 't') {
       const sec = Number(extra);
@@ -8618,11 +9457,19 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
         (found.length ? line(`Entdeckt: ${found.map((k) => KIND_INFO[k][1]).join(', ')}`) : '');
     }
     if (type === 'l') {
-      const more = { rast: 'Wegweiser: zu den Bergen 12 km, zur Mühle 3 km', turm: 'Abends brennt oben eine Laterne', baumhaus: 'Abends brennt Licht im Fenster', teich: 'Mit Steg, Seerosen und Fröschen', feenring: 'Leuchtet in der Nacht', hoehle: 'Tagsüber schaut ein Fuchs heraus, nachts fliegen Fledermäuse', bienen: 'Im Sommer summen die Bienen', brunnen: 'Mit Eimer an der Kurbel', holz: 'Die Axt steckt noch im Hackklotz' }[key];
+      const more = { rast: 'Wegweiser: zu den Bergen 12 km, zur Mühle 3 km', turm: 'Abends brennt oben eine Laterne', baumhaus: 'Abends brennt Licht im Fenster', teich: 'Mit Steg, Seerosen und Fröschen', feenring: 'Leuchtet in der Nacht', hoehle: 'Tagsüber schaut ein Fuchs heraus, nachts fliegen Fledermäuse', bienen: 'Im Sommer summen die Bienen', brunnen: 'Mit Eimer an der Kurbel', holz: 'Die Axt steckt noch im Hackklotz',
+        kapelle: 'Abends leuchtet das runde Fenster', zelt: 'Abends brennt die Laterne', sternwarte: 'Nachts öffnet sich die Kuppel für die Sterne', schaukel: 'Sie schwingt leise im Wind',
+        garten: 'Im Frühling Keimlinge, im Sommer Kohl und Sonnenblume, im Herbst Kürbisse', hochsitz: 'Von hier oben sieht man die Rehe', steinkreis: 'Uralt, niemand weiß, wer ihn gebaut hat. Nachts schimmert er',
+        wagen: 'Im Ofen knistert ein Feuer', vogelhaus: 'Tagsüber kommen die Meisen zum Futtern', pavillon: 'Abends leuchtet die Lichterkette', quelle: 'Frisches Wasser sprudelt aus dem Fels',
+        hexenhaus: 'Ein Knusperhäuschen, ganz ohne Hexe', haengematte: 'Mit einem Buch für die Pause', ruine: 'Nachts wohnt eine Eule im Turm', schatz: 'Wer den wohl vergraben hat?' }[key];
       return `<strong>${LANDMARK_NAME[key] || key}</strong>` + line(`Entstanden bei ${extra} Stunden Lernzeit`) + (more ? line(more) : '');
     }
+    if (type === 'x') {
+      const r = (state.rare || {})[key] || { n: 1 };
+      return `<strong>Seltene Sichtung: ${RARE[key] ? RARE[key].name : ''}</strong>` + line(r.n <= 1 ? 'Zum ersten Mal gesehen! Jetzt in eurem Album' : `Schon ${r.n}-mal gesehen`);
+    }
     if (type === 'w') {
-      return `<strong>Mathilda und Philipp</strong>` + line('Unterwegs zu den Bergen') +
+      return `<strong>Mathilda und Philipp</strong>` + line(more ? `Machen gerade Halt: ${LANDMARK_NAME[more] || 'ein Bauwerk'}` : 'Unterwegs zu den Bergen') +
         line(`Noch ${extra} ${extra === '1' ? 'Stunde' : 'Stunden'} bis zum nächsten Mammutbaum`);
     }
     if (type === 'd') {
@@ -8657,8 +9504,61 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     picked = null;
   }
 
+  // Little answers to a tap: a tree rustles and drops a few leaves, the water splashes,
+  // the chapel bell swings, the two wave back, an animal jumps, a bird flies up from the sky.
+  function svgPoint(svg, e) {
+    const m = svg.getScreenCTM();
+    if (!m) return null;
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX;
+    pt.y = e.clientY;
+    return pt.matrixTransform(m.inverse());
+  }
+  function tapFx(svg, html, ms) {
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'tapfx');
+    g.innerHTML = html;
+    svg.appendChild(g);
+    setTimeout(() => g.remove(), ms);
+  }
+  function react(item, e) {
+    if (reducedMotion()) return;
+    const svg = e.target.ownerSVGElement || e.target.closest('svg');
+    const p = svg ? svgPoint(svg, e) : null;
+    const [type, , , ] = (item ? item.dataset.info : '').split('|');
+    const replay = (el, cls, ms) => { if (!el) return; el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms); };
+    if (!item) {
+      if (p && p.y < forestCrestY - 30) {
+        tapFx(svg, `<g transform="translate(${r1(p.x)} ${r1(p.y)})"><g class="fly-up"><path class="bird" d="M-4 0q2 -2.6 4 0q2 -2.6 4 0"/></g></g>`, 2600);
+      }
+      return;
+    }
+    if (type === 't' || type === 'g') {
+      replay(item.querySelector('.sway, .still') || item.firstElementChild, 'rustle', 700);
+      if (p) {
+        let leaves = '';
+        for (let i = 0; i < 5; i++) leaves += `<ellipse class="leaf-fall" style="--lx:${r1((Math.random() - 0.5) * 30)}px;animation-delay:${r1(i * 0.08)}s" cx="${r1(p.x + (Math.random() - 0.5) * 16)}" cy="${r1(p.y + (Math.random() - 0.5) * 8)}" rx="1.6" ry="0.9"/>`;
+        tapFx(svg, leaves, 2400);
+      }
+    } else if (type === 'r' && p) {
+      tapFx(svg, `<ellipse class="splash-ring" cx="${r1(p.x)}" cy="${r1(p.y)}" rx="6" ry="2"/><ellipse class="splash-ring s2" cx="${r1(p.x)}" cy="${r1(p.y)}" rx="6" ry="2"/>` +
+        `<circle class="drop" style="--dx:-5px" cx="${r1(p.x)}" cy="${r1(p.y)}" r="0.8"/><circle class="drop" style="--dx:4px" cx="${r1(p.x)}" cy="${r1(p.y)}" r="0.7"/><circle class="drop" style="--dx:1px" cx="${r1(p.x)}" cy="${r1(p.y)}" r="0.6"/>`, 1600);
+    } else if (type === 'l' && item.classList.contains('kapelle')) {
+      replay(item.querySelector('.bell'), 'ring', 2200);
+      if (p) tapFx(svg, `<text class="note" x="${r1(p.x + 4)}" y="${r1(p.y - 8)}">♪</text><text class="note n2" x="${r1(p.x - 6)}" y="${r1(p.y - 12)}">♫</text>`, 2400);
+    } else if (type === 'w') {
+      replay(item, 'wave', 1900);
+    } else if (type === 'a') {
+      replay(item.querySelector('.motif'), 'jump', 700);
+    }
+  }
   fieldSvg.addEventListener('click', (e) => {
     const item = e.target.closest('[data-info]');
+    react(item, e);
+    if (item && item.dataset.info.startsWith('x|') && !item.dataset.counted) {
+      item.dataset.counted = '1';
+      recordRare(item.dataset.info.split('|')[1]);
+    }
     if (!item || item === picked) { closeTip(); return; }
     if (picked) picked.classList.remove('picked');
     picked = item;
