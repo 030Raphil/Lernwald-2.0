@@ -1290,7 +1290,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 .gust i:nth-child(7) { top: 48%; animation-delay: 2.6s; width: 6px; }
 .app[data-season="spring"] .gust i { background: #f6c9d6; border-radius: 50% 50% 50% 0; width: 6px; height: 5px; }
 @keyframes gust { 0% { opacity: 0; transform: translate(-30px, 0) rotate(0); } 2% { opacity: 0.95; } 9% { transform: translate(45vw, -40px) rotate(260deg); } 17% { opacity: 0.95; transform: translate(105vw, -10px) rotate(560deg); } 18%, 100% { opacity: 0; transform: translate(110vw, 0) rotate(600deg); } }
-.cloud-shadows { position: absolute; left: 6px; right: 6px; top: 0; bottom: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+.cloud-shadows { position: absolute; left: 0; right: 0; top: 0; bottom: 0; pointer-events: none; overflow: hidden; z-index: 1; }
 .cloud-shadows i { position: absolute; left: 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(18, 38, 20, 0.15), rgba(18, 38, 20, 0.09) 55%, rgba(18, 38, 20, 0)); animation: cloud-shadow 100s linear infinite; will-change: transform; }
 @keyframes cloud-shadow { from { transform: translateX(-480px); } to { transform: translateX(560px); } }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cloud-shadows i { opacity: 0.55; } }
@@ -1360,6 +1360,102 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 .fly-up { animation: fly-up 2.4s ease-in both; }
 .fly-up .bird { stroke-width: 1.1; }
 @keyframes fly-up { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(60px, -60px) scale(0.6); opacity: 0; } }
+.wreath { position: absolute; left: 13%; bottom: 6px; width: 82px; height: 44px; pointer-events: none; z-index: 2; overflow: visible; }
+.wr-green { fill: #2f6146; }
+.wr-green.light { fill: #4b8a5f; }
+.wr-berry { fill: #c8372d; }
+.wr-candle { fill: #b8332b; }
+.wr-candle-top { fill: #d14a3f; }
+.wr-wick { fill: none; stroke: #2a2624; stroke-width: 0.5; }
+.wr-glow { fill: url(#g-lamp); opacity: 0.45; }
+.app[data-tod="evening"] .wr-glow, .app[data-tod="night"] .wr-glow { opacity: 0.9; }
+.cflame { fill: #ffcf5a; stroke: #ff9a3a; stroke-width: 0.35; transform-box: fill-box; transform-origin: 50% 100%; animation: flame 0.8s ease-in-out infinite alternate; }
+.advent-btn { position: absolute; right: 13%; bottom: 8px; width: 58px; height: 52px; padding: 0; border: 0; background: none; cursor: pointer; z-index: 3; -webkit-tap-highlight-color: transparent; }
+.advent-btn svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 2px 3px rgba(30, 20, 10, 0.25)); }
+.advent-btn:focus-visible { outline: 2px solid var(--accent, #3f7d5c); outline-offset: 3px; border-radius: 10px; }
+.advent-btn.ready svg { animation: adv-wiggle 3.4s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes adv-wiggle { 0%, 82%, 100% { transform: rotate(0); } 86% { transform: rotate(-5deg); } 90% { transform: rotate(4deg); } 94% { transform: rotate(-2deg); } }
+.adv-house { fill: #a8673f; }
+.adv-roof { fill: #6e3a2c; }
+.adv-snow { fill: #f5f8fb; }
+.adv-win { fill: #f2e2c4; stroke: #6e3a2c; stroke-width: 0.6; }
+.advent-btn.ready .adv-win.today { fill: #ffd25e; animation: adv-glow 1.6s ease-in-out infinite alternate; }
+@keyframes adv-glow { to { fill: #fff1b8; } }
+.adv-badge { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #c8453a; color: #fff; font-size: 12px; font-weight: 700; line-height: 20px; text-align: center; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); }
+.adv-badge:empty { display: none; }
+.advent-card { text-align: left; }
+.advent-lede { margin: -6px 0 14px !important; }
+.advent-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; perspective: 700px; }
+.adv-door { position: relative; aspect-ratio: 1 / 1.05; border-radius: 12px; background: #f1e6cf; overflow: visible; }
+.adv-door button { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 12px; cursor: pointer; font: inherit; color: #fdf6e6;
+  background: linear-gradient(160deg, #b8573d, #8e3b2c); box-shadow: inset 0 0 0 2px rgba(255, 240, 210, 0.35), 0 2px 4px rgba(60, 30, 10, 0.25);
+  transform-origin: 0 50%; transition: transform 0.85s cubic-bezier(0.3, 0.7, 0.3, 1); backface-visibility: hidden; }
+.adv-door:nth-child(3n + 2) button { background: linear-gradient(160deg, #3f7d5c, #2f6146); }
+.adv-door:nth-child(4n + 3) button { background: linear-gradient(160deg, #c99a3e, #a8773a); }
+.adv-door button:disabled { cursor: default; filter: saturate(0.35) brightness(0.92); opacity: 0.7; }
+.adv-door.can button { animation: adv-ready 2.4s ease-in-out infinite; }
+@keyframes adv-ready { 0%, 100% { box-shadow: inset 0 0 0 2px rgba(255, 240, 210, 0.35), 0 2px 4px rgba(60, 30, 10, 0.25); } 50% { box-shadow: inset 0 0 0 2px rgba(255, 240, 210, 0.7), 0 0 14px 2px rgba(255, 210, 110, 0.75); } }
+.adv-door button:focus-visible { outline: 3px solid #ffd25e; outline-offset: 2px; }
+.adv-num { font-family: Georgia, 'Times New Roman', serif; font-size: 26px; font-weight: 700; text-shadow: 0 1px 2px rgba(40, 20, 10, 0.35); }
+.adv-num.small { position: absolute; top: 4px; left: 7px; font-size: 13px; color: #8a7a68; text-shadow: none; }
+.adv-flake { position: absolute; right: 7px; bottom: 5px; font-size: 13px; opacity: 0.8; }
+.adv-door.opening button { transform: rotateY(-108deg); pointer-events: none; }
+.adv-inside { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 4px 5px; border-radius: 12px;
+  background: radial-gradient(circle at 50% 40%, #fffdf6, #f1e6cf); }
+.adv-inside span { font-size: 10.5px; line-height: 1.15; text-align: center; color: #3b2f25; font-weight: 600; hyphens: auto; }
+.adv-icon { width: 78%; height: 58%; overflow: visible; }
+.advent-msg { min-height: 1.4em; margin-top: 12px !important; font-weight: 600; text-align: center; }
+.santa-red { fill: #c8372d; }
+.sled-run { fill: none; stroke: #8e3b2c; stroke-width: 1.1; stroke-linecap: round; }
+.sled-seat { fill: #c8453a; }
+.sled-line { fill: none; stroke: #f2c94c; stroke-width: 0.4; }
+.rudolph { fill: #ff3b2f; }
+.adv-ribbon { fill: none; stroke: #c8372d; stroke-width: 0.7; }
+.adv-bow { fill: #c8372d; stroke: #c8372d; stroke-width: 0.5; }
+.lantern { fill: #2a2624; }
+.candle { fill: #f6efe2; }
+.boot-red { fill: #c8372d; }
+.straw { fill: none; stroke: #e6c983; stroke-width: 1.1; stroke-linecap: round; }
+.aw-r { fill: #c8372d; }
+.aw-w { fill: #f6efe2; }
+.gift.g2 { fill: #3f7d5c; } .gift.g3 { fill: #c99a3e; }
+.gift.gold { fill: #f2c94c; }
+.gift-band.gold { stroke: #fff4c4; }
+.gift-bow { fill: #f2c94c; }
+.gift-bow.gold { fill: #fff4c4; }
+.xm-glow { fill: url(#g-lamp); opacity: 0.35; }
+.field:is([data-tod="evening"], [data-tod="night"]) .xm-glow { opacity: 0.8; }
+.pyr-spin { animation: pyr-spin 2.4s linear infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes pyr-spin { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
+.angel-wing { fill: #ffffff; stroke: #e7dfcf; stroke-width: 0.4; }
+.angel-dress { fill: #fbf4e3; }
+.angel-hair { fill: #e8c25a; }
+.halo { fill: none; stroke: #f2c94c; stroke-width: 0.7; }
+.nk-dark { fill: #2a2624; stroke: #2a2624; stroke-width: 0.4; }
+.nk-coat { fill: #c8372d; }
+.mistel-leaf { fill: #6fa05a; }
+.bauble { fill: #c8372d; }
+.bauble-hi { fill: #ffffff; opacity: 0.5; }
+.cane.big, .cane-stripe.big { stroke-width: 2.6; }
+.cane-stripe.big { stroke-dasharray: 2 2; }
+.snow-angel { fill: color-mix(in srgb, #9fb5c7 60%, #ffffff); opacity: 0.8; }
+.xm-star.big { stroke-width: 0.6; }
+.letter { fill: #fbf7f0; }
+.jar { fill: #e6f1f6; opacity: 0.55; stroke: #ffffff; stroke-width: 0.4; }
+.lamp-glow.small { opacity: 0; }
+.field:is([data-tod="evening"], [data-tod="night"]) .lamp-glow.small { opacity: 0.7; }
+.maria { fill: #4f7fb8; }
+.josef { fill: #8a5a3a; }
+.sleigh { animation: sleigh 70s linear infinite; animation-delay: -22s; }
+@keyframes sleigh { from { transform: translate(-60px, 34px); } to { transform: translate(470px, -8px); } }
+.sleigh-bob { animation: balloon-bob 2.2s ease-in-out infinite alternate; }
+.sl-deer { fill: #6b4a2e; }
+.sl-antler { fill: none; stroke: #a07a52; stroke-width: 0.45; stroke-linecap: round; }
+.sl-rein { fill: none; stroke: #c9a24a; stroke-width: 0.35; }
+.sl-runner { fill: none; stroke: #c9a24a; stroke-width: 0.7; }
+.sl-sack { fill: #a8773a; }
+.sl-spark { fill: #fff6c8; animation: twinkle 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) { .advent-btn.ready svg, .adv-door.can button, .pyr-spin, .sleigh, .sleigh-bob, .sl-spark, .cflame { animation: none; } .adv-door button { transition: none; } }
 .lm-text { font-size: 3.6px; font-weight: 700; fill: color-mix(in srgb, var(--bark) 60%, #1a0f08); }
 .water-fill.iced { fill: var(--win-ice, #dceef5); }
 .moon-ref { fill: #f4f1d8; opacity: 0.7; }
@@ -1841,7 +1937,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 @keyframes wingbeat { from { transform: scaleX(1); } to { transform: scaleX(0.3); } }
 .field .hop-frog { animation: frog-hop 8s ease-in-out infinite; animation-delay: var(--d, 0s); }
 @keyframes frog-hop { 0%, 82%, 100% { transform: translate(0, 0); } 86% { transform: translate(-3px, -7px); } 90% { transform: translate(-6px, 0); } 94% { transform: translate(-3px, -4px); } 97% { transform: translate(0, 0); } }
-.field-sections > svg:not(.live) :is(.wpk-knock, .dig, .dfly, .breath, .sway, .glitter, .obs-star, .lm-swing, .stone-glow, .tit-hop, .spring-flow, .hammock-sway, .treasure-spark, .rapid-foam, .rapid-splash, .bee, .bat, .fairy-spark, .pond-frog, .lamp-glow, .flame, .spark, .bulb, .w-step, .w-bob, .bf-wing, .hop-frog, .seq-spark, .smoke, .bob, .rock, .wheel-turn, .heron-head, .fish-jump, .fish-ring) { animation-play-state: paused; }
+.field-sections > svg:not(.live) :is(.cflame, .pyr-spin, .wpk-knock, .dig, .dfly, .breath, .sway, .glitter, .obs-star, .lm-swing, .stone-glow, .tit-hop, .spring-flow, .hammock-sway, .treasure-spark, .rapid-foam, .rapid-splash, .bee, .bat, .fairy-spark, .pond-frog, .lamp-glow, .flame, .spark, .bulb, .w-step, .w-bob, .bf-wing, .hop-frog, .seq-spark, .smoke, .bob, .rock, .wheel-turn, .heron-head, .fish-jump, .fish-ring) { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .field :is(.bf-wing, .hop-frog) { animation: none; }
 }
@@ -2496,6 +2592,13 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       <div class="shooting-star" aria-hidden="true"></div>
       <div class="visitor hopper" aria-hidden="true"><svg id="hopperSvg" viewBox="-2 -2 44 34"></svg></div>
       <div class="visitor greeter" aria-hidden="true"><svg id="greeterSvg" viewBox="-2 -2 44 34"></svg></div>
+      <svg class="wreath" id="wreath" viewBox="-28 -20 56 30" hidden aria-hidden="true"></svg>
+      <button class="advent-btn" id="adventBtn" type="button" hidden aria-label="Adventskalender öffnen"><svg viewBox="-20 -26 40 30" aria-hidden="true">
+        <path class="adv-house" d="M-15 2V-14L0 -24L15 -14V2Z"/><path class="adv-roof" d="M-17.4 -13.4L0 -25.4L17.4 -13.4L15.6 -12.6L0 -23.4L-15.6 -12.6Z"/>
+        <path class="adv-snow" d="M-17.8 -13.6L0 -26L17.8 -13.6L16 -13.8L0 -24.6L-16 -13.8Z"/>
+        <rect class="adv-win" x="-11" y="-11" width="5" height="5" rx="0.6"/><rect class="adv-win" x="-2.5" y="-11" width="5" height="5" rx="0.6"/><rect class="adv-win" x="6" y="-11" width="5" height="5" rx="0.6"/>
+        <rect class="adv-win" x="-11" y="-3.4" width="5" height="5" rx="0.6"/><rect class="adv-win today" x="-2.5" y="-3.4" width="5" height="5" rx="0.6"/><rect class="adv-win" x="6" y="-3.4" width="5" height="5" rx="0.6"/>
+      </svg><span class="adv-badge" id="adventBadge"></span></button>
       <div class="visitor flutter" aria-hidden="true"><div class="vf-path"><svg viewBox="-8 -6 16 12">
         <path class="vf-wing l" d="M0 0C-3 -5 -7.5 -5 -7 -1.4C-6.6 1.2 -2.4 1 0 0ZM0 0.4C-3 1.2 -5.4 4.4 -3.2 5.2C-1.6 5.6 -0.4 2.6 0 0.4Z"/>
         <path class="vf-wing r" d="M0 0C3 -5 7.5 -5 7 -1.4C6.6 1.2 2.4 1 0 0ZM0 0.4C3 1.2 5.4 4.4 3.2 5.2C1.6 5.6 0.4 2.6 0 0.4Z"/>
@@ -2686,6 +2789,19 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     </div>
   </div>
 
+
+  <div class="sheet bottom" id="advent" hidden role="dialog" aria-modal="true" aria-labelledby="adventTitle">
+    <div class="sheet-card advent-card">
+      <span class="grabber" aria-hidden="true"></span>
+      <div class="settings-head">
+        <h2 id="adventTitle">Adventskalender</h2>
+        <button class="btn settings-close" id="adventClose" type="button">Fertig</button>
+      </div>
+      <p class="muted advent-lede" id="adventLede">Hinter jedem Türchen steckt etwas für euren Wald. Es bleibt bis Neujahr.</p>
+      <ol class="advent-grid" id="adventGrid"></ol>
+      <p class="advent-msg" id="adventMsg" role="status"></p>
+    </div>
+  </div>
   <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="sheet-card">
       <p class="date">Lerneinheit beendet</p>
@@ -2773,7 +2889,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
   // document (kept with their account, so it follows them across devices), and
   // a copy stays in localStorage as a fallback.
   function emptyState() {
-    return { days: {}, golden: {}, session: null, rare: {}, updatedAt: 0 };
+    return { days: {}, golden: {}, session: null, rare: {}, advent: {}, updatedAt: 0 };
   }
 
   function normalize(s) {
@@ -2783,6 +2899,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       golden: s.golden && typeof s.golden === 'object' ? s.golden : {},
       session: s.session && typeof s.session === 'object' ? s.session : null,
       rare: s.rare && typeof s.rare === 'object' ? s.rare : {},
+      advent: s.advent && typeof s.advent === 'object' ? s.advent : {},
       updatedAt: Number(s.updatedAt) || 0,
     };
   }
@@ -2881,6 +2998,8 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       if (!merged.golden[k]) merged.golden[k] = state.golden[k];
     }
     merged.rare = Object.assign({}, merged.rare || {}, state.rare || {});
+    merged.advent = Object.assign({}, merged.advent || {});
+    for (const [yr, doors] of Object.entries(state.advent || {})) merged.advent[yr] = Object.assign({}, merged.advent[yr] || {}, doors);
     state = merged;
     writeLocal();
     updateUI();
@@ -5622,6 +5741,22 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       `<path class="df-wing" d="${oval(-0.6, -1, 1.9, 0.6)}${oval(0.8, -1, 1.9, 0.6)}${oval(-0.4, 0.9, 1.6, 0.5)}${oval(0.6, 0.9, 1.6, 0.5)}" transform="rotate(90 0 0)"/>` +
       `<path class="df-body" d="M-4 0H2.6"/><circle class="df-head" cx="3" cy="0" r="0.75"/></g></g>`;
   }
+  // On Christmas Eve and Christmas night, a sleigh flies past the moon.
+  function sleighNight() {
+    const d = new Date();
+    const t = timeOfDay();
+    return d.getMonth() === 11 && (d.getDate() === 24 || d.getDate() === 25) && (t === 'evening' || t === 'night');
+  }
+  function sleighMarkup() {
+    const deer = (x) => `<g transform="translate(${x} 0)"><path class="sl-deer" d="M-3.4 0Q-3.6 -2 -1 -2.2H2.4L3.6 -3.6L4.6 -3.2L3.8 -1.4Q3.4 0 2.4 0.2L3.4 2.4L2.6 2.6L1.4 0.6H-1.6L-3 2.6L-3.8 2.4L-2.6 0.4Z"/>` +
+      `<path class="sl-antler" d="M3.6 -3.6L3 -6M3 -5L1.8 -6M4.2 -3.4L5.4 -5.6"/></g>`;
+    let trail = '';
+    for (let i = 0; i < 6; i++) trail += `<circle class="sl-spark" style="animation-delay:-${(i * 0.3).toFixed(1)}s" cx="${-14 - i * 4}" cy="${1 + (i % 2) * 1.4}" r="0.6"/>`;
+    return `<g class="sleigh"><g class="sleigh-bob">${trail}` +
+      `<path class="sl-rein" d="M-1 -2.4L11 -1.4L19 -1.2"/>${deer(12)}${deer(21)}<circle class="rudolph" cx="25.4" cy="-2.6" r="0.7"/>` +
+      `<path class="sl-runner" d="M-11 2.6H1Q3 2.6 3 0.6"/><path class="santa-red" d="M-10 2V-3H-1Q1 -3 1 -0.6V2Z"/><path class="sl-sack" d="M-10.6 -3Q-11.6 -7.4 -8 -7Q-6 -6.6 -7 -3Z"/>` +
+      `<path class="santa-red" d="M-5.4 -3V-6.4Q-4 -8 -2.6 -6.4V-3Z"/><circle class="w-skin" cx="-4" cy="-7.6" r="1"/><path class="pav-trim" d="M-5 -7.2Q-4 -5.4 -3 -7.2Z"/><path class="santa-red" d="M-5 -8.2Q-4 -10 -2.6 -8.6Z"/></g></g>`;
+  }
   // Storks gliding over the far mountains in spring and summer.
   function storksMarkup() {
     const stork = (x, y, sc, d) => `<g transform="translate(${x} ${y}) scale(${sc})"><g class="stork-flap" style="animation-delay:-${d}s">` +
@@ -5722,6 +5857,199 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     }).join('');
   }
 
+
+  // ---------- Advent ----------
+  // A calendar of 24 doors from the first of December. Each door, once opened, puts
+  // something Christmassy in the forest, where it stays until New Year's Day.
+  const ADV_SCALE = 1.35;
+  const ADVENT = [
+    ['lichterkette', 'Lichterkette', [21, 15]], ['lebkuchen', 'Lebkuchenherz', [8, 21]], ['schlitten', 'Schlitten', [14, 10]],
+    ['rentier', 'Rentier', [13, 22]], ['laterne', 'Weihnachtslaterne', [6, 19]], ['stiefel', 'Nikolausstiefel', [8, 15]],
+    ['strohstern', 'Strohstern', [9, 27]], ['schneemann', 'Schneemann mit Besen', [11, 28]], ['marktstand', 'Weihnachtsmarkt-Stand', [22, 33]],
+    ['geschenke', 'Geschenkestapel', [12, 15]], ['pyramide', 'Weihnachtspyramide', [10, 28]], ['schwibbogen', 'Schwibbogen', [17, 17]],
+    ['engel', 'Weihnachtsengel', [8, 20]], ['nussknacker', 'Nussknacker', [6, 22]], ['mistel', 'Mistelzweig', [11, 25]],
+    ['kugel', 'Riesen-Christbaumkugel', [8, 17]], ['zuckerstange', 'Zuckerstange', [6, 22]], ['schneeengel', 'Schneeengel', [10, 7]],
+    ['stern', 'Leuchtstern', [8, 28]], ['briefkasten', 'Wunschzettel-Briefkasten', [6, 22]], ['lichtertanne', 'Kleine Lichtertanne', [10, 28]],
+    ['kerzen', 'Kerzen im Schnee', [11, 10]], ['glocken', 'Weihnachtsglocken', [9, 24]], ['krippe', 'Krippe', [19, 24]],
+  ];
+  // Doors in the order they hang on the calendar, mixed up as on a real one.
+  const ADVENT_ORDER = [13, 7, 21, 2, 18, 10, 4, 23, 15, 1, 9, 20, 6, 16, 12, 24, 3, 19, 11, 8, 17, 5, 22, 14];
+  function adventYear(d = new Date()) {
+    const m = d.getMonth() + 1;
+    if (m === 12) return d.getFullYear();
+    if (m === 1 && d.getDate() === 1) return d.getFullYear() - 1;
+    return null;
+  }
+  function adventOpened() {
+    const y = adventYear();
+    return y ? (state.advent || {})[y] || {} : {};
+  }
+  const adventOpenable = (n, d = new Date()) => d.getMonth() === 11 && d.getDate() >= n;
+  // The first Sunday of Advent and how many candles burn today.
+  function adventCandles(d = new Date()) {
+    const y = d.getFullYear();
+    const eve = new Date(y, 11, 24);
+    const fourth = new Date(y, 11, 24 - eve.getDay());
+    const first = new Date(fourth.getFullYear(), fourth.getMonth(), fourth.getDate() - 21);
+    const today = new Date(y, d.getMonth(), d.getDate());
+    if (today < first || (d.getMonth() === 11 && d.getDate() > 26)) return -1;
+    return Math.min(4, Math.floor((today - first) / (7 * 86400000)) + 1);
+  }
+  function adventArt(kind) {
+    const winterSnow = (d) => `<path class="snow" d="${d}"/>`;
+    const fl = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><path class="cflame" d="M0 -3.2Q1.3 -1.4 0.9 -0.2Q0 0.6 -0.9 -0.2Q-1.3 -1.4 0 -3.2Z"/></g>`;
+    const bulbsOn = (pts) => pts.map(([x, y], i) => `<circle class="bulb b${i % 4}" style="animation-delay:-${(i * 0.41) % 2}s" cx="${r1(x)}" cy="${r1(y)}" r="1.25"/>`).join('');
+    const ground = (rx) => `<ellipse class="ground" cx="1" cy="0.4" rx="${rx}" ry="1.8"/>`;
+    switch (kind) {
+      case 'lichterkette': {
+        const pts = [];
+        for (let i = 1; i < 9; i++) { const t = i / 9; pts.push([-18.3 * (1 - t) + 18.3 * t, (1 - t) * (1 - t) * -12.4 + 2 * (1 - t) * t * -3 + t * t * -12.4 + 1.1]); }
+        return ground(20) + `<path class="wood" d="M-19 0V-13.6H-17.6V0ZM17.6 0V-13.6H19V0Z"/><path class="string-wire" d="M-18.3 -12.4Q0 -3 18.3 -12.4"/>` + bulbsOn(pts) + winterSnow(`M-19.2 -13.6h1.8v-0.9h-1.8ZM17.4 -13.6h1.8v-0.9h-1.8Z`);
+      }
+      case 'lebkuchen':
+        return ground(6) + `<path class="wood" d="M-7 0V-21H-5.8V0ZM-6.4 -20.4H1.4V-19.4H-6.4Z"/><path class="string-wire" d="M0.6 -19.4V-15"/>` +
+          `<g transform="translate(0.6 -7)"><path class="ginger" d="M0 -6.6C-2 -9.6 -6.6 -9 -6.4 -5.4C-6.2 -2.4 -2 -0.4 0 1.8C2 -0.4 6.2 -2.4 6.4 -5.4C6.6 -9 2 -9.6 0 -6.6Z"/>` +
+          `<path class="icing-line thin" d="M0 -5.4C-1.6 -7.8 -5 -7.4 -5 -5C-5 -2.8 -1.6 -1.2 0 0.4C1.6 -1.2 5 -2.8 5 -5C5 -7.4 1.6 -7.8 0 -5.4Z"/><circle class="candy-r" cx="-2" cy="-4" r="0.7"/><circle class="candy-g" cx="2" cy="-4" r="0.7"/></g>`;
+      case 'schlitten':
+        return ground(14) + `<path class="sled-run" d="M-12 -1.2H9Q13.4 -1.2 13 -5"/><path class="wood" d="M-9 -1.2V-4.4H-7.8V-1.2ZM5.4 -1.2V-4.4H6.6V-1.2Z"/>` +
+          `<path class="sled-seat" d="M-10.4 -6.6H8.6V-4.4H-10.4Z"/><path class="sled-line" d="M-10.4 -5.5H8.6"/>` +
+          `<rect class="gift g1" x="-6" y="-11" width="6" height="4.4" rx="0.6"/><path class="gift-band" d="M-3 -11V-6.6"/>` + winterSnow('M-10.6 -6.6Q-1 -8 8.8 -6.6V-6.2H-10.6Z');
+      case 'rentier':
+        return ground(12) + `<g transform="translate(-12 -18) scale(0.6)">${SPRITES.deer}<circle class="rudolph" cx="38.6" cy="10.8" r="1.6"/><path class="adv-ribbon" d="M27 12.6q2 1.6 4 0"/><circle class="lm-gold" cx="29" cy="14" r="0.9"/></g>`;
+      case 'laterne':
+        return ground(5) + `<path class="lamp-post" d="M-0.7 0V-8H0.7V0ZM-3 -8H3V-7H-3Z"/><circle class="lamp-glow" cx="0" cy="-12" r="10"/>` +
+          `<path class="lantern" d="M-3.6 -8V-15.4H3.6V-8Z"/><path class="lamp-glass" d="M-2.6 -9V-14.4H2.6V-9Z"/><path class="candle" d="M-0.6 -9V-11.4H0.6V-9Z"/>${fl(0, -11.4, 0.6)}` +
+          `<path class="hut-roof" d="M-4.6 -15.2L0 -18.6L4.6 -15.2Z"/><path class="adv-ribbon" d="M-3.4 -15.6l-1.6 2.6M3.4 -15.6l1.6 2.6"/>` + winterSnow('M-4.8 -15.2L0 -19L4.8 -15.2L3.8 -15.4L0 -17.8L-3.8 -15.4Z');
+      case 'stiefel':
+        return ground(7) + `<path class="cane" d="M-1.4 -11V-15.2Q-1.4 -17.4 0.8 -17"/><path class="cane-stripe" d="M-1.4 -11V-15.2Q-1.4 -17.4 0.8 -17"/>` +
+          `<circle class="candy-g" cx="1.6" cy="-13" r="1.6"/><path class="boot-red" d="M-4.4 -12H2.2V-4.2Q6.4 -4.4 7 -1.4V0H-4.4Z"/><path class="pav-trim" d="M-5 -13.6H2.8V-11.4H-5Z"/>`;
+      case 'strohstern':
+        return ground(7) + `<path class="wood" d="M-7.6 0V-27H-6.4V0ZM-7 -26.4H0.8V-25.4H-7Z"/><path class="string-wire" d="M0 -25.4V-22"/>` +
+          `<path class="straw" d="M0 -22V-10M-6 -16H6M-4.2 -20.2L4.2 -11.8M4.2 -20.2L-4.2 -11.8"/><circle class="candy-r" cx="0" cy="-16" r="0.9"/>`;
+      case 'schneemann':
+        return ground(10) + `<circle class="sm-snow" cx="0" cy="-5.6" r="6.2"/><circle class="sm-snow" cx="0" cy="-14.4" r="4.6"/><circle class="sm-snow" cx="0" cy="-21.6" r="3.6"/>` +
+          `<path class="wood" d="M5.2 -2L9.6 -25.4L10.6 -25.2L6.4 -2Z"/><path class="straw" d="M4.4 -1.6l1.6 -4.4M5.4 -1.4l1.2 -4.6M6.4 -1.2l0.6 -4.8M7.4 -1.2l0 -4.6"/>` +
+          `<path class="sm-coal" d="${oval(-1.2, -22.4, 0.5, 0.5)}${oval(1.2, -22.4, 0.5, 0.5)}${oval(0, -13.4, 0.55, 0.55)}${oval(0, -10.4, 0.55, 0.55)}"/><path class="sm-nose" d="M0 -21.2L4.4 -20.6L0 -20Z"/>` +
+          `<path class="sm-scarf" d="M-3.4 -18.6Q0 -17.4 3.4 -18.6V-17.2Q0 -16 -3.4 -17.2ZM1.4 -17.4L2.8 -12.6L1.2 -12.4L0.4 -17Z"/>` +
+          `<path class="santa-red" d="M-3.6 -24.6Q-1 -31.2 4.6 -29.4Q1.4 -28.6 3.6 -24.6Z"/><path class="pav-trim" d="M-4 -25.4H4V-23.8H-4Z"/><circle class="pav-trim" cx="4.8" cy="-29.4" r="1.1"/>`;
+      case 'marktstand': {
+        let aw = '';
+        for (let i = 0; i < 6; i++) aw += `<path class="${i % 2 ? 'aw-w' : 'aw-r'}" d="M${-21 + i * 7} -24H${-14 + i * 7}L${-14.6 + i * 6.8} -19.4H${-20.6 + i * 6.8}Z"/>`;
+        const pts = [];
+        for (let i = 0; i < 9; i++) pts.push([-18 + i * 4.5, -18.4 + (i % 2) * 0.6]);
+        return ground(22) + `<path class="wood" d="M-19 0V-24H-17.6V0ZM17.6 0V-24H19V0Z"/><path class="hut-wall" d="M-17.6 -19.4H17.6V-9H-17.6Z"/>` +
+          `<path class="hut-roof" d="M-22.4 -23.6L0 -32.6L22.4 -23.6Z"/>` + aw +
+          `<path class="wood" d="M-20 -9H20V-6.8H-20ZM-18.6 -6.8V0H-16.8V-6.8ZM16.8 -6.8V0H18.6V-6.8Z"/><path class="hut-plank" d="M-17.6 -4H17.6"/>` +
+          `<path class="boot-red" d="M-12 -12.6H-9.6V-9H-12ZM-7 -12.6H-4.6V-9H-7Z"/><circle class="ginger" cx="6" cy="-11" r="2"/><circle class="ginger" cx="10.6" cy="-10.6" r="1.6"/>` +
+          `<text class="lm-text" x="0" y="-14.4" text-anchor="middle">Glühwein</text>` + bulbsOn(pts) + winterSnow('M-22.8 -23.6L0 -33L22.8 -23.6L21.4 -23.8L0 -31.6L-21.4 -23.8Z');
+      }
+      case 'geschenke':
+        return ground(12) + `<rect class="gift g0" x="-11" y="-9" width="12" height="9" rx="0.8"/><path class="gift-band" d="M-5 -9V0M-11 -4.6H1"/>` +
+          `<rect class="gift g1" x="0" y="-7" width="10" height="7" rx="0.8"/><path class="gift-band" d="M5 -7V0M0 -3.6H10"/>` +
+          `<rect class="gift g3" x="-7" y="-15" width="8" height="6" rx="0.8"/><path class="gift-band" d="M-3 -15V-9"/><path class="gift-bow" d="M-3 -15q-3.4 -3.4 -3.6 -0.4ZM-3 -15q3.4 -3.4 3.6 -0.4Z"/>`;
+      case 'pyramide': {
+        let candles = '';
+        for (const [x, y] of [[-8, -6], [8, -6], [-6, -14], [6, -14], [-4, -21], [4, -21]]) candles += `<path class="candle" d="M${x - 0.6} ${y}V${y - 2.6}H${x + 0.6}V${y}Z"/>${fl(x, y - 2.6, 0.55)}`;
+        return ground(10) + `<path class="wood" d="M-0.5 0V-25H0.5V0Z"/><path class="wood" d="M-9.6 -6H9.6V-4.8H-9.6ZM-7.6 -14H7.6V-12.8H-7.6ZM-5.6 -21H5.6V-19.8H-5.6ZM-9 -4.8V0H-8V-4.8ZM8 -4.8V0H9V-4.8ZM-7 -12.8V-6H-6V-12.8ZM6 -12.8V-6H7V-12.8ZM-5 -19.8V-14H-4V-19.8ZM4 -19.8V-14H5V-19.8Z"/>` +
+          `<path class="nk-coat" d="M-3 -6V-9.4H-1.6V-6ZM1.6 -6V-9H3V-6ZM-2 -14V-16.6H-0.8V-14Z"/><path class="angel-dress" d="M1.2 -14V-17H2.4V-14Z"/>` + candles +
+          `<g transform="translate(0 -26)"><g class="pyr-spin"><path class="wood" d="M-8 -0.6H8V0.6H-8Z"/><path class="wood" d="${oval(-6, 0, 2.6, 0.9)}${oval(6, 0, 2.6, 0.9)}"/></g></g>`;
+      }
+      case 'schwibbogen': {
+        let cand = '';
+        for (let i = 0; i < 7; i++) {
+          const a = Math.PI * (0.08 + (i / 6) * 0.84);
+          const x = -Math.cos(a) * 14.6;
+          const y = -4 - Math.sin(a) * 11.6;
+          cand += `<path class="candle" d="M${r1(x - 0.6)} ${r1(y)}V${r1(y - 2.6)}H${r1(x + 0.6)}V${r1(y)}Z"/>${fl(r1(x), r1(y - 2.6), 0.55)}`;
+        }
+        return ground(17) + `<path class="wood" fill-rule="evenodd" d="M-16 0V-4A16 12.8 0 0 1 16 -4V0ZM-13 0V-4A13 9.8 0 0 0 13 -4V0Z"/>` +
+          `<path class="tunnel" d="M-9 0V-4L-7 -6L-5 -4V0ZM-3 0V-6H2V0ZM4 0V-3.6L6.4 -6L8.8 -3.6V0ZM-1 -6L-0.5 -9.4L0 -6Z"/><path class="wood" d="M-17 0H17V1.4H-17Z"/>` + cand;
+      }
+      case 'engel':
+        return ground(7) + `<path class="angel-wing" d="${oval(-4.2, -11, 3.4, 4.6)}${oval(4.2, -11, 3.4, 4.6)}"/><path class="angel-dress" d="M-4.6 0L-1.4 -12H1.4L4.6 0Z"/>` +
+          `<path class="lm-gold" d="M-4.2 -1.4H4.2V0H-4.2Z"/><circle class="w-skin" cx="0" cy="-14" r="2.3"/><path class="angel-hair" d="M-2.4 -14Q-2.6 -16.6 0 -16.6Q2.6 -16.6 2.4 -14Q2.6 -11.6 2 -11Q1.6 -14 0 -14.6Q-1.6 -14 -2 -11Q-2.6 -11.6 -2.4 -14Z"/>` +
+          `<ellipse class="halo" cx="0" cy="-17.8" rx="2.8" ry="0.8"/><path class="lm-gold" d="M1.6 -10L6 -12.4L6.2 -11.4Z"/>`;
+      case 'nussknacker':
+        return ground(6) + `<path class="nk-dark" d="M-3 0V-7H-0.6V0ZM0.6 0V-7H3V0Z"/><path class="nk-coat" d="M-3.6 -7V-14.4H3.6V-7Z"/><path class="pav-trim" d="M-3.6 -9H3.6V-8H-3.6Z"/>` +
+          `<path class="lm-gold" d="M-0.5 -14V-9.4H0.5V-14Z"/><path class="nk-coat" d="M-5 -14L-3.6 -14.4V-9L-5 -9.4Z"/><circle class="w-skin" cx="0" cy="-16.6" r="2.4"/>` +
+          `<path class="pav-trim" d="M-2.4 -16Q0 -12.4 2.4 -16L2.2 -14.4Q0 -13 -2.2 -14.4Z"/><path class="nk-dark" d="M-1.2 -15H1.2"/><path class="nk-dark" d="M-2.6 -18.6V-22.4H2.6V-18.6Z"/><path class="lm-gold" d="M-2.6 -19.4H2.6V-18.8H-2.6ZM-0.6 -22.4l0.6 -1.4l0.6 1.4Z"/>`;
+      case 'mistel':
+        return ground(10) + `<path class="wood" d="M-10 0V-24H-8.6V0ZM8.6 0V-24H10V0ZM-10.6 -24.6H10.6V-23H-10.6Z"/><path class="string-wire" d="M0 -23V-18"/>` +
+          `<path class="mistel-leaf" d="${oval(-2.6, -15, 2.6, 1)}${oval(2.6, -15, 2.6, 1)}${oval(-1.6, -12.4, 2.4, 0.9)}${oval(1.8, -12.6, 2.4, 0.9)}"/>` +
+          `<path class="pav-trim" d="${oval(-0.6, -14, 0.6, 0.6)}${oval(0.8, -13.4, 0.6, 0.6)}${oval(0, -12.4, 0.55, 0.55)}"/><path class="adv-bow" d="M0 -17.6q-2.6 -2.4 -2.8 0.2ZM0 -17.6q2.6 -2.4 2.8 0.2ZM-0.4 -17.4l-1 2.6M0.4 -17.4l1 2.6"/>` + winterSnow('M-10.8 -24.6H10.8V-25.4H-10.8Z');
+      case 'kugel':
+        return ground(8) + `<circle class="bauble" cx="0" cy="-7.4" r="7.2"/><path class="pav-trim" d="M-6.8 -8.6Q0 -5.4 6.8 -8.6L6.6 -7.4Q0 -4.2 -6.6 -7.4Z"/>` +
+          `<path class="bauble-hi" d="M-4.6 -10.6Q-3.4 -13.4 -0.6 -13.8Q-3 -12.2 -3.4 -9.6Z"/><path class="lm-gold" d="M-1.6 -14.4H1.6V-16.4H-1.6Z"/><path class="string-wire" d="M0 -16.4q-1.4 -2 0 -2.4q1.4 0.4 0 2.4"/>` + winterSnow('M-6 -0.4Q0 -2 6 -0.4Q0 1 -6 -0.4Z');
+      case 'zuckerstange':
+        return ground(5) + `<path class="cane big" d="M0 0V-16Q0 -21 4.4 -20.6Q7.8 -19.8 7.2 -16.4"/><path class="cane-stripe big" d="M0 0V-16Q0 -21 4.4 -20.6Q7.8 -19.8 7.2 -16.4"/><path class="adv-bow" d="M0 -12q-3 -2.6 -3.2 0.4ZM0 -12q3 -2.6 3.2 0.4Z"/>`;
+      case 'schneeengel':
+        return `<path class="snow-angel" d="M0 -6.4Q-1.6 -6.4 -1.6 -4.8Q-1.6 -3.4 0 -3.4Q1.6 -3.4 1.6 -4.8Q1.6 -6.4 0 -6.4ZM-1.8 -3.2Q-8.4 -6.4 -9.6 -3Q-8.8 -0.6 -3.4 -1.4L-4.4 1.8Q0 3 4.4 1.8L3.4 -1.4Q8.8 -0.6 9.6 -3Q8.4 -6.4 1.8 -3.2Z"/><path class="treasure-spark" d="M7 -8l0.5 1.3l1.3 0.5l-1.3 0.5l-0.5 1.3l-0.5 -1.3l-1.3 -0.5l1.3 -0.5Z"/>`;
+      case 'stern':
+        return ground(5) + `<path class="wood" d="M-0.6 0V-20H0.6V0Z"/><circle class="lamp-glow" cx="0" cy="-23" r="11"/>` +
+          `<path class="xm-star big" d="M0 -29.6L1.9 -25L6.8 -24.8L3 -21.8L4.3 -17L0 -19.8L-4.3 -17L-3 -21.8L-6.8 -24.8L-1.9 -25Z"/>`;
+      case 'briefkasten':
+        return ground(5) + `<path class="wood" d="M-0.7 0V-12H0.7V0Z"/><path class="boot-red" d="M-4.6 -12V-19Q-4.6 -21.6 0 -21.6Q4.6 -21.6 4.6 -19V-12Z"/><path class="nk-dark" d="M-2.6 -18.4H2.6V-17.6H-2.6Z"/>` +
+          `<path class="letter" d="M-1.8 -20.6L2.4 -21.4L2.8 -18.2L-1.4 -17.4Z"/><path class="candy-r" d="M0.6 -19.6l-0.6 -0.6a0.4 0.4 0 0 1 0.6 -0.3a0.4 0.4 0 0 1 0.6 0.3Z"/><path class="lm-gold" d="M-2.4 -15.4Q0 -13.4 2.4 -15.4Q1.6 -14 2.6 -13.2"/>` + winterSnow('M-4.6 -19.4Q-4.6 -22.2 0 -22.2Q4.6 -22.2 4.6 -19.4Q0 -20.6 -4.6 -19.4Z');
+      case 'lichtertanne': {
+        const tiers = [[0, 9.6, 8], [-6.4, 7.6, 7.4], [-12, 5.6, 6.8], [-17, 3.6, 5.6]];
+        let fir = '';
+        const pts = [];
+        for (const [dy, w, h] of tiers) {
+          fir += `M0 ${dy - h}L${w} ${dy}Q0 ${dy + 1.2} ${-w} ${dy}Z`;
+          pts.push([-w * 0.5, dy - 1.4], [w * 0.4, dy - 1.8]);
+        }
+        return ground(9) + `<path class="wood" d="M-1 0V-2.6H1V0Z"/><g transform="translate(0 -2.4)"><path class="xm-fir" d="${fir}"/>${bulbsOn(pts)}</g>` +
+          `<path class="xm-star" d="M0 -27L0.9 -24.8L3.2 -24.7L1.4 -23.3L2 -21L0 -22.3L-2 -21L-1.4 -23.3L-3.2 -24.7L-0.9 -24.8Z"/>` + winterSnow('M0 -24.4L3 -20.6Q0 -21.2 -3 -20.6Z');
+      }
+      case 'kerzen': {
+        let c = '';
+        for (const [x, h] of [[-6.6, 5.4], [0, 7], [6.6, 4.6]]) c += `<circle class="lamp-glow small" cx="${x}" cy="${-h - 2}" r="5"/><path class="jar" d="M${x - 2.4} 0V${-h - 1}H${x + 2.4}V0Z"/><path class="candle" d="M${x - 1.1} -0.4V${-h + 1}H${x + 1.1}V-0.4Z"/>${fl(x, -h + 1, 0.75)}`;
+        return `<path class="snow" d="M-11 0.6Q0 -3 11 0.6Q0 2 -11 0.6Z"/>` + c;
+      }
+      case 'glocken':
+        return ground(8) + `<path class="wood" d="M-9 0V-24H-7.8V0ZM-8.4 -23.4H4.6V-22.4H-8.4Z"/><path class="string-wire" d="M0 -22.4V-19M3.6 -22.4V-17"/>` +
+          `<path class="lm-gold" d="M-3.4 -12Q-3.4 -19 0 -19Q3.4 -19 3.4 -12L4.2 -11H-4.2Z"/><circle class="nk-dark" cx="0" cy="-10.6" r="0.8"/>` +
+          `<path class="lm-gold" d="M0.8 -10Q0.8 -17 3.8 -17Q6.8 -17 6.8 -10L7.6 -9H0Z"/><circle class="nk-dark" cx="3.8" cy="-8.6" r="0.7"/>` +
+          `<path class="adv-bow" d="M1.6 -20q-3.4 -3 -3.6 0.4ZM1.6 -20q3.4 -3 3.6 0.4ZM1.2 -19.8l-1.4 3.6M2 -19.8l1.4 3.6"/>`;
+      case 'krippe':
+        return ground(19) + `<path class="hut-wall" d="M-16 0V-16H16V0Z"/><path class="hut-plank" d="M-16 -5.4H16M-16 -10.8H16"/><path class="tunnel" d="M-13 0V-13H13V0Z" opacity="0.55"/>` +
+          `<path class="wood" d="M-17 0V-17H-15.6V0ZM15.6 0V-17H17V0Z"/><path class="hut-roof" d="M-20 -15.4L0 -23.4L20 -15.4L18.6 -14.6L0 -21.6L-18.6 -14.6Z"/>` +
+          `<path class="xm-star" d="M0 -32L1.2 -29.2L4.2 -29L1.8 -27.2L2.6 -24.2L0 -26L-2.6 -24.2L-1.8 -27.2L-4.2 -29L-1.2 -29.2Z"/><circle class="lamp-glow" cx="0" cy="-28" r="8"/>` +
+          `<path class="maria" d="M-11 0L-9 -10Q-7.6 -12.4 -6 -10L-4.4 0Z"/><circle class="w-skin" cx="-7.6" cy="-11.4" r="1.5"/><path class="maria" d="M-9.4 -11.2Q-7.6 -14.6 -5.8 -11.2Q-7.6 -12.4 -9.4 -11.2Z"/>` +
+          `<path class="josef" d="M5 0L6.6 -11Q8.4 -13.4 10.2 -11L11.8 0Z"/><circle class="w-skin" cx="8.4" cy="-12.4" r="1.5"/><path class="wood" d="M12.6 0L13.6 -15H14.4L13.4 0Z"/>` +
+          `<path class="wood" d="M-3.6 0L-2.6 -4.4H2.6L3.6 0Z"/><path class="straw" d="M-2.8 -4.4l0.6 -1M-1.6 -4.4l0.2 -1.2M0 -4.4V-5.6M1.4 -4.4l-0.2 -1.2M2.6 -4.4l-0.6 -1"/><ellipse class="pav-trim" cx="0" cy="-5" rx="1.8" ry="0.9"/><circle class="w-skin" cx="1.2" cy="-5.4" r="0.7"/>` +
+          winterSnow('M-20.4 -15.4L0 -23.8L20.4 -15.4L19 -15.8L0 -22.4L-19 -15.8Z');
+      default:
+        return '';
+    }
+  }
+  // The wreath on the clearing in the timer: a candle more for every Sunday in Advent.
+  function wreathMarkup(lit) {
+    let needles = '';
+    const rw = mulberry32(hashStr('kranz'));
+    for (let i = 0; i < 34; i++) {
+      const a = (i / 34) * Math.PI * 2;
+      const x = Math.cos(a) * 20;
+      const y = Math.sin(a) * 6.4;
+      needles += oval(x, y, 4.4 + rw() * 1.4, 2 + rw() * 0.6);
+    }
+    let berries = '';
+    for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2 + 0.3; berries += oval(Math.cos(a) * 21, Math.sin(a) * 6.8 - 1, 1.1, 1.1); }
+    const pos = [[-13, -3], [13, -3], [-8, 3.4], [8, 3.4]];
+    // Lit in the order of the Sundays, back left first.
+    let candles = '';
+    pos.sort((p, q) => p[1] - q[1]);
+    pos.forEach(([x, y], i) => {
+      const on = i < lit;
+      candles += `<path class="wr-candle" d="M${x - 2} ${y}V${y - 11 + i * 0.8}H${x + 2}V${y}Z"/><ellipse class="wr-candle-top" cx="${x}" cy="${y - 11 + i * 0.8}" rx="2" ry="0.6"/>` +
+        (on ? `<circle class="wr-glow" cx="${x}" cy="${y - 15 + i * 0.8}" r="9"/><g transform="translate(${x} ${y - 11.2 + i * 0.8}) scale(1.4)"><path class="cflame" d="M0 -3.2Q1.3 -1.4 0.9 -0.2Q0 0.6 -0.9 -0.2Q-1.3 -1.4 0 -3.2Z"/></g>` : `<path class="wr-wick" d="M${x} ${y - 11 + i * 0.8}v-1.4"/>`);
+    });
+    const back = candles.split('<path class="wr-candle"').slice(1, 3).map((c) => '<path class="wr-candle"' + c).join('');
+    const front = candles.split('<path class="wr-candle"').slice(3).map((c) => '<path class="wr-candle"' + c).join('');
+    return `<ellipse class="ground" cx="1" cy="5" rx="26" ry="4"/><path class="wr-green" d="${needles}"/>${back}` +
+      `<path class="wr-green light" d="${needles.split('M').filter((x, i) => i % 3 === 1).map((x) => 'M' + x).join('')}"/><path class="wr-berry" d="${berries}"/>${front}`;
+  }
+
   // ---------- seasonal things ----------
   const DECO_SIZE = { xmas: [20, 64], snowman: [12, 30], pumpkins: [16, 14], eggs: [16, 10], campfire: [26, 26] };
   function easterSunday(year) {
@@ -5740,6 +6068,14 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     const month = Math.floor((h + l - 7 * m + 114) / 31);
     const day = ((h + l - 7 * m + 114) % 31) + 1;
     return new Date(year, month - 1, day);
+  }
+  // Christmas Eve until Boxing Day.
+  function isHolyNight(d = new Date()) { return d.getMonth() === 11 && d.getDate() >= 24 && d.getDate() <= 26; }
+  // Learned on Christmas Eve: a golden present under the tree.
+  function goldGift() {
+    const d = new Date();
+    const k = `${d.getFullYear()}-12-24`;
+    return !!(state.days[k] && state.days[k].sec > 0) || (dayKey() === k && liveSec(k) > 0);
   }
   function decoKinds(d = new Date()) {
     const m = d.getMonth() + 1;
@@ -5783,6 +6119,16 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
         `<path class="xm-star" d="M0 -66L1.8 -61.6L6.4 -61.4L2.8 -58.6L4 -54L0 -56.6L-4 -54L-2.8 -58.6L-6.4 -61.4L-1.8 -61.6Z"/>` +
         `<rect class="gift g0" x="8" y="-6" width="8" height="6" rx="0.8"/><path class="gift-band" d="M12 -6V0M8 -3.4H16"/>` +
         `<rect class="gift g1" x="-17" y="-5" width="7" height="5" rx="0.8"/><path class="gift-band" d="M-13.5 -5V0M-17 -2.6H-10"/>`;
+      // Christmas Eve to Boxing Day: a big tree, lit all over, with presents piled beneath.
+      if (isHolyNight()) {
+        body = `<g transform="scale(1.6)">${body.replace('<ellipse class="ground" cx="2" cy="1" rx="30" ry="3.4"/>', '')}</g>` +
+          `<ellipse class="ground" cx="3" cy="1" rx="46" ry="4"/><circle class="xm-glow" cx="0" cy="-60" r="52"/>` +
+          `<rect class="gift g2" x="22" y="-9" width="11" height="9" rx="1"/><path class="gift-band" d="M27.5 -9V0M22 -4.6H33"/>` +
+          `<rect class="gift g3" x="-34" y="-7" width="10" height="7" rx="1"/><path class="gift-band" d="M-29 -7V0M-34 -3.6H-24"/>` +
+          `<rect class="gift g0" x="-8" y="-5" width="7" height="5" rx="0.8"/><path class="gift-band" d="M-4.5 -5V0"/>` +
+          (goldGift() ? `<rect class="gift gold" x="4" y="-10" width="12" height="10" rx="1"/><path class="gift-band gold" d="M10 -10V0M4 -5H16"/>` +
+            `<path class="gift-bow gold" d="M10 -10q-4 -4 -4.4 -0.6ZM10 -10q4 -4 4.4 -0.6Z"/><path class="treasure-spark" d="M18 -16l0.7 1.8l1.8 0.7l-1.8 0.7l-0.7 1.8l-0.7 -1.8l-1.8 -0.7l1.8 -0.7Z"/>` : '');
+      }
     } else if (k === 'snowman') {
       body = `<ellipse class="ground" cx="1.6" cy="0.6" rx="11" ry="2"/>` +
         `<circle class="sm-snow" cx="0" cy="-6" r="7"/><circle class="sm-snow" cx="0" cy="-16" r="5.2"/><circle class="sm-snow" cx="0" cy="-24.4" r="4"/>` +
@@ -5868,6 +6214,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     let hatP = '';
     let scarfM = '';
     let scarfP = '';
+    const xmasHats = (() => { const d = new Date(); return d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() === 1); })();
     if (cold) {
       hatM = `<path class="w-hat-m" d="M-7.9 -24.3Q-8.2 -28.7 -5 -28.8Q-1.8 -28.7 -2.1 -24.3Z"/><path class="w-hat-band" d="M-8.1 -25H-1.9V-23.7H-8.1Z"/><circle class="w-pom" cx="-5" cy="-29.3" r="1.15"/>`;
       hatP = `<path class="w-hat-p" d="M2.3 -25.4Q2 -29.9 5.1 -30Q8.2 -29.9 7.9 -25.4Z"/><path class="w-hat-band p" d="M2.1 -26H8.1V-24.6H2.1Z"/><circle class="w-pom" cx="5.1" cy="-30.5" r="1.15"/>`;
@@ -5876,6 +6223,10 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     } else if (sunny) {
       hatM = `<path class="w-straw" d="${oval(-5, -25.9, 4.9, 1.15)}"/><path class="w-straw" d="M-7.5 -25.8Q-7.6 -29 -5 -29Q-2.4 -29 -2.5 -25.8Z"/><path class="w-ribbon" d="M-7.5 -26.6H-2.5V-25.7H-7.5Z"/>`;
       hatP = `<path class="w-straw" d="${oval(5.1, -27.1, 4.5, 1.05)}"/><path class="w-straw" d="M2.9 -27Q2.9 -30 5.1 -30Q7.3 -30 7.3 -27Z"/><path class="w-ribbon p" d="M2.9 -27.8H7.3V-27H2.9Z"/>`;
+    }
+    if (xmasHats) {
+      hatM = `<path class="santa-red" d="M-8 -24.6Q-6.8 -30.8 -1.2 -30.2Q-0.4 -29.8 -0.8 -29Q-3.6 -29.4 -2.2 -24.6Z"/><path class="pav-trim" d="M-8.3 -25.3H-1.8V-23.6H-8.3Z"/><circle class="pav-trim" cx="-0.7" cy="-29.4" r="1.15"/>`;
+      hatP = `<path class="santa-red" d="M2.1 -25.8Q3.4 -32.2 9.2 -31.4Q10 -31 9.6 -30.2Q6.8 -30.6 8 -25.8Z"/><path class="pav-trim" d="M1.8 -26.5H8.4V-24.8H1.8Z"/><circle class="pav-trim" cx="9.7" cy="-30.6" r="1.15"/>`;
     }
     const umbrella = rain
       ? `<path class="w-shaft" d="M7.6 -25.4L1.2 -39.6"/><path class="w-umbrella" d="M-12.6 -35.6Q-11 -45.6 1.6 -45.4Q13.6 -45.2 15.4 -35.2Q12.2 -36.8 8.6 -35.4Q5.2 -37.2 1.4 -35.4Q-2.6 -37.2 -5.8 -35.4Q-9.2 -37.2 -12.6 -35.6Z"/>` +
@@ -6484,10 +6835,38 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     return Math.round(Math.max(-1, Math.min(1, (p[0] - 200) / 150)) * 2) / 2;
   }
 
-  // A cast shadow on the ground, pointing away from the light: long when the sun is low.
+  // A cast shadow on the ground, pointing away from the light: long when the sun is low,
+  // and as long as the tree is big, so a sapling throws a small one and an old oak a wide one.
   function shadowMarkup(width) {
     const L = lightDir();
-    return `<ellipse class="ground" cx="${r1(100 - L * 64)}" cy="215" rx="${r1(width + Math.abs(L) * 62)}" ry="${r1(5.5 - Math.abs(L) * 0.8)}"/>`;
+    const reach = Math.abs(L) * width * 0.9;
+    return `<ellipse class="ground" cx="${r1(100 - Math.sign(L) * reach * 0.95)}" cy="215" rx="${r1(width + reach)}" ry="${r1(Math.min(6, 2.6 + width * 0.05) - Math.abs(L) * 0.6)}"/>`;
+  }
+  // Shadows lie on the ground. They are taken out of each thing and drawn first, beneath
+  // everything in the strip, so no shadow falls over something standing behind it.
+  // (An animal keeps its own, which moves with it.)
+  function liftShadows(html) {
+    const re = /<g\b([^>]*)>|<\/g>|<ellipse class="ground"[^>]*\/>/g;
+    const stack = [];
+    let shadows = '';
+    let out = '';
+    let last = 0;
+    let m;
+    while ((m = re.exec(html))) {
+      const tok = m[0];
+      if (tok === '</g>') { stack.pop(); continue; }
+      if (tok.charCodeAt(1) === 103) {
+        const t = /transform="([^"]*)"/.exec(m[1]);
+        stack.push({ t: t ? t[1] : null, moves: /class="[^"]*\b(roam|motif|w-step|lm-swing|hammock-sway)\b/.test(m[1]) });
+        continue;
+      }
+      if (stack.some((e) => e.moves) || stack.slice(1).some((e) => e.t)) continue;
+      const tr = stack.length ? stack[0].t : null;
+      shadows += tr ? `<g transform="${tr}">${tok}</g>` : tok;
+      out += html.slice(last, m.index);
+      last = m.index + tok.length;
+    }
+    return shadows + out + html.slice(last);
   }
 
   // How far the moon is through its cycle: 0 new moon, 0.5 full moon.
@@ -7334,6 +7713,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
   let lastMinute = -1;
 
   function renderHero() {
+    renderAdventHero();
     const hk = heroDay();
     const tsec = liveSec(hk);
     const lvl = levelFor(tsec);
@@ -7546,6 +7926,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     const finds = [];
     let month = '';
     let sum = 0;
+    const advQueue = Object.entries(adventOpened()).map(([n, d]) => [Number(n), d]).sort((a, b) => (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : a[0] - b[0]));
     shown.forEach(([key, sec], index) => {
       // A new month starts a new row with a signpost.
       const m = key.slice(0, 7);
@@ -7554,6 +7935,8 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       if (found[0] === 'river') items.push({ type: 'river', key });
       const tree = { type: 'tree', key, sec };
       items.push(tree);
+      // What came out of the advent calendar stands by the day it was opened on.
+      while (advQueue.length && advQueue[0][1] <= key) { const [n] = advQueue.shift(); items.push({ type: 'advent', key: 'adv' + n, n }); }
       (goldenByDay[key] || []).forEach((wk, i) => items.push({ type: 'golden', key: key + '#' + wk, family: i === 0 && found.includes('family') }));
       // Every 100 hours in total, on the day they are reached, a giant tree grows.
       const before = sum;
@@ -7589,7 +7972,8 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
         const [a, k] = HALF[speciesFor(it.key)] || HALF.laub;
         return [a + L * k, 14 + L * 10.5];
       }
-      if (it.type === 'deco') return DECO_SIZE[it.kind] || [16, 20];
+      if (it.type === 'deco') return it.kind === 'xmas' && isHolyNight() ? [48, 110] : DECO_SIZE[it.kind] || [16, 20];
+      if (it.type === 'advent') { const [aw, ah] = ADVENT[it.n - 1][2]; return [aw * ADV_SCALE, ah * ADV_SCALE]; }
       if (it.type === 'landmark') {
         const [lw, lh] = LANDMARK_SIZE[it.kind] || [20, 30];
         const ls = LANDMARK_SCALE[it.kind] || 1;
@@ -7652,7 +8036,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
         }
         // No trunk stands on the path.
         const trunk = it.type === 'milestone' ? 44 : it.type === 'golden' ? 14 : it.type === 'landmark' ? hw0 * (LANDMARK_TREE.includes(it.kind) ? 0.3 : 0.85) : hw0 * 0.3;
-        if (!small(it) && Math.abs(x - pathX(by)) < PATH_W / 2 + trunk + 4) crowd += 40;
+        if (!small(it) && Math.abs(x - pathX(by)) < PATH_W / 2 + trunk + 4) crowd += it.type === 'milestone' ? 400 : 40;
         // The resting place, the tower and the well stand right by the path.
         if (it.type === 'landmark' && LANDMARK_BY_PATH.includes(it.kind)) crowd += Math.min(0.7, Math.abs(Math.abs(x - pathX(by)) - (PATH_W / 2 + hw0 * 0.85 + 7)) / 50);
         // Animals and signs stand beside the path rather than on it.
@@ -7726,14 +8110,20 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
           for (const m of members) if (m.it.type === 'animal' && !['ducks', 'butterflies', 'frog', 'bird', 'owl'].includes(m.it.kind)) body += pawTrailMarkup(m.it.key + m.it.kind, Math.max(22, Math.min(378, m.x)), m.y);
         }
         // Lanterns along the path, a little way off it, never inside a trunk.
-        const lamps = lampSpots(top, bottom).filter(([lx, ly]) => !members.some((m) => !['animal', 'month'].includes(m.it.type) && Math.abs(m.x - lx) < 9 && Math.abs(m.y - ly) < 12))
+        const lamps = lampSpots(top, bottom).filter(([lx, ly]) => !members.some((m) => !['animal', 'month'].includes(m.it.type) && (
+          m.it.type === 'milestone' ? Math.abs(m.x - lx) < 52 && Math.abs(m.y - ly) < 18
+            : m.it.type === 'landmark' ? Math.abs(m.x - lx) < sizeOf(m.it)[0] + 4 && ly < m.y + 8 && ly > m.y - 30
+              : Math.abs(m.x - lx) < 9 && Math.abs(m.y - ly) < 12)))
           .map(([lx, ly, sd]) => ({ it: { type: 'lamp', side: sd }, x: lx, y: ly }));
+        const ground = body;
+        body = '';
         for (const m of members.concat(lamps).sort((p, q) => p.y - q.y)) {
           const { it } = m;
           if (it.type === 'lamp') body += lampMarkup(m.x, m.y, it.side);
           else if (it.type === 'walkers') body += walkersMarkup(m.x, m.y, it.left, it.s, it.rest);
           else if (it.type === 'deco') body += decoMarkup(it, m.x, m.y);
           else if (it.type === 'landmark') body += landmarkMarkup(it, m.x, m.y);
+          else if (it.type === 'advent') body += `<g class="pick adv" data-info="v|${it.n}" transform="translate(${r1(m.x)} ${r1(m.y)}) scale(${ADV_SCALE})"><title>${ADVENT[it.n - 1][1]}</title>${adventArt(ADVENT[it.n - 1][0])}</g>`;
           else if (it.type === 'month') body += signMarkup(it.key, m.x, m.y);
           else if (it.type === 'animal') body += animalItem(it, Math.max(22, Math.min(378, m.x)), m.y);
           else if (it.type === 'family') {
@@ -7755,7 +8145,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
             if (fall && lv >= 3 && (sp === 'laub' || sp === 'kirsche') && hashStr(it.key + '#nuss') % 4 === 1) body += squirrelDigMarkup(Math.min(386, m.x + 22 * ts + 10), m.y + 1);
           }
         }
-        return body;
+        return ground + liftShadows(body);
       };
       return { top, bottom, make };
     };
@@ -7781,6 +8171,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       lastRiver = true;
     };
     // Seasonal things and the campfire for a long streak stand near today, at the bottom.
+    for (const [n] of advQueue) items.push({ type: 'advent', key: 'adv' + n, n });
     for (const kind of decoKinds()) items.push({ type: 'deco', key: dayKey() + '#' + kind, kind });
     // Rivers wait until their glade has a few trees, so two never run side by side.
     const waiting = [];
@@ -7876,6 +8267,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
         else if (it.type === 'milestone') { id = 'm|' + it.hours; label = 'Mammutbaum'; }
         else if (it.type === 'golden') { id = 'g|' + it.key; label = 'Goldbaum'; }
         else if (it.type === 'family') { id = 'f|' + it.key; label = 'Rehfamilie'; }
+        else if (it.type === 'advent') { id = 'v|' + adventYear() + '|' + it.n; label = ADVENT[it.n - 1][1]; }
         if (id) forestMarks.push({ id, x: m.x, y: m.y, h: Math.min(90, m.h || 30), label });
       }
     }
@@ -8271,7 +8663,8 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     far += `<g class="vista-clouds" transform="translate(0 -30)"><g class="vc-drift">${fairCloudsMarkup('aussicht')}</g></g>`;
     // In front of the clouds and the far peaks, a balloon drifts by.
     far += (clear && tod !== 'night' ? balloonMarkup() : '') +
-      (clear && tod !== 'night' && (season === 'spring' || season === 'summer') ? storksMarkup() : '') + `</g>`;
+      (clear && tod !== 'night' && (season === 'spring' || season === 'summer') ? storksMarkup() : '') +
+      (sleighNight() ? sleighMarkup() : '') + `</g>`;
     // Layer 2: the near range with a waterfall, and low cloud in the valley.
     let near = `<g transform="translate(0 ${VISTA_SKY})">`;
     near += massif('nahe-berge', [
@@ -9464,6 +9857,10 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
         hexenhaus: 'Ein Knusperhäuschen, ganz ohne Hexe', haengematte: 'Mit einem Buch für die Pause', ruine: 'Nachts wohnt eine Eule im Turm', schatz: 'Wer den wohl vergraben hat?' }[key];
       return `<strong>${LANDMARK_NAME[key] || key}</strong>` + line(`Entstanden bei ${extra} Stunden Lernzeit`) + (more ? line(more) : '');
     }
+    if (type === 'v') {
+      const a = ADVENT[Number(key) - 1];
+      return `<strong>${a[1]}</strong>` + line(`Aus Türchen ${key} des Adventskalenders`);
+    }
     if (type === 'x') {
       const r = (state.rare || {})[key] || { n: 1 };
       return `<strong>Seltene Sichtung: ${RARE[key] ? RARE[key].name : ''}</strong>` + line(r.n <= 1 ? 'Zum ersten Mal gesehen! Jetzt in eurem Album' : `Schon ${r.n}-mal gesehen`);
@@ -9474,7 +9871,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     }
     if (type === 'd') {
       const words = {
-        xmas: ['Weihnachtsbaum', 'Frohe Adventszeit'], snowman: ['Schneemann', 'Gebaut im Winterwald'],
+        xmas: isHolyNight() ? ['Weihnachtsbaum', goldGift() ? 'Frohe Weihnachten! Das goldene Geschenk gibt es, weil ihr an Heiligabend gelernt habt' : 'Frohe Weihnachten!'] : ['Weihnachtsbaum', 'Frohe Adventszeit'], snowman: ['Schneemann', 'Gebaut im Winterwald'],
         pumpkins: ['Kürbisse', extra === '1' ? 'Bald ist Halloween' : 'Herbstzeit im Wald'], eggs: ['Ostereier', 'Frohe Ostern'],
         campfire: ['Lagerfeuer', `${extra} Tage in Folge gelernt`],
       }[key] || [key, ''];
@@ -9743,6 +10140,82 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
   const settings = $('settings');
   const settingsBtn = $('settingsBtn');
 
+
+  // ---------- Advent calendar ----------
+  const adventSheet = $('advent');
+  const adventBtn = $('adventBtn');
+  const wreathEl = $('wreath');
+  let adventKey = '';
+  function renderAdventHero() {
+    const d = new Date();
+    const lit = adventCandles(d);
+    const yr = adventYear(d);
+    const open = adventOpened();
+    const ready = yr && d.getMonth() === 11 ? ADVENT.filter((a, i) => adventOpenable(i + 1, d) && !open[i + 1]).length : 0;
+    const key = `${dayKey()}|${lit}|${ready}|${Object.keys(open).length}`;
+    if (key === adventKey) return;
+    adventKey = key;
+    wreathEl.toggleAttribute('hidden', lit < 0);
+    if (lit >= 0) wreathEl.innerHTML = wreathMarkup(isHolyNight(d) || d.getDate() > 24 && d.getMonth() === 11 ? 4 : lit);
+    adventBtn.hidden = !(d.getMonth() === 11);
+    adventBtn.classList.toggle('ready', ready > 0);
+    $('adventBadge').textContent = ready > 0 ? String(ready) : '';
+    adventBtn.setAttribute('aria-label', ready > 0 ? `Adventskalender öffnen, ${ready} ${ready === 1 ? 'Türchen wartet' : 'Türchen warten'}` : 'Adventskalender öffnen');
+  }
+  function adventIcon(n) {
+    const [kind, , [hw, h]] = ADVENT[n - 1];
+    const w = Math.max(hw * 2 + 6, (h + 6) * 1.1);
+    return `<svg class="adv-icon" viewBox="${r1(-w / 2)} ${r1(-h - 4)} ${r1(w)} ${r1(h + 7)}" aria-hidden="true">${adventArt(kind)}</svg>`;
+  }
+  function renderAdventGrid() {
+    const d = new Date();
+    const open = adventOpened();
+    $('adventGrid').innerHTML = ADVENT_ORDER.map((n) => {
+      const isOpen = !!open[n];
+      const can = adventOpenable(n, d);
+      const name = ADVENT[n - 1][1];
+      if (isOpen) return `<li class="adv-door open"><div class="adv-inside">${adventIcon(n)}<span>${name}</span></div><span class="adv-num small">${n}</span></li>`;
+      return `<li class="adv-door${can ? ' can' : ''}"><button type="button" data-n="${n}" ${can ? '' : 'disabled'} aria-label="Türchen ${n}${can ? ' öffnen' : ', noch zu'}">` +
+        `<span class="adv-num">${n}</span>${can ? '' : '<span class="adv-flake" aria-hidden="true">❄</span>'}</button></li>`;
+    }).join('');
+  }
+  function openAdvent() {
+    renderAdventGrid();
+    $('adventMsg').textContent = '';
+    adventSheet.hidden = false;
+    setBackdrop(adventSheet, true);
+    $('adventClose').focus();
+  }
+  function closeAdvent() {
+    sheetExit(adventSheet);
+    adventSheet.hidden = true;
+    setBackdrop(adventSheet, false);
+    adventBtn.focus();
+  }
+  adventBtn.addEventListener('click', openAdvent);
+  pullToClose(adventSheet, closeAdvent);
+  $('adventClose').addEventListener('click', closeAdvent);
+  adventSheet.addEventListener('click', (e) => { if (e.target === adventSheet) closeAdvent(); });
+  $('adventGrid').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-n]');
+    if (!b || b.disabled) return;
+    const n = Number(b.dataset.n);
+    const yr = adventYear();
+    if (!yr || !adventOpenable(n)) return;
+    if (!state.advent) state.advent = {};
+    state.advent[yr] = Object.assign({}, state.advent[yr] || {}, { [n]: dayKey() });
+    touch();
+    forestDirty = true;
+    const li = b.parentElement;
+    li.classList.add('opening');
+    li.insertAdjacentHTML('afterbegin', `<div class="adv-inside">${adventIcon(n)}<span>${ADVENT[n - 1][1]}</span></div>`);
+    $('adventMsg').textContent = `Neu im Wald: ${ADVENT[n - 1][1]}`;
+    setTimeout(() => { li.className = 'adv-door open'; b.remove(); li.insertAdjacentHTML('beforeend', `<span class="adv-num small">${n}</span>`); }, reducedMotion() ? 0 : 900);
+    adventKey = '';
+    renderAdventHero();
+  });
+  renderAdventHero();
+
   function openSettings() {
     renderBackupLast();
     showBackupMsg('');
@@ -9771,6 +10244,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     if (e.key !== 'Escape') return;
     if (!forestTip.hidden) closeTip();
     else if (!settings.hidden) closeSettings();
+    else if (!adventSheet.hidden) closeAdvent();
     else if (!sheet.hidden) sheetClose.click();
     else if (!confirmBox.hidden) confirmNo.click();
     else return;
