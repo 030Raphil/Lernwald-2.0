@@ -806,10 +806,10 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     left: 0;
     right: 0;
     top: 0;
-    height: 36px;
-    z-index: 2;
+    height: 72px;
+    z-index: 3;
     pointer-events: none;
-    background: linear-gradient(to bottom, var(--bg), color-mix(in srgb, var(--bg) 0%, transparent));
+    background: linear-gradient(to bottom, var(--bg), color-mix(in srgb, var(--bg) 62%, transparent) 30%, color-mix(in srgb, var(--bg) 22%, transparent) 62%, color-mix(in srgb, var(--bg) 0%, transparent));
   }
 }
 .forest { position: relative; }
@@ -2766,6 +2766,13 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 .recap-card-text strong { font-family: "Young Serif", Georgia, serif; font-weight: 400; font-size: 18px; line-height: 1.2; }
 .recap-card-text span { font-size: 14px; opacity: 0.85; }
 .recap-card-go { width: 20px; height: 20px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+/* The forest's summary: one quiet bar under the title, its numbers side by side. */
+#forestStats { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; max-width: none; margin: 12px 0 0; padding: 11px 0; border-radius: 18px; background: var(--stat-bg); }
+#forestStats:empty { display: none; }
+#forestStats .stat { padding: 0 16px; border-radius: 0; background: none; }
+#forestStats .stat + .stat { border-left: 1px solid color-mix(in srgb, var(--muted) 24%, transparent); }
+#forestStats .stat strong { font-size: 21px; line-height: 1.2; }
+#forestStats .stat span { display: block; margin-top: 1px; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 [hidden] { display: none !important; }
 /* On opening: a sprout grows out of the ground, then the app appears. */
 .splash { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: var(--bg); pointer-events: none; animation: sp-out 380ms ease-in 1050ms forwards; }
@@ -8684,7 +8691,6 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     const stat = (value, label) => `<div class="stat"><strong>${value}</strong><span>${label}</span></div>`;
     const stats = [stat(trees, trees === 1 ? 'Baum' : 'Bäume'), stat(hours, 'gelernt')];
     if (goldCount) stats.push(stat(goldCount, goldCount === 1 ? 'Goldbaum' : 'Goldbäume'));
-    if (finds.length) stats.push(stat(finds.length, finds.length === 1 ? 'Entdeckung' : 'Entdeckungen'));
     forestStats.innerHTML = shown.length ? stats.join('') : '';
 
     findsBlock.hidden = finds.length === 0;
