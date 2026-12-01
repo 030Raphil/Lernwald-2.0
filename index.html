@@ -859,10 +859,12 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
    to the bottom floats up into the middle of the screen while scrolling. As a home-screen
    app has no browser bars, the bottom of the screen is always 100lvh down from the top:
    hang the bottom things from there instead. */
+/* Some home-screen apps count the status bar into 100lvh, so it reaches below the
+   screen; --lvh-over (measured at start) lifts everything hung from there back up. */
 @supports (height: 100lvh) {
-  html.standalone .tabbar { bottom: auto; top: 100lvh; transform: translateY(-100%); }
-  html.standalone .to-today { bottom: auto; top: calc(100lvh - 140px - env(safe-area-inset-bottom, 0px)); }
-  html.standalone .sheet { bottom: auto; height: 100lvh; box-sizing: border-box; }
+  html.standalone .tabbar { bottom: auto; top: 100lvh; transform: translateY(calc(-100% - var(--lvh-over, 0px))); }
+  html.standalone .to-today { bottom: auto; top: calc(100lvh - 140px - env(safe-area-inset-bottom, 0px) - var(--lvh-over, 0px)); }
+  html.standalone .sheet { bottom: auto; height: calc(100lvh - var(--lvh-over, 0px)); box-sizing: border-box; }
 }
 .to-today svg { width: 16px; height: 16px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .to-today:active { transform: translateX(-50%) scale(0.97); }
@@ -2838,7 +2840,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
   box-shadow: inset 0 1px 0 var(--glass-line), 0 10px 30px -12px rgb(0 0 0 / 0.35); }
 .tab { border-radius: 24px; padding: 7px 4px 6px; transition: background-color 200ms ease; }
 .tab[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 13%, transparent); }
-@supports (height: 100lvh) { html.standalone .tabbar { transform: translateY(calc(-100% - var(--tab-gap))); } }
+@supports (height: 100lvh) { html.standalone .tabbar { transform: translateY(calc(-100% - var(--tab-gap) - var(--lvh-over, 0px))); } }
 .to-today { border: 0; background: color-mix(in srgb, var(--ui-tint) 10%, var(--glass)); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
   box-shadow: inset 0 1px 0 var(--glass-line), 0 8px 24px -10px rgb(0 0 0 / 0.35); }
 
@@ -10444,11 +10446,37 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     scrollToNewest();
   });
 
+  // The home-screen app hangs its tab bar from 100lvh. On some iPhones 100lvh lies below
+  // the real bottom of the screen (it counts the status bar), which cut the bar off. Two
+  // invisible markers show where 100lvh is and where the screen really ends; the bar is
+  // lifted by the difference. The lowest bottom seen counts, so a view squeezed for a
+  // moment (by the keyboard) cannot push the bar up.
+  const lvhProbe = document.createElement('div');
+  const endProbe = document.createElement('div');
+  lvhProbe.style.cssText = 'position:fixed;left:0;top:100lvh;width:1px;height:0;visibility:hidden;pointer-events:none';
+  endProbe.style.cssText = 'position:fixed;left:0;bottom:0;width:1px;height:0;visibility:hidden;pointer-events:none';
+  let lowest = 0;
+  let lowestW = 0;
+  function fitLvh() {
+    if (!document.documentElement.classList.contains('standalone')) return;
+    try { if (!CSS.supports('height', '100lvh')) return; } catch (e) { return; }
+    if (!lvhProbe.isConnected) { document.body.append(lvhProbe, endProbe); }
+    if (window.innerWidth !== lowestW) { lowestW = window.innerWidth; lowest = 0; }
+    lowest = Math.max(lowest, endProbe.getBoundingClientRect().top);
+    const over = Math.round(lvhProbe.getBoundingClientRect().top - lowest);
+    document.documentElement.style.setProperty('--lvh-over', Math.max(0, Math.min(120, over)) + 'px');
+  }
+  fitLvh();
+  window.addEventListener('pageshow', fitLvh);
+  window.addEventListener('orientationchange', () => setTimeout(fitLvh, 300));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(fitLvh, 200); });
+
   // A turned phone or a resized window gives the clearing a new shape.
   let resizeTimer = 0;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
+      fitLvh();
       if (!views.timer.hidden) renderHero();
       if (!views.weeks.hidden) renderCurve();
       syncForestHead();
