@@ -3,6 +3,7 @@
 <meta name="theme-color" content="#eef3ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1812" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-title" content="Lernwald">
+<script>try { if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) document.documentElement.classList.add('standalone'); } catch (e) { /* plain browser */ }</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap">
 <style>
@@ -847,6 +848,16 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
   animation: to-today-in 220ms cubic-bezier(.23, 1, .32, 1);
 }
 .to-today[hidden] { display: none; }
+/* iOS home-screen apps: since iOS 26 Safari can shrink the area that fixed things hang
+   from (after the keyboard was up, or after a while in the background), so a bar pinned
+   to the bottom floats up into the middle of the screen while scrolling. As a home-screen
+   app has no browser bars, the bottom of the screen is always 100lvh down from the top:
+   hang the bottom things from there instead. */
+@supports (height: 100lvh) {
+  html.standalone .tabbar { bottom: auto; top: 100lvh; transform: translateY(-100%); }
+  html.standalone .to-today { bottom: auto; top: calc(100lvh - 140px - env(safe-area-inset-bottom, 0px)); }
+  html.standalone .sheet { bottom: auto; height: 100lvh; box-sizing: border-box; }
+}
 .to-today svg { width: 16px; height: 16px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .to-today:active { transform: translateX(-50%) scale(0.97); }
 @keyframes to-today-in { from { opacity: 0; transform: translate(-50%, 8px); } }
