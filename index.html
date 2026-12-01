@@ -53,6 +53,8 @@
   --ground: #a8c59a;
   --aut-ground: #b4c48c;
   --hero-body: #d7e4d1;
+  --panel-bg: #fbfaf5;
+  --stat-bg: #f0eee5;
   --far-k: 34%;
   --sheet-glow: 0.85;
   --mid-k: 62%;
@@ -124,6 +126,8 @@
     --ground: #1d2e24;
     --aut-ground: #1d2e24;
     --hero-body: #1a2a20;
+    --panel-bg: #142019;
+    --stat-bg: #1c2b22;
     --far-k: 26%;
     --sheet-glow: 0.22;
     --mid-k: 42%;
@@ -193,6 +197,8 @@
   --ground: #1d2e24;
   --aut-ground: #1d2e24;
   --hero-body: #1a2a20;
+  --panel-bg: #142019;
+  --stat-bg: #1c2b22;
   --far-k: 26%;
   --sheet-glow: 0.22;
   --mid-k: 42%;
@@ -1467,6 +1473,70 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 .sl-sack { fill: #a8773a; }
 .sl-spark { fill: #fff6c8; animation: twinkle 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @media (prefers-reduced-motion: reduce) { .advent-btn.ready svg, .adv-door.can button, .pyr-spin, .sleigh, .sleigh-bob, .sl-spark, .cflame { animation: none; } .adv-door button { transition: none; } }
+/* ---- Timer page: the clearing above, a card with the clock resting on its meadow ---- */
+.hero { display: flex; flex-direction: column; padding-bottom: 0; }
+.stage { flex: 1 1 auto; padding-bottom: 30px; min-height: 230px; }
+.stage #heroTree { max-height: min(310px, max(104px, calc(100svh - 610px - env(safe-area-inset-bottom, 0px) - env(safe-area-inset-top, 0px)))); }
+.stage .top { padding: 4px 46px 0; }
+.stage .top h1 { text-shadow: 0 1px 14px color-mix(in srgb, var(--field-sky) 70%, transparent); }
+.stage .top .date { font-weight: 600; letter-spacing: 0.02em; }
+.status-row { margin: 10px 0 0; }
+.status { padding: 4px 13px 4px 11px; font-size: 13.5px; font-weight: 600; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  background: color-mix(in srgb, var(--surface) 62%, transparent); box-shadow: 0 1px 0 color-mix(in srgb, #ffffff 18%, transparent) inset; }
+.app[data-state="run"] .status { color: var(--ink); }
+.app[data-state="run"] .status::before { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); animation: status-pulse 2.4s ease-out infinite; }
+@keyframes status-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 0%, transparent); } }
+.stage #heroTree { margin-bottom: 4px; }
+.sky-probe { position: absolute; width: 1px; height: 1px; top: 0; left: 0; background: var(--field-sky); opacity: 0; pointer-events: none; }
+.land path.knoll { fill: color-mix(in srgb, var(--hero-body) 88%, #ffffff); }
+.land ellipse.knoll-lit { fill: #ffffff; opacity: 0.16; }
+:root[data-theme="dark"] .land path.knoll { fill: color-mix(in srgb, var(--hero-body) 90%, #ffffff); }
+.gsoft-a { stop-color: #10180f; stop-opacity: 0.34; }
+.gsoft-b { stop-color: #10180f; stop-opacity: 0.16; }
+.gsoft-c { stop-color: #10180f; stop-opacity: 0; }
+#heroTree ellipse.ground { fill: url(#g-soft); }
+/* The light gathers round the tree while you learn. */
+.hero-glow { bottom: 10px; width: calc(var(--tree-h, 160px) * 1.5); height: calc(var(--tree-h, 160px) * 1.15); margin-left: calc(var(--tree-h, 160px) * -0.75);
+  background: radial-gradient(closest-side, rgb(255 236 170 / 0.42), rgb(255 236 170 / 0.14) 58%, rgb(255 236 170 / 0)); }
+.app[data-weather="snow"] .hero-glow, .app[data-weather="rain"] .hero-glow, .stage[data-tod="night"] ~ * .hero-glow { filter: saturate(0.6); }
+.stage .wreath { bottom: 28px; }
+.stage .advent-btn { bottom: 30px; }
+.stage .visitor.hopper { bottom: 30px; }
+.stage .visitor.greeter { bottom: 32px; }
+.wreath, .advent-btn svg { filter: drop-shadow(0 3px 2px rgba(20, 30, 15, 0.22)); }
+.panel {
+  position: relative;
+  z-index: 4;
+  margin: -24px -18px 0;
+  padding: 16px 20px calc(16px + var(--tabbar));
+  border-radius: 28px 28px 0 0;
+  background: var(--panel-bg);
+  box-shadow: 0 -10px 28px -14px rgba(20, 35, 20, 0.35);
+}
+.level-head { display: grid; justify-items: center; gap: 0; }
+.level { margin: 4px 0 0; font-size: 15px; }
+.level-bar { width: min(220px, 60%); height: 5px; margin: 7px auto 0; }
+.hint { margin-top: 6px; }
+.clock { font-size: 60px; margin-top: 4px; letter-spacing: 0.01em; line-height: 1.08; }
+.clock .z { color: color-mix(in srgb, var(--muted) 55%, var(--panel-bg)); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 380px; margin: 14px auto 0; padding: 0; }
+.stat { margin: 0; padding: 9px 10px 10px; border-radius: 16px; background: var(--stat-bg); text-align: left; min-width: 0; }
+.stat dt { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 0; font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.stat dd { margin: 1px 0 0; font-size: 19px; line-height: 1.25; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stat dd.sub { margin: 0; font-size: 12.5px; line-height: 1.3; color: var(--muted); }
+.stat dd strong, .stat dd .week, .stat dd .streak { display: inline; }
+.stat dd strong { font-weight: 700; }
+.stat .of { color: var(--muted); font-size: 12.5px; font-weight: 500; }
+.stat .streak { color: var(--ink); font-weight: 500; }
+.stat .streak strong { color: var(--accent); }
+.stat .week strong { color: var(--ink); }
+.week-stat .bar { height: 4px; margin: 6px 0 0; }
+.week-stat .goal-tree { width: 13px; height: 14px; margin-right: -2px; }
+.panel .controls { margin-top: 16px; flex-wrap: nowrap; }
+.panel .controls .btn { flex: 1 1 0; max-width: 190px; min-width: 0; }
+.panel .confirm { text-align: center; }
+@media (max-width: 359px) { .clock { font-size: 50px; } .stats { gap: 6px; } .stat { padding: 8px; } .stat dd { font-size: 14px; } }
+@media (min-width: 520px) { .panel { margin: -24px -18px 0; padding-bottom: 22px; border-radius: 28px; } .hero { overflow: hidden; } }
 .lm-text { font-size: 3.6px; font-weight: 700; fill: color-mix(in srgb, var(--bark) 60%, #1a0f08); }
 .water-fill.iced { fill: var(--win-ice, #dceef5); }
 .moon-ref { fill: #f4f1d8; opacity: 0.7; }
@@ -2553,6 +2623,149 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 .field[data-tod="night"] .ground,
 .stage[data-tod="night"] .ground { opacity: 0.22; }
 
+/* ---- Light of the hour: the low sun lights the clearing from its side ----
+   A tint laid over meadow and tree (warm towards the sun, cool on the far side), and a
+   glow on the horizon where the sun stands. The sky has its own colours already. */
+.sun-wash { position: absolute; inset: 0; z-index: 2; pointer-events: none; display: none; mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 22%, #000 58%); mask-image: linear-gradient(to bottom, transparent 22%, #000 58%); }
+.sun-wash::before, .sun-wash::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.stage:is([data-tod="morning"], [data-tod="evening"], [data-tod="night"]) .sun-wash { display: block; }
+.stage[data-tod="morning"] .sun-wash {
+  background: radial-gradient(80% 60% at var(--sun-x, 20%) 70%, rgb(255 214 170 / 0.55), rgb(255 214 170 / 0) 75%),
+    linear-gradient(to right, rgb(255 226 190 / 0.4), rgb(255 255 255 / 0) 55%, rgb(178 190 230 / 0.35)); }
+.stage[data-tod="evening"] .sun-wash {
+  background: radial-gradient(80% 60% at var(--sun-x, 80%) 68%, rgb(255 190 130 / 0.7), rgb(255 190 130 / 0) 75%),
+    linear-gradient(to left, rgb(255 205 160 / 0.45), rgb(255 255 255 / 0) 50%, rgb(165 140 205 / 0.5)); }
+.stage[data-tod="night"] .sun-wash { background: linear-gradient(to bottom, rgb(120 140 200 / 0.35), rgb(95 115 180 / 0.6)); }
+.stage:is([data-tod="morning"], [data-tod="evening"]) .sun-wash::before { mix-blend-mode: screen;
+  background: radial-gradient(42% 30% at var(--sun-x, 50%) 64%, rgb(255 196 120 / 0.55), rgb(255 196 120 / 0) 100%); }
+.stage[data-tod="morning"] .sun-wash::before { background: radial-gradient(42% 30% at var(--sun-x, 20%) 64%, rgb(255 236 190 / 0.6), rgb(255 236 190 / 0) 100%); }
+.stage[data-tod="night"] .sun-wash::before { mix-blend-mode: screen;
+  background: radial-gradient(50% 40% at var(--sun-x, 84%) 40%, rgb(200 215 255 / 0.28), rgb(200 215 255 / 0) 100%); }
+/* Morning: a breath of mist lies on the meadow. */
+.stage[data-tod="morning"] .sun-wash::after { top: auto; left: -10%; right: -10%; bottom: 14px; height: 80px; mix-blend-mode: screen;
+  background: radial-gradient(50% 50% at 50% 55%, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0)); }
+.app:is([data-weather="rain"], [data-weather="snow"]) .stage .sun-wash { opacity: 0.75; }
+
+/* ---- The first look of the day ---- */
+.app.intro .stage > :is(.land, #heroTree, .hero-glow, .wreath, .advent-btn) { animation: intro-rise 1.9s cubic-bezier(.16, .84, .3, 1) both; }
+.app.intro .stage > .sky { transform-origin: 50% 0; animation: intro-sky 2.3s cubic-bezier(.2, .7, .2, 1) both; }
+.app.intro .stage > .sky-clouds { animation: intro-clouds 2.3s cubic-bezier(.2, .7, .2, 1) both, cloud-drift 80s ease-in-out infinite alternate; }
+.app.intro .stage > :is(.top, .status-row) { animation: intro-fade 0.9s ease-out 0.2s both; }
+.app.intro .panel { animation: intro-panel 0.95s cubic-bezier(.2, .9, .25, 1) 1.15s both; }
+.app.intro .sun-wash { animation: intro-fade 1.6s ease-out 0.6s both; }
+@keyframes intro-rise { from { translate: 0 52vh; } }
+@keyframes intro-sky { from { scale: 1.16; } }
+@keyframes intro-clouds { from { translate: 0 120px; opacity: 0.4; } }
+@keyframes intro-fade { from { opacity: 0; translate: 0 -6px; } }
+@keyframes intro-panel { from { translate: 0 105%; } }
+.intro-birds { position: absolute; z-index: 2; width: 0; height: 0; pointer-events: none; }
+.intro-birds span { position: absolute; left: -13px; top: -6px; width: 26px; height: 13px; opacity: 0; scale: var(--bs, 1);
+  animation: intro-bird 2s cubic-bezier(.45, .05, .6, .95) var(--bd, 1s) both; }
+.intro-birds svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.intro-birds .bird { animation-duration: 0.22s; }
+@keyframes intro-bird { 0% { opacity: 0; translate: 0 0; } 12% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; translate: var(--dx) var(--dy); } }
+
+/* ---- The harvest ---- */
+.harvest-p { transform-box: fill-box; transform-origin: center; animation: harvest-fall 2s cubic-bezier(.35, .1, .5, 1) both; }
+.harvest-p.snowy { fill: #ffffff; opacity: 0.9; }
+@keyframes harvest-fall {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  8% { opacity: 1; }
+  35% { transform: translate(calc(var(--dx) * 0.3 + var(--sw)), calc(var(--dy) * 0.3)) rotate(calc(var(--rot) * 0.35)); }
+  65% { transform: translate(calc(var(--dx) * 0.7 - var(--sw)), calc(var(--dy) * 0.68)) rotate(calc(var(--rot) * 0.7)); }
+  86% { opacity: 1; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); }
+}
+.harvest-tag { position: relative; display: inline-block; margin: 10px auto 6px; padding: 7px 16px 7px 28px; border-radius: 4px 10px 10px 4px;
+  font-family: "Young Serif", Georgia, serif; font-size: 17px; color: #4a3820; background: #ecdcb9;
+  box-shadow: 0 2px 0 #d8c39a, 0 6px 14px -6px rgb(60 40 10 / 0.45); rotate: -2deg; transform-origin: 8px 50%;
+  animation: tag-swing 900ms cubic-bezier(.3, 1.6, .5, 1) 1.15s both; }
+.harvest-tag::before { content: ""; position: absolute; left: 10px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%;
+  background: var(--surface); box-shadow: inset 0 1px 1px rgb(60 40 10 / 0.4); }
+.harvest-tag::after { content: ""; position: absolute; left: -16px; top: 50%; width: 30px; height: 1.5px; background: #b08d5a; rotate: -18deg; transform-origin: 100% 50%; }
+@keyframes tag-swing { 0% { opacity: 0; rotate: -16deg; translate: 0 -10px; } 40% { opacity: 1; } 100% { rotate: -2deg; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .harvest-tag { background: #4b3f2b; color: #f3e5c8; box-shadow: 0 2px 0 #3a301f, 0 6px 14px -6px rgb(0 0 0 / 0.6); } }
+:root[data-theme="dark"] .harvest-tag { background: #4b3f2b; color: #f3e5c8; box-shadow: 0 2px 0 #3a301f, 0 6px 14px -6px rgb(0 0 0 / 0.6); }
+
+/* ---- The month in review ---- */
+.recap { position: fixed; inset: 0; z-index: 30; overflow: hidden; color: #fffaf0; background: #1b2a22; -webkit-user-select: none; user-select: none;
+  animation: recap-in 460ms cubic-bezier(.23, 1, .32, 1); }
+@keyframes recap-in { from { opacity: 0; scale: 1.04; } }
+.recap-bars { position: absolute; z-index: 3; top: calc(env(safe-area-inset-top, 0px) + 10px); left: 12px; right: 12px; display: flex; gap: 4px; pointer-events: none; }
+.recap-bar { flex: 1; height: 3px; border-radius: 2px; background: rgb(255 255 255 / 0.3); overflow: hidden; }
+.recap-bar i { display: block; width: 0; height: 100%; background: #ffffff; }
+.recap-bar.done i { width: 100%; }
+.recap-bar.on i { animation: recap-fill 7s linear forwards; }
+.recap[data-page="rc-cover"] .recap-bar.on i { animation-duration: 5.5s; }
+.recap.paused .recap-bar.on i, .recap.paused .r { animation-play-state: paused; }
+@keyframes recap-fill { to { width: 100%; } }
+.recap-tap { position: absolute; z-index: 2; top: 0; bottom: 0; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.recap-tap.prev { left: 0; width: 30%; }
+.recap-tap.next { right: 0; width: 70%; }
+.recap-tap:focus-visible { outline: 2px solid rgb(255 255 255 / 0.7); outline-offset: -6px; }
+.recap-close { position: absolute; z-index: 4; top: calc(env(safe-area-inset-top, 0px) + 18px); right: 6px; width: 44px; height: 44px; padding: 10px; border: 0; background: none; color: inherit; cursor: pointer; }
+.recap-close svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.recap-slide { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; box-sizing: border-box;
+  padding: calc(env(safe-area-inset-top, 0px) + 58px) 28px calc(env(safe-area-inset-bottom, 0px) + 36px); text-align: center; }
+.recap-slide .r { animation: recap-rise 760ms cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 130ms + 140ms); }
+@keyframes recap-rise { from { opacity: 0; translate: 0 16px; } }
+.rc-eyebrow { margin: 0 0 6px; font-size: 15px; font-weight: 600; opacity: 0.82; }
+.rc-title { margin: 0; font-family: "Young Serif", Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.15; text-wrap: balance; }
+.rc-text { max-width: 320px; margin: 12px 0 0; font-size: 18px; line-height: 1.4; opacity: 0.92; text-wrap: balance; }
+.rc-text.small { font-size: 15.5px; opacity: 0.85; }
+.rc-big { margin: 2px 0 0; font-family: "Young Serif", Georgia, serif; font-size: 96px; line-height: 1; font-variant-numeric: tabular-nums; }
+.rc-big small { display: block; margin-top: 6px; font-family: "Figtree", system-ui, sans-serif; font-size: 20px; font-weight: 600; }
+.rc-big.mid { font-size: 52px; margin-top: 4px; }
+.rc-cover { background: radial-gradient(circle at 68% 74%, rgb(255 226 170 / 0.95) 0 30px, rgb(255 196 130 / 0.4) 32px, rgb(255 196 130 / 0) 150px), linear-gradient(to bottom, #24365a 0%, #6b5a86 46%, #e2a07c 100%); justify-content: flex-start; padding-top: calc(env(safe-area-inset-top, 0px) + 96px); }
+.rc-cover .rc-title { font-size: 44px; }
+.rc-art { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 56%; overflow: visible; }
+.rc-hill { fill: #2c4a35; }
+.rc-forest ellipse.ground, .rc-tree ellipse.ground { display: none; }
+.rc-art.night { height: 34%; opacity: 0.9; filter: brightness(0.55) saturate(0.7); }
+.rc-end { justify-content: flex-start; padding-top: calc(env(safe-area-inset-top, 0px) + 22vh); }
+.recap-close:focus:not(:focus-visible) { outline: none; }
+.rc-hill.back { fill: #3f5f45; }
+.rc-hours { background: linear-gradient(165deg, #183f2e, #2b6447 60%, #4c8858); }
+.rc-bars { width: min(320px, 100%); margin-top: 26px; overflow: visible; }
+.rc-bar { fill: rgb(255 255 255 / 0.82); transform-box: fill-box; transform-origin: 50% 100%; animation: rc-bar 700ms cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--bi) * 22ms + 600ms); }
+.rc-bar.best { fill: #ffd36b; }
+.rc-dot { fill: rgb(255 255 255 / 0.35); }
+@keyframes rc-bar { from { transform: scaleY(0); } }
+.rc-best { color: #3d2a10; background: linear-gradient(to bottom, #fbe7a8, #f0b86c 70%, #e39a58); }
+.rc-best .rc-eyebrow { opacity: 0.72; }
+.rc-tree { width: min(250px, 66%); max-height: 38vh; margin-top: 12px; overflow: visible; }
+.rc-tree-glow { fill: #fff6d8; opacity: 0.55; }
+.rc-finds { background: linear-gradient(170deg, #143444, #20586a 60%, #3b8478); }
+.rc-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: min(330px, 100%); margin: 22px 0 0; padding: 0; list-style: none; }
+.rc-tile { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px 9px; border-radius: 16px; background: rgb(255 255 255 / 0.12); }
+.rc-tile svg { width: 56px; height: 42px; overflow: visible; }
+.rc-tile strong { font-size: 13.5px; font-weight: 600; line-height: 1.2; }
+.rc-tile span { font-size: 12px; opacity: 0.75; }
+.rc-tile.rare { background: rgb(255 226 140 / 0.2); box-shadow: inset 0 0 0 1px rgb(255 226 140 / 0.5); }
+.rc-cal { background: linear-gradient(170deg, #35264a, #61456a 60%, #a8697a); }
+.rc-calendar { display: grid; grid-template-columns: repeat(7, 36px); gap: 7px; margin-top: 24px; justify-content: center; }
+.rc-calendar span { display: grid; place-items: center; height: 36px; font-size: 13px; font-weight: 600; border-radius: 50%; color: rgb(255 255 255 / 0.45); }
+.rc-calendar .rc-wd { height: 20px; font-size: 12px; color: rgb(255 255 255 / 0.7); }
+.rc-calendar .rc-day.on { color: #26301f; background: rgb(196 232 160 / var(--a)); }
+.rc-calendar .rc-day.best { box-shadow: 0 0 0 2px #ffd36b; }
+.rc-end { background: linear-gradient(to bottom, #0d1729, #1b304c 65%, #2b4a58); }
+.rc-stars { position: absolute; inset: 0; pointer-events: none; }
+.rc-stars i { position: absolute; left: var(--x); top: calc(var(--y) + 40px); width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: 0.7; animation: rc-twinkle 2.4s ease-in-out var(--t) infinite alternate; }
+@keyframes rc-twinkle { to { opacity: 0.15; } }
+.rc-done { position: relative; z-index: 3; margin-top: 28px; min-width: 180px; color: #13261a; background: #fffaf0; border-color: #fffaf0; }
+@media (max-height: 700px) { .rc-big { font-size: 76px; } .rc-cover .rc-title { font-size: 38px; } .rc-calendar { grid-template-columns: repeat(7, 32px); gap: 5px; } .rc-calendar span { height: 32px; } }
+@media (prefers-reduced-motion: reduce) { .recap-slide .r, .rc-bar { animation: none; } }
+
+/* The way back into last month's review, on "Wochen" */
+.recap-card { display: flex; align-items: center; gap: 12px; width: 100%; margin: 4px 0 18px; padding: 0 14px 0 0; overflow: hidden; border: 0; border-radius: 20px; cursor: pointer;
+  text-align: left; color: #fffaf0; background: linear-gradient(110deg, #24365a, #6b5a86 60%, #c98c74); font: inherit; -webkit-tap-highlight-color: transparent; }
+.recap-card:active { scale: 0.985; }
+.recap-card-art { flex: 0 0 auto; width: 112px; height: 74px; display: block; }
+.recap-card-text { display: grid; gap: 2px; flex: 1 1 auto; min-width: 0; padding: 14px 0; }
+.recap-card-text strong { font-family: "Young Serif", Georgia, serif; font-weight: 400; font-size: 18px; line-height: 1.2; }
+.recap-card-text span { font-size: 14px; opacity: 0.85; }
+.recap-card-go { width: 20px; height: 20px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
 [hidden] { display: none !important; }
 /* On opening: a sprout grows out of the ground, then the app appears. */
 .splash { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: var(--bg); pointer-events: none; animation: sp-out 380ms ease-in 1050ms forwards; }
@@ -2589,6 +2802,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       <linearGradient id="g-mist" x1="0" y1="0" x2="0" y2="1"><stop class="gmist-a" offset="0"/><stop class="gmist-b" offset="0.55"/><stop class="gmist-a" offset="1"/></linearGradient>
       <radialGradient id="g-today"><stop class="gt-a" offset="0"/><stop class="gt-b" offset="0.55"/><stop class="gt-c" offset="1"/></radialGradient>
       <radialGradient id="g-moon"><stop class="gm-a" offset="0"/><stop class="gm-b" offset="1"/></radialGradient>
+      <radialGradient id="g-soft"><stop class="gsoft-a" offset="0"/><stop class="gsoft-b" offset="0.6"/><stop class="gsoft-c" offset="1"/></radialGradient>
       <radialGradient id="g-lamp"><stop class="gl-a" offset="0"/><stop class="gl-b" offset="0.4"/><stop class="gl-c" offset="1"/></radialGradient>
       <linearGradient id="g-aurora" x1="0" y1="0" x2="0" y2="1"><stop class="ga-a" offset="0"/><stop class="ga-b" offset="0.55"/><stop class="ga-c" offset="1"/></linearGradient>
     </defs>
@@ -2600,6 +2814,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       <svg class="sky-clouds" id="heroClouds" viewBox="0 0 400 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
       <svg class="land" id="heroLand" viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
       <div class="hero-glow" aria-hidden="true"></div>
+      <div class="sun-wash" aria-hidden="true"></div>
       <div class="shooting-star" aria-hidden="true"></div>
       <div class="visitor hopper" aria-hidden="true"><svg id="hopperSvg" viewBox="-2 -2 44 34"></svg></div>
       <div class="visitor greeter" aria-hidden="true"><svg id="greeterSvg" viewBox="-2 -2 44 34"></svg></div>
@@ -2627,27 +2842,38 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
         <p class="levelup" id="levelUp" role="status" aria-live="polite"></p>
       </div>
       <svg id="heroTree" viewBox="0 0 200 220" role="img" aria-label="Der heutige Baum"></svg>
+      <i class="sky-probe" id="skyProbe" aria-hidden="true"></i>
     </div>
-    <p class="level" id="levelLine"></p>
-    <div class="level-bar" aria-hidden="true"><span id="levelFill"></span></div>
-    <p class="hint" id="heroHint"></p>
+    <div class="panel">
+    <div class="level-head">
+      <p class="level" id="levelLine"></p>
+      <div class="level-bar" aria-hidden="true"><span id="levelFill"></span></div>
+      <p class="hint" id="heroHint"></p>
+    </div>
     <div class="clock" id="clock" aria-live="off">00:00:00</div>
-    <p class="today"><span id="todayLabel">Heute gelernt</span>: <strong id="todayTotal">0 min</strong></p>
 
-    <div class="progress">
-      <div class="progress-top">
-        <span class="week" id="weekLine"></span>
-        <span class="streak" id="streakLine"></span>
+    <dl class="stats">
+      <div class="stat">
+        <dt id="todayLabel">Heute</dt>
+        <dd><strong id="todayTotal">0 min</strong></dd>
+        <dd class="sub">gelernt</dd>
       </div>
-      <div class="bar-row" aria-hidden="true">
-        <div class="bar"><span id="weekFill"></span></div>
-        <svg class="goal-tree" id="goalTree" viewBox="0 0 20 22">
+      <div class="stat week-stat">
+        <dt>Woche <svg class="goal-tree" id="goalTree" viewBox="0 0 20 22" aria-hidden="true">
           <clipPath id="goalClip"><rect id="goalClipRect" x="0" y="22" width="20" height="0"/></clipPath>
           <path class="goal-base" d="M10 1.4C5.4 1.4 2.8 4.8 3 8.2C1.6 9.4 1.4 12.2 3.2 13.6C4.6 15.6 7.6 15.8 9 14.6V21H11V14.6C12.4 15.8 15.4 15.6 16.8 13.6C18.6 12.2 18.4 9.4 17 8.2C17.2 4.8 14.6 1.4 10 1.4Z"/>
           <path class="goal-gold" clip-path="url(#goalClip)" d="M10 1.4C5.4 1.4 2.8 4.8 3 8.2C1.6 9.4 1.4 12.2 3.2 13.6C4.6 15.6 7.6 15.8 9 14.6V21H11V14.6C12.4 15.8 15.4 15.6 16.8 13.6C18.6 12.2 18.4 9.4 17 8.2C17.2 4.8 14.6 1.4 10 1.4Z"/>
-        </svg>
+        </svg></dt>
+        <dd><span class="week" id="weekLine"></span></dd>
+        <dd class="sub">von 40 h</dd>
+        <dd class="bar" aria-hidden="true"><span id="weekFill"></span></dd>
       </div>
-    </div>
+      <div class="stat">
+        <dt>In Folge</dt>
+        <dd><span class="streak" id="streakLine"></span></dd>
+        <dd class="sub" id="streakSub">Tage</dd>
+      </div>
+    </dl>
 
     <div class="controls">
       <button class="btn primary" id="toggleBtn" type="button">Starten</button>
@@ -2668,6 +2894,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
         <button class="btn primary" id="resumeYes" type="button">Ja, weiterzählen</button>
         <button class="btn" id="resumeNo" type="button">Nein, anhalten</button>
       </div>
+    </div>
     </div>
   </section>
   </div>
@@ -2715,6 +2942,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
   <div class="view" id="view-weeks" role="tabpanel" aria-labelledby="tab-weeks" hidden>
   <section class="weeks" aria-labelledby="weeksTitle">
     <h2 id="weeksTitle">Deine Wochen</h2>
+    <button class="recap-card" id="recapCard" type="button" hidden><svg class="recap-card-art" id="recapCardArt" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><span class="recap-card-text"><strong id="recapCardTitle"></strong><span>Rückblick ansehen</span></span><svg class="recap-card-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <div class="rings" id="rings"></div>
     <p class="rings-note" id="ringsNote" hidden>Ein Ring pro Woche, außen die aktuelle. Ein voller Ring sind 40 Stunden.</p>
     <section class="curve" id="curve" hidden aria-labelledby="curveTitle">
@@ -2820,11 +3048,18 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       <p>Aktive Lernzeit: <strong id="sheetSession"></strong></p>
       <p class="muted" id="sheetLevel"></p>
       <svg id="sheetTree" viewBox="0 0 200 220" aria-hidden="true"></svg>
-      <p class="muted" id="sheetDay"></p>
+      <p class="harvest-tag" id="sheetDay"></p>
       <p class="find" id="sheetFind" hidden></p>
       <p class="gold-note" id="sheetGold" hidden>Goldener Baum! Du hast diese Woche 40 Stunden geschafft.</p>
       <button class="btn primary" id="sheetClose" type="button">Zum Wald</button>
     </div>
+  </div>
+  <div class="recap" id="recap" hidden role="dialog" aria-modal="true" aria-labelledby="recapTitle">
+    <div class="recap-bars" id="recapBars" aria-hidden="true"></div>
+    <div class="recap-slides" id="recapSlides" aria-live="polite"></div>
+    <button class="recap-tap prev" id="recapPrev" type="button" aria-label="Vorherige Seite"></button>
+    <button class="recap-tap next" id="recapNext" type="button" aria-label="Nächste Seite"></button>
+    <button class="recap-close" id="recapClose" type="button" aria-label="Rückblick schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
 </div>
 
@@ -3124,9 +3359,9 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
   function heroLabel() {
     const k = heroDay();
     const today = dayKey();
-    if (k === today) return 'Heute gelernt';
-    if (k === dayBefore(today, 1)) return 'Gestern gelernt';
-    return dateLabel(k) + ' gelernt';
+    if (k === today) return 'Heute';
+    if (k === dayBefore(today, 1)) return 'Gestern';
+    return dateLabel(k);
   }
 
   // Study time in one week (by its Monday key), including the running session.
@@ -3180,6 +3415,14 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     return h ? `${h} h ${pad2(m)} min` : `${m} min`;
   }
 
+  // Short form for the small tiles: "12 s", "45 min", "2 h 30".
+  function fmtShort(sec) {
+    if (sec <= 0) return '0 min';
+    if (sec < 60) return `${sec} s`;
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    return h ? `${h} h ${pad2(m)}` : `${m} min`;
+  }
   function dateLabel(key) {
     return parseKey(key).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' });
   }
@@ -6902,9 +7145,9 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
   // The sky above the trees. The sun shines with a soft glow and, when it is low,
   // warms the horizon; at night there are stars, some of them twinkling, and the moon.
   // `sun` gives where the sun stands, so the timer can use a path of its own.
-  function skyMarkup(tod, sun = sunPos(), horizon = 80, starH = 70, moonAt = [350, 16], rainbowAt = [290, 100, 96]) {
+  function skyMarkup(tod, sun = sunPos(), horizon = 80, starH = 70, moonAt = [350, 16], rainbowAt = [290, 100, 96], cloudTop = 8) {
     const weather = weatherNow();
-    const clouds = weather === 'rain' || weather === 'snow' ? cloudsMarkup('sky' + horizon, 8, starH * 0.6, 4) : '';
+    const clouds = weather === 'rain' || weather === 'snow' ? cloudsMarkup('sky' + horizon, cloudTop, Math.max(cloudTop + 24, starH * 0.6), 4) : '';
     if (tod === 'night') {
       const rnd = mulberry32(hashStr('stars'));
       let stars = '';
@@ -7053,10 +7296,13 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       }
     }
     const layer = (name) => Object.entries(by[name]).map(([k, d]) => `<path class="${k}" d="${d}"/>`).join('');
+    // Where today's tree stands the meadow rises a little and is a shade lighter.
+    const knoll = `<path class="knoll" d="M118 ${r1(landMeadow(118) + 7)}Q200 ${r1(landMeadow(200) - 6)} 282 ${r1(landMeadow(282) + 7)}Z"/>` +
+      `<ellipse class="knoll-lit" cx="${r1(200 - L * 22)}" cy="${r1(landMeadow(200) + 4)}" rx="58" ry="5"/>`;
     return `<g class="far"><path class="kg" d="${landBand(landRidge)}"/>${layer('far')}</g>` +
       `<g class="mid"><path class="kg" d="${landBand(landHill)}"/>${layer('mid')}</g>` +
       `<g class="grove"><path class="trunk" d="${trunks}"/>${layer('grove')}<path class="k1 lhi" d="${lights}"/><path class="snowcap" d="${snow}"/></g>` +
-      `<path class="meadow" d="${landBand(landMeadow)}"/>` +
+      `<path class="meadow" d="${landBand(landMeadow)}"/>` + knoll +
       `<g class="kg"><path class="tuft" d="${tufts}"/>${blooms}</g>` +
       `<path class="gb" d="${fb}"/><path class="gf" d="${ff}"/>`;
   }
@@ -7079,7 +7325,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     // November days are short: the sun stays low for longer and climbs late.
     const lift = p ? Math.pow((42 - p[1]) / 30, 1.7) : 0;
     const sun = p ? [64 + (p[0] - 40) / 320 * 272, horizon - 12 - lift * Math.max(20, horizon - 12 - high)] : null;
-    return skyMarkup(tod, sun, horizon + 6, horizon - 16, [318, high - 6], [276, horizon + 14, Math.min(170, horizon - high + 30)]) +
+    return skyMarkup(tod, sun, horizon + 6, horizon - 16, [318, high - 6], [276, horizon + 14, Math.min(170, horizon - high + 30)], below / unitPx + 10) +
       airMarkup('hero', horizon - 70, horizon + 40, 6);
   }
 
@@ -7484,6 +7730,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
   })();
 
   function renderWeeks() {
+    renderRecapCard();
     const byWeek = {};
     for (const k of liveKeys()) {
       const sec = liveSec(k);
@@ -7723,6 +7970,26 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
   // ---------- rendering ----------
   let lastMinute = -1;
 
+  // The phone's status bar takes the colour at the top of the screen: the sky on the
+  // timer and in the forest, the page colour on the weeks.
+  let barColour = '';
+  function syncBarColour() {
+    let c = '';
+    try {
+      const tab = app.dataset.tab || 'timer';
+      if (tab === 'timer' && window.matchMedia('(max-width: 519px)').matches) c = getComputedStyle($('skyProbe')).backgroundColor;
+      else c = getComputedStyle(document.body).backgroundColor;
+    } catch (e) { return; }
+    // Mixed colours come back as color(srgb …); the status bar wants plain hex.
+    const n = (c.match(/[\d.]+/g) || []).map(Number);
+    if (n.length >= 3) {
+      const k = c.startsWith('color(') ? 255 : 1;
+      c = '#' + n.slice(0, 3).map((v) => Math.max(0, Math.min(255, Math.round(v * k))).toString(16).padStart(2, '0')).join('');
+    }
+    if (!c || c === barColour) return;
+    barColour = c;
+    for (const m of document.querySelectorAll('meta[name="theme-color"]')) m.setAttribute('content', c);
+  }
   function renderHero() {
     renderAdventHero();
     const hk = heroDay();
@@ -7733,6 +8000,11 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     seenLevel.heroDay = hk;
     heroSvg.innerHTML = `<g class="sway"><g class="tree${growClass('hero', lvl)}">${markupFor(tsec, hk)}</g></g>`;
     fitTree(heroSvg);
+    // The warm light while learning gathers round the tree, as big as the tree is.
+    {
+      const th = heroSvg.getBoundingClientRect().height || 160;
+      stageEl.style.setProperty('--tree-h', Math.round(Math.max(120, th)) + 'px');
+    }
     if (prevLvl !== undefined && prevDay === hk && lvl > prevLvl && isRunning()) celebrateLevel(lvl);
     // Every 100 hours in total: a giant tree grows in the forest, and the moment is marked.
     const allSec = Object.keys(state.days).reduce((sum, k) => sum + storedSec(k), 0) + (liveSec(hk) - storedSec(hk));
@@ -7749,6 +8021,9 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     ledeEl.hidden = countDays(state) > 0 || !!state.session;
     stageEl.dataset.tod = timeOfDay();
     app.dataset.tod = stageEl.dataset.tod;
+    // The low sun lights the clearing from its side: warm from the left in the morning,
+    // from the right in the evening; at night the moon stands upper right.
+    { const sp = sunPos(); stageEl.style.setProperty('--sun-x', sp ? Math.round(sp[0] / 4) + '%' : '84%'); }
     const unitPx = (stageEl.clientWidth || 400) / 400;
     const units = Math.max(300, Math.round((stageEl.clientHeight || 300) / unitPx));
     // Sun, moon and clouds keep below the title and the status.
@@ -7759,6 +8034,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     heroClouds.innerHTML = fairCloudsMarkup('fair' + hk);
     heroClouds.style.top = Math.round(below + 4) + 'px';
     renderLand();
+    syncBarColour();
 
     if (tsec <= 0 && !state.session) {
       heroHint.textContent = streak.n > 0
@@ -7775,7 +8051,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 
     const wsec = weekSec();
     const pct = Math.min(100, (wsec / WEEK_GOAL_SEC) * 100);
-    weekLine.innerHTML = `Woche <strong>${fmtDur(wsec)}</strong> / 40 h` +
+    weekLine.innerHTML = `<strong>${fmtShort(wsec)}</strong>` +
       (goldenEarnedThisWeek() ? ' <span class="gold-mark" title="Goldener Baum diese Woche">✦</span>' : '');
     weekFill.style.width = pct.toFixed(1) + '%';
     // The little tree at the end of the bar fills with gold as the week's hours add up.
@@ -7785,17 +8061,60 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     $('goalTree').classList.toggle('done', goldenEarnedThisWeek());
     // How far today's tree is on its way to the next level.
     $('levelFill').style.width = (lvl >= MAX_LEVEL ? 100 : ((tsec % 3600) / 3600) * 100).toFixed(1) + '%';
-    streakLine.textContent = streak.n > 0 ? `${streak.n} ${streak.n === 1 ? 'Tag' : 'Tage'} in Folge` : '';
+    streakLine.innerHTML = `<strong>${streak.n}</strong>`;
+    $('streakSub').textContent = streak.n === 1 ? 'Tag' : 'Tage';
   }
 
   let forestSections = [];
+  // ---------- the first look of the day ----------
+  // Once a day the view tilts down from the sky to the tree, a few birds fly up out of
+  // its crown, and the card with the clock rises onto the meadow. It replaces the sprout.
+  const INTRO_KEY = 'lernwald.intro';
+  function introDue() {
+    if (navigator.webdriver || reducedMotion()) return false;
+    let last = null;
+    try { last = localStorage.getItem(INTRO_KEY); } catch (e) { return false; }
+    return last !== dayKey();
+  }
+  const introDay = introDue();
+  let introTimer = 0;
+  function playIntro() {
+    if (views.timer.hidden || !introDue()) return false;
+    try { localStorage.setItem(INTRO_KEY, dayKey()); } catch (e) { /* fine */ }
+    const st = stageEl.getBoundingClientRect();
+    const tr = heroSvg.getBoundingClientRect();
+    app.querySelectorAll('.intro-birds').forEach((el) => el.remove());
+    if (timeOfDay() !== 'night' && app.dataset.weather !== 'rain') {
+      const flock = document.createElement('div');
+      flock.className = 'intro-birds';
+      flock.setAttribute('aria-hidden', 'true');
+      flock.style.left = Math.round(tr.left - st.left + tr.width / 2) + 'px';
+      flock.style.top = Math.round(tr.top - st.top + tr.height * 0.3) + 'px';
+      const rnd = mulberry32(hashStr(dayKey() + '#flock'));
+      let birds = '';
+      for (let i = 0; i < 5; i++) {
+        const side = i % 2 ? 1 : -1;
+        const dx = Math.round(side * (60 + rnd() * 130));
+        const dy = Math.round(-(110 + rnd() * 90));
+        birds += `<span style="--dx:${dx}px;--dy:${dy}px;--bd:${(1.05 + i * 0.09 + rnd() * 0.1).toFixed(2)}s;--bs:${(0.75 + rnd() * 0.4).toFixed(2)}"><svg viewBox="0 0 20 10"><path class="bird" d="M2 7q4 -5 8 0q4 -5 8 0"/></svg></span>`;
+      }
+      flock.innerHTML = birds;
+      stageEl.appendChild(flock);
+    }
+    app.classList.remove('intro');
+    void app.offsetWidth;
+    app.classList.add('intro');
+    clearTimeout(introTimer);
+    introTimer = setTimeout(() => { app.classList.remove('intro'); app.querySelectorAll('.intro-birds').forEach((el) => el.remove()); }, 3600);
+    return true;
+  }
   // The opening sprout: shown once per start, never to automated browsers.
   {
     const sp = document.getElementById('splash');
     if (sp) {
       let seen = false;
       try { seen = sessionStorage.getItem('lernwald.splash') === '1'; sessionStorage.setItem('lernwald.splash', '1'); } catch (e) { /* show it */ }
-      if (seen || navigator.webdriver || reducedMotion()) sp.remove();
+      if (seen || introDay || navigator.webdriver || reducedMotion()) sp.remove();
       else setTimeout(() => sp.remove(), 1600);
     }
   }
@@ -7813,6 +8132,8 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       gs.innerHTML = `<g class="motif">${SPRITES[kind]}</g>`;
       const box = gs.parentElement;
       box.classList.add('go', kind);
+      // On the first look of the day it comes once the view has settled.
+      if (introDay) box.style.animationDelay = '2.8s';
       box.addEventListener('animationend', (e) => { if (e.target === box) box.remove(); });
     }
   }
@@ -9417,7 +9738,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     tabTimerLabel.textContent = !state.session ? 'Timer' : isRunning() ? shown : 'Pausiert';
     const hk = heroDay();
     const tsec = liveSec(hk);
-    todayEl.textContent = fmtDur(tsec);
+    todayEl.textContent = fmtShort(tsec);
     todayLabel.textContent = heroLabel();
     if (awardGoldIfNeeded()) {
       touch();
@@ -9466,7 +9787,8 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     sheetLevel.textContent = lvlAfter > lvlBefore
       ? `Vom ${LEVEL_TO[lvlBefore]} zum ${LEVEL_TO[lvlAfter]} gewachsen · Level ${lvlAfter} von ${MAX_LEVEL}`
       : levelText(total);
-    sheetDay.textContent = `${isToday ? 'Heute' : dateLabel(key)} insgesamt: ${fmtDur(total)}`;
+    // The harvest tag: the day's time and the kind of tree it grew.
+    sheetDay.textContent = `${isToday ? 'Heute' : dateLabel(key)} ${fmtShort(total)} · ${SPECIES_NAME[speciesFor(key)] || 'Baum'}`;
     // The tree grows on the card from how it looked before this session to how it is now.
     const after = markupFor(total, key);
     const was = markupFor(before, key);
@@ -9534,7 +9856,41 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     setTimeout(() => { const g = heroSvg.querySelector('.burst'); if (g) g.remove(); }, 2200);
   }
 
-  function finishSession() {
+  // ---------- the harvest ----------
+  // When a session is finished the tree gives a little shake and lets a few leaves fall
+  // onto the meadow (petals in spring, snow from the branches in winter); then the card.
+  function harvestFx() {
+    if (reducedMotion()) return 0;
+    const el = heroSvg.querySelector('[data-top]');
+    if (!el) return 0;
+    const top = Number(el.getAttribute('data-top')) + 14;
+    const season = seasonNow();
+    const winter = season === 'winter';
+    const rnd = mulberry32(Date.now() % 100000);
+    const span = Math.max(16, Math.min(62, (214 - top) * 0.42));
+    let parts = '';
+    for (let i = 0; i < 16; i++) {
+      const x = 100 + (rnd() - 0.5) * span * 2;
+      const y = top + (214 - top) * (0.08 + rnd() * 0.4);
+      const fall = 212 + rnd() * 5 - y;
+      const style = `--dx:${r1((rnd() - 0.5) * 50)}px;--dy:${r1(fall)}px;--sw:${r1(8 + rnd() * 10)}px;--rot:${Math.round((rnd() - 0.5) * 540)}deg;` +
+        `animation-delay:${r1(rnd() * 0.55)}s;animation-duration:${r1(1.7 + rnd() * 0.7)}s`;
+      parts += winter
+        ? `<circle class="harvest-p snowy" style="${style}" cx="${r1(x)}" cy="${r1(y)}" r="${r1(1.3 + rnd() * 1.5)}"/>`
+        : `<path class="leaf t${i % 3} harvest-p" style="${style}" d="${leafPath(x, y, rnd() * 6.3, 6.5, 2.5)}"/>`;
+    }
+    heroSvg.insertAdjacentHTML('beforeend', `<g class="harvest">${parts}</g>`);
+    setTimeout(() => { const g = heroSvg.querySelector('.harvest'); if (g) g.remove(); }, 3400);
+    const sway = heroSvg.querySelector('.sway');
+    if (sway && sway.animate) {
+      sway.style.transformOrigin = '100px 214px';
+      sway.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(1.8deg)', offset: 0.22 }, { transform: 'rotate(-1.3deg)', offset: 0.5 }, { transform: 'rotate(0.6deg)', offset: 0.75 }, { transform: 'rotate(0deg)' }],
+        { duration: 900, easing: 'ease-in-out' });
+    }
+    return 1250;
+  }
+
+  function finishSession(harvest) {
     pause();
     const sec = Math.round((state.session ? state.session.accum : 0) / 1000);
     const key = sessionDay();
@@ -9558,7 +9914,11 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     if (sec > 0) ringAnimatePending = true;
     renderAll();
     tick();
-    if (sec > 0) showSheet(sec, key, newGold);
+    if (sec > 0) {
+      const wait = harvest ? harvestFx() : 0;
+      if (wait) setTimeout(() => showSheet(sec, key, newGold), wait);
+      else showSheet(sec, key, newGold);
+    }
   }
 
   // ---------- after the app was closed ----------
@@ -9633,6 +9993,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     if (name === 'timer') renderHero();
     if (name === 'forest' && forestDirty) renderForest();
     if (name === 'forest') { startMoving(); applyParallax(); greetForest(); }
+    syncBarColour();
     requestAnimationFrame(updateToToday);
     if (name === 'weeks') curveAnimate = !reducedMotion();
     if (name === 'weeks' && ringAnimatePending) {
@@ -9817,7 +10178,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     toggleBtn.focus();
   }));
 
-  confirmYes.addEventListener('click', () => { haptic('success'); finishSession(); });
+  confirmYes.addEventListener('click', () => { haptic('success'); finishSession(true); });
 
   sheetClose.addEventListener('click', () => {
     sheetExit(sheet);
@@ -10068,6 +10429,9 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       }
       flush();
       tick();
+      // Back after a night away: the first look of the day, and a new month's review.
+      if (introDue() && !views.timer.hidden) { renderHero(); maybeRecap(playIntro() ? 2900 : 900); }
+      else maybeRecap(900);
     }
   });
 
@@ -10253,7 +10617,8 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
   // Escape closes whatever is open on top.
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
-    if (!forestTip.hidden) closeTip();
+    if (!recapEl.hidden) closeRecap();
+    else if (!forestTip.hidden) closeTip();
     else if (!settings.hidden) closeSettings();
     else if (!adventSheet.hidden) closeAdvent();
     else if (!sheet.hidden) sheetClose.click();
@@ -10354,6 +10719,292 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     showBackupMsg(`Sicherung wiederhergestellt: ${total} ${total === 1 ? 'Lerntag' : 'Lerntage'}, davon ${added} neu auf diesem Gerät.`);
   });
 
+  // ---------- the month in review ----------
+  // At the start of a month, a short story of the month before, page by page as in a
+  // story viewer: the forest it grew, the hours, the strongest day, who moved in, the
+  // calendar of study days. It can be opened again from "Wochen".
+  const RECAP_KEY = 'lernwald.recap';
+  const recapEl = $('recap');
+  const recapSlidesEl = $('recapSlides');
+  const recapBarsEl = $('recapBars');
+  let recapPages = [];
+  let recapAt = 0;
+  let recapFrom = null;
+  let recapCountRAF = 0;
+  function monthKeyBefore(d = new Date()) {
+    const p = new Date(d.getFullYear(), d.getMonth() - 1, 1);
+    return `${p.getFullYear()}-${pad2(p.getMonth() + 1)}`;
+  }
+  function monthName(ym, withYear) {
+    const d = parseKey(ym + '-01');
+    return d.toLocaleDateString('de-DE', withYear ? { month: 'long', year: 'numeric' } : { month: 'long' });
+  }
+  function monthStudyDays(ym) {
+    return Object.keys(state.days).filter((k) => k.slice(0, 7) === ym && storedSec(k) > 0).sort();
+  }
+  function recapData(ym) {
+    const days = monthStudyDays(ym);
+    if (!days.length) return null;
+    const total = days.reduce((n, k) => n + storedSec(k), 0);
+    const best = days.reduce((b, k) => (storedSec(k) > storedSec(b) ? k : b), days[0]);
+    const prevYm = monthKeyBefore(parseKey(ym + '-15'));
+    const prevTotal = monthStudyDays(prevYm).reduce((n, k) => n + storedSec(k), 0);
+    // The longest run of days in a row within the month.
+    let run = 0;
+    let longest = 0;
+    let last = null;
+    for (const k of days) {
+      run = last && dayBefore(k, 1) === last ? run + 1 : 1;
+      longest = Math.max(longest, run);
+      last = k;
+    }
+    const allStudy = Object.keys(state.days).filter((k) => storedSec(k) > 0).sort();
+    const finds = new Map();
+    for (const k of days) for (const kind of discoveriesFor(k, allStudy.indexOf(k))) finds.set(kind, (finds.get(kind) || 0) + 1);
+    const rare = Object.keys(state.rare || {}).filter((k) => RARE[k] && String(state.rare[k].first).slice(0, 7) === ym);
+    // What was built: every 20 hours in all; every fifth time a giant tree instead.
+    const before = allStudy.filter((k) => k < ym + '-01').reduce((n, k) => n + storedSec(k), 0);
+    const built = [];
+    for (let n = Math.floor(before / LANDMARK_SEC) + 1; n <= Math.floor((before + total) / LANDMARK_SEC); n++) {
+      built.push(n % 5 === 0 ? 'Mammutbaum' : LANDMARK_NAME[landmarkKind(n)]);
+    }
+    const gold = Object.keys(state.golden).filter((wk) => String(state.golden[wk].day || '').slice(0, 7) === ym).length;
+    const species = {};
+    for (const k of days) { const sp = speciesFor(k); species[sp] = (species[sp] || 0) + 1; }
+    return { ym, days, total, best, prevYm, prevTotal, longest, finds, rare, built, gold, species };
+  }
+
+  // The month's trees side by side on a hill, the back row a little smaller.
+  function recapForest(days, opts = {}) {
+    const n = days.length;
+    const w = 400;
+    const base = opts.base || 176;
+    const hill = `<path class="rc-hill back" d="M-10 ${base - 12}C70 ${base - 34} 150 ${base - 26} 220 ${base - 32}S360 ${base - 30} 410 ${base - 18}V210H-10Z"/>` +
+      `<path class="rc-hill" d="M-10 ${base + 2}C80 ${base - 14} 170 ${base - 6} 240 ${base - 12}S350 ${base - 8} 410 ${base}V210H-10Z"/>`;
+    const rnd = mulberry32(hashStr(days[0] + '#recap'));
+    const step = Math.min(46, (w - 50) / Math.max(1, n));
+    const x0 = w / 2 - (step * (n - 1)) / 2;
+    let back = '';
+    let front = '';
+    days.forEach((k, i) => {
+      const isBack = n > 7 && i % 2 === 1;
+      const s = (isBack ? 0.36 : 0.46) * (opts.scale || 1) * Math.min(1.35, Math.sqrt(22 / Math.max(n, 1)));
+      const x = x0 + i * step + (rnd() - 0.5) * step * 0.3;
+      const y = (isBack ? base - 24 : base - 2) + rnd() * 4;
+      const g = `<g transform="translate(${r1(x - 100 * s)} ${r1(y - 214 * s)}) scale(${s})">${markupFor(storedSec(k), k)}</g>`;
+      if (isBack) back += g; else front += g;
+    });
+    return `<g class="rc-forest">${hill.split('</path>')[0]}${back}${hill.slice(hill.indexOf('<path class="rc-hill"'))}${front}</g>`;
+  }
+
+  function findPic(kind) {
+    if (kind === 'river') return '<path class="bank" d="M0 12Q10 6 20 12T40 12V21Q30 27 20 21T0 21Z"/><path class="water-fill" d="M0 13.6Q10 7.6 20 13.6T40 13.6V19.6Q30 25.6 20 19.6T0 19.6Z"/><path class="ripple" d="M8 15.4q3 -1.4 6 0M24 17.6q3 -1.4 6 0"/>';
+    if (kind === 'family') return SPRITES.deer;
+    return SPRITES[kind] || SPRITES.bird;
+  }
+
+  function recapBuild(d) {
+    const month = monthName(d.ym);
+    const year = parseKey(d.ym + '-01').getFullYear();
+    const next = parseKey(d.ym + '-01');
+    next.setMonth(next.getMonth() + 1);
+    const nextName = next.toLocaleDateString('de-DE', { month: 'long' });
+    const hours = d.total / 3600;
+    const hoursText = hours >= 10 ? String(Math.round(hours)) : String(Math.round(hours * 10) / 10).replace('.', ',');
+    const avg = d.total / d.days.length;
+    const treeWord = d.days.length === 1 ? 'Baum' : 'Bäume';
+    const pages = [];
+    const n = d.days.length;
+
+    pages.push({ cls: 'rc-cover', html:
+      `<p class="rc-eyebrow r" style="--i:0">Rückblick ${year}</p>` +
+      `<h2 class="rc-title r" id="recapTitle" style="--i:1">Dein ${month}<br>im Wald</h2>` +
+      `<p class="rc-text r" style="--i:2">${n} neue ${treeWord} sind gewachsen.</p>` +
+      `<svg class="rc-art r" style="--i:3" viewBox="0 0 400 210" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${recapForest(d.days)}</svg>` });
+
+    // Hours, with a bar for every day of the month.
+    const dim = new Date(year, parseKey(d.ym + '-01').getMonth() + 1, 0).getDate();
+    const maxSec = Math.max(...d.days.map(storedSec), 1);
+    const bw = 300 / dim;
+    let bars = '';
+    for (let i = 1; i <= dim; i++) {
+      const k = `${d.ym}-${pad2(i)}`;
+      const sec = storedSec(k);
+      const x = (i - 1) * bw + bw * 0.18;
+      if (sec > 0) {
+        const h = Math.max(4, (sec / maxSec) * 74);
+        bars += `<rect class="rc-bar${k === d.best ? ' best' : ''}" style="--bi:${i}" x="${r1(x)}" y="${r1(80 - h)}" width="${r1(bw * 0.64)}" height="${r1(h)}" rx="${r1(Math.min(2.4, bw * 0.3))}"/>`;
+      } else {
+        bars += `<circle class="rc-dot" cx="${r1(x + bw * 0.32)}" cy="78" r="1.2"/>`;
+      }
+    }
+    let compare = `Im Schnitt ${fmtDur(avg)} pro Lerntag.`;
+    const more = Math.round((d.total - d.prevTotal) / 3600);
+    if (d.prevTotal > 0 && more >= 1) compare = `${more} ${more === 1 ? 'Stunde' : 'Stunden'} mehr als im ${monthName(d.prevYm)}. Im Schnitt ${fmtDur(avg)} pro Lerntag.`;
+    pages.push({ cls: 'rc-hours', html:
+      `<p class="rc-eyebrow r" style="--i:0">Gelernt im ${month}</p>` +
+      `<p class="rc-big r" style="--i:1"><span class="rc-count" data-to="${hoursText}">${hoursText}</span><small> Stunden</small></p>` +
+      `<p class="rc-text r" style="--i:2">an ${n} ${n === 1 ? 'Tag' : 'Tagen'}</p>` +
+      `<svg class="rc-bars r" style="--i:3" viewBox="0 0 300 84" aria-hidden="true">${bars}</svg>` +
+      `<p class="rc-text small r" style="--i:4">${compare}</p>` });
+
+    // The strongest day, with its tree.
+    const bestSec = storedSec(d.best);
+    const bestDate = parseKey(d.best).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+    const lvl = levelFor(bestSec);
+    pages.push({ cls: 'rc-best', html:
+      `<p class="rc-eyebrow r" style="--i:0">Dein stärkster Tag</p>` +
+      `<h2 class="rc-title r" style="--i:1">${bestDate}</h2>` +
+      `<svg class="rc-tree r" style="--i:2" viewBox="0 0 200 222" aria-hidden="true"><ellipse class="rc-tree-glow" cx="100" cy="150" rx="96" ry="86"/>${markupFor(bestSec, d.best)}</svg>` +
+      `<p class="rc-big mid r" style="--i:3">${fmtShort(bestSec)}</p>` +
+      `<p class="rc-text r" style="--i:4">${SPECIES_NAME[speciesFor(d.best)] || 'Baum'} · ${LEVEL_NAMES[lvl]}${lvl >= MAX_LEVEL ? ', voll ausgewachsen' : ''}</p>` });
+
+    // Who moved in, what was built, what was seen.
+    const tiles = [];
+    for (const [kind, count] of d.finds) {
+      tiles.push(`<li class="rc-tile"><svg viewBox="0 0 40 30" aria-hidden="true">${findPic(kind)}</svg><strong>${KIND_INFO[kind][1]}</strong>${count > 1 ? `<span>${count}×</span>` : ''}</li>`);
+    }
+    for (const k of d.rare) tiles.push(`<li class="rc-tile rare"><svg viewBox="0 0 40 30" aria-hidden="true">${rareSprite(k)}</svg><strong>${RARE[k].name}</strong><span>selten</span></li>`);
+    if (tiles.length || d.built.length) {
+      const builtText = d.built.length ? `<p class="rc-text small r" style="--i:3">Neu gebaut: ${d.built.join(', ')}</p>` : '';
+      pages.push({ cls: 'rc-finds', html:
+        `<p class="rc-eyebrow r" style="--i:0">Neu im Wald</p>` +
+        `<h2 class="rc-title r" style="--i:1">${tiles.length ? (tiles.length === 1 ? 'Ein neuer Bewohner' : `${tiles.length} neue Bewohner`) : 'Es wurde gebaut'}</h2>` +
+        (tiles.length ? `<ul class="rc-tiles r" style="--i:2">${tiles.slice(0, 9).join('')}</ul>` : '') + builtText });
+    }
+
+    // The calendar of study days.
+    const first = parseKey(d.ym + '-01');
+    const lead = (first.getDay() + 6) % 7;
+    let cells = DAY_LETTERS.map((l) => `<span class="rc-wd">${l}</span>`).join('');
+    for (let i = 0; i < lead; i++) cells += '<span></span>';
+    for (let i = 1; i <= dim; i++) {
+      const k = `${d.ym}-${pad2(i)}`;
+      const sec = storedSec(k);
+      const a = sec > 0 ? (0.35 + 0.65 * Math.min(1, sec / maxSec)).toFixed(2) : 0;
+      cells += `<span class="rc-day${sec > 0 ? ' on' : ''}${k === d.best ? ' best' : ''}" style="--a:${a}">${i}</span>`;
+    }
+    const goldText = d.gold ? ` Und ${d.gold === 1 ? 'ein goldener Baum' : `${d.gold} goldene Bäume`} für 40 Stunden in einer Woche.` : '';
+    pages.push({ cls: 'rc-cal', html:
+      `<p class="rc-eyebrow r" style="--i:0">Deine Lerntage</p>` +
+      `<h2 class="rc-title r" style="--i:1">${d.longest > 1 ? `${d.longest} Tage am Stück` : `${n} ${n === 1 ? 'Lerntag' : 'Lerntage'}`}</h2>` +
+      `<div class="rc-calendar r" style="--i:2" aria-hidden="true">${cells}</div>` +
+      `<p class="rc-text small r" style="--i:3">${d.longest > 1 ? `Deine längste Serie im ${month}. ` : ''}${n} von ${dim} Tagen hast du gelernt.${goldText}</p>` });
+
+    pages.push({ cls: 'rc-end', html:
+      `<div class="rc-stars" aria-hidden="true">${Array.from({ length: 18 }, (_, i) => `<i style="--x:${(i * 37) % 97}%;--y:${(i * 23) % 52}%;--t:${(i % 5) * 0.4}s"></i>`).join('')}</div>` +
+      `<p class="rc-eyebrow r" style="--i:0">Danke, ${month}</p>` +
+      `<h2 class="rc-title r" style="--i:1">Auf in den ${nextName}</h2>` +
+      `<p class="rc-text r" style="--i:2">Dein Wald wartet auf neue Bäume.</p>` +
+      `<button class="btn rc-done r" style="--i:3" type="button" data-recap-done>Zum Wald</button>` +
+      `<svg class="rc-art night r" style="--i:4" viewBox="0 0 400 210" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${recapForest(d.days)}</svg>` });
+    return pages;
+  }
+
+  function recapShow(i) {
+    recapAt = Math.max(0, Math.min(recapPages.length - 1, i));
+    cancelAnimationFrame(recapCountRAF);
+    recapEl.classList.remove('paused');
+    const p = recapPages[recapAt];
+    recapSlidesEl.innerHTML = `<section class="recap-slide ${p.cls} on">${p.html}</section>`;
+    recapEl.dataset.page = p.cls;
+    [...recapBarsEl.children].forEach((b, j) => {
+      b.className = 'recap-bar' + (j < recapAt ? ' done' : j === recapAt ? ' on' : '');
+      b.firstChild.style.animation = 'none';
+      void b.firstChild.offsetWidth;
+      b.firstChild.style.animation = '';
+    });
+    $('recapPrev').hidden = recapAt === 0;
+    const last = recapAt === recapPages.length - 1;
+    $('recapNext').hidden = last;
+    const done = recapSlidesEl.querySelector('[data-recap-done]');
+    if (done) done.addEventListener('click', () => closeRecap(true));
+    // The hours count up.
+    const c = recapSlidesEl.querySelector('.rc-count');
+    if (c && !reducedMotion()) {
+      const to = Number(c.dataset.to.replace(',', '.'));
+      const dec = c.dataset.to.includes(',');
+      const t0 = performance.now() + 220;
+      const step = (now) => {
+        const t = Math.max(0, Math.min(1, (now - t0) / 1100));
+        const v = to * (1 - Math.pow(1 - t, 3));
+        c.textContent = dec ? (Math.round(v * 10) / 10).toFixed(1).replace('.', ',') : String(Math.round(v));
+        if (t < 1) recapCountRAF = requestAnimationFrame(step);
+      };
+      c.textContent = '0';
+      recapCountRAF = requestAnimationFrame(step);
+    }
+  }
+  function openRecap(ym, from) {
+    const d = recapData(ym);
+    if (!d) return false;
+    try { localStorage.setItem(RECAP_KEY, ym); } catch (e) { /* fine */ }
+    recapPages = recapBuild(d);
+    recapFrom = from || null;
+    recapBarsEl.innerHTML = recapPages.map(() => '<span class="recap-bar"><i></i></span>').join('');
+    recapEl.hidden = false;
+    setBackdrop(recapEl, true);
+    recapShow(0);
+    $('recapClose').focus({ preventScroll: true });
+    return true;
+  }
+  function closeRecap(toForest) {
+    if (recapEl.hidden) return;
+    cancelAnimationFrame(recapCountRAF);
+    recapEl.hidden = true;
+    recapSlidesEl.innerHTML = '';
+    setBackdrop(recapEl, false);
+    if (toForest) showTab('forest');
+    else if (recapFrom) recapFrom.focus({ preventScroll: true });
+  }
+  // Tap right for the next page, left for the one before; holding a finger down pauses.
+  let recapHold = 0;
+  let recapHeld = false;
+  for (const [id, dir] of [['recapPrev', -1], ['recapNext', 1]]) {
+    const b = $(id);
+    b.addEventListener('pointerdown', () => { recapHeld = false; clearTimeout(recapHold); recapHold = setTimeout(() => { recapHeld = true; recapEl.classList.add('paused'); }, 280); });
+    const up = () => { clearTimeout(recapHold); recapEl.classList.remove('paused'); };
+    b.addEventListener('pointerup', up);
+    b.addEventListener('pointercancel', up);
+    b.addEventListener('pointerleave', up);
+    b.addEventListener('click', () => { if (recapHeld) { recapHeld = false; return; } recapShow(recapAt + dir); });
+  }
+  recapBarsEl.addEventListener('animationend', (e) => {
+    if (recapEl.hidden || !e.target.parentElement.classList.contains('on')) return;
+    if (recapAt < recapPages.length - 1) recapShow(recapAt + 1);
+  });
+  recapEl.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); recapShow(recapAt + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); recapShow(recapAt - 1); }
+  });
+  $('recapClose').addEventListener('click', () => closeRecap());
+  $('recapCard').addEventListener('click', (e) => openRecap(monthKeyBefore(), e.currentTarget));
+  function renderRecapCard() {
+    const ym = monthKeyBefore();
+    const days = monthStudyDays(ym);
+    const card = $('recapCard');
+    card.hidden = !days.length;
+    if (!days.length) return;
+    $('recapCardTitle').textContent = `Dein ${monthName(ym)} im Wald`;
+    const key = ym + ':' + days.length + ':' + days.reduce((n, k) => n + storedSec(k), 0);
+    if (card.dataset.k !== key) {
+      card.dataset.k = key;
+      $('recapCardArt').innerHTML = recapForest(days, { base: 196, scale: 0.9 });
+    }
+  }
+  // Shown by itself once, on the first visit of a new month.
+  function maybeRecap(delay) {
+    if (navigator.webdriver) return;
+    const ym = monthKeyBefore();
+    let seen = '';
+    try { seen = localStorage.getItem(RECAP_KEY) || ''; } catch (e) { return; }
+    if (seen >= ym || !monthStudyDays(ym).length) return;
+    setTimeout(() => {
+      if (!recapEl.hidden || !sheet.hidden || !resumeBox.hidden || !settings.hidden || !adventSheet.hidden || state.session && isRunning()) return;
+      openRecap(ym);
+    }, delay);
+  }
+
   // ---------- init ----------
   syncNote.textContent = '';
   updateUI();
@@ -10367,6 +11018,8 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
   renderBackupLast();
   setInterval(tick, 200);
   connect();
+  renderRecapCard();
+  maybeRecap(playIntro() ? 2900 : 900);
 })();
 </script>
 
