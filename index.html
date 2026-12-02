@@ -9106,9 +9106,13 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     // opens quickly. Trees reach up into the section above; the pictures let that show.
     const sections = [];
     let open = null;
+    // Each picture starts exactly where the one above ends. (Rows may reach a little above
+    // their picture's top; that shows over the picture above, at the right place. Starting
+    // a picture at its first row's top instead repeated that strip of forest, and paths,
+    // rivers and meadows jumped at the seam.)
     for (const r of placed) {
       if (!open || r.bottom - open.y0 > 520) {
-        open = { y0: sections.length ? r.top : 0, y1: r.bottom, rows: [] };
+        open = { y0: sections.length ? sections[sections.length - 1].y1 : 0, y1: r.bottom, rows: [] };
         sections.push(open);
       }
       open.rows.push(r);
@@ -9146,7 +9150,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     if (sectionWatch) sectionWatch.disconnect();
     forestSections = sections;
     fieldSvg.innerHTML = sections.map((sec, i) =>
-      `<svg viewBox="0 ${r1(sec.y0)} 400 ${r1(sec.y1 - sec.y0)}" data-i="${i}" aria-hidden="true"></svg>`).join('');
+      `<svg viewBox="0 ${r1(sec.y0)} 400 ${r1(r1(sec.y1) - r1(sec.y0))}" data-i="${i}" aria-hidden="true"></svg>`).join('');
     const els = Array.from(fieldSvg.children);
     // Shadows of clouds drift slowly over the forest on bright days.
     {
