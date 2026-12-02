@@ -392,6 +392,18 @@ body {
 .land .mid path { fill: color-mix(in srgb, var(--c) var(--mid-k), var(--field-sky)); }
 .land .grove path { fill: color-mix(in srgb, var(--c) var(--grove-k), #0a140d); }
 .land .grove path.lhi { fill: color-mix(in srgb, var(--c) 80%, #fffbe6); opacity: 0.55; }
+/* The trees of the land painted in light: further away, softer. */
+.land .far path.lt { fill: color-mix(in srgb, color-mix(in srgb, var(--c) var(--far-k), var(--field-sky)) 84%, #fffbe8); }
+.land .mid path.lt { fill: color-mix(in srgb, color-mix(in srgb, var(--c) var(--mid-k), var(--field-sky)) 80%, #fffbe8); }
+.land .grove path.dp { fill: color-mix(in srgb, color-mix(in srgb, var(--c) var(--grove-k), #0a140d) 64%, #06100a); }
+.land .grove path.lt { fill: color-mix(in srgb, var(--c) 74%, #fdfbd8); }
+.land .grove path.lt2 { fill: color-mix(in srgb, var(--c) 42%, #fffde8); }
+.land .grove path.kc.lt { fill: color-mix(in srgb, color-mix(in srgb, var(--c) var(--grove-k), #0a140d) 86%, #f6f6c8); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .land .grove path.lt { fill: color-mix(in srgb, var(--c) 86%, #fdfbd8); } :root:not([data-theme="light"]) .land .grove path.lt2 { fill: color-mix(in srgb, var(--c) 68%, #fffde8); } :root:not([data-theme="light"]) .land :is(.far, .mid) path.lt { opacity: 0.6; } }
+:root[data-theme="dark"] .land .grove path.lt { fill: color-mix(in srgb, var(--c) 86%, #fdfbd8); }
+:root[data-theme="dark"] .land .grove path.lt2 { fill: color-mix(in srgb, var(--c) 68%, #fffde8); }
+:root[data-theme="dark"] .land :is(.far, .mid) path.lt { opacity: 0.6; }
+:is(.stage, .field)[data-tod="night"] .land path:is(.lt, .lt2) { opacity: 0.3; }
 .land .grove path.trunk { fill: color-mix(in srgb, var(--bark) var(--grove-k), #0a140d); }
 .land .grove path.snowcap { fill: color-mix(in srgb, var(--win-snow) var(--grove-k), var(--field-sky)); display: none; }
 .app[data-season="winter"] .land .grove path.snowcap { display: block; }
@@ -2701,6 +2713,73 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
   86% { opacity: 1; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); }
   100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); }
 }
+html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); }
+/* ---- The forest painted like the trees: light on things, water, rocks and meadow ---- */
+.pf-rim { flood-color: #fff5d2; flood-opacity: 0.5; }
+.pf-shade { flood-color: #0f1f0b; flood-opacity: 0.32; }
+.app[data-tod="morning"] .pf-rim { flood-color: #fff0c8; }
+.app[data-tod="evening"] .pf-rim { flood-color: #ffcf92; flood-opacity: 0.6; }
+.app[data-tod="night"] .pf-rim { flood-color: #cfe0ff; flood-opacity: 0.28; }
+.app[data-tod="night"] .pf-shade { flood-opacity: 0.4; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pf-rim { flood-opacity: 0.34; } :root:not([data-theme="light"]) .pf-shade { flood-opacity: 0.42; } }
+:root[data-theme="dark"] .pf-rim { flood-opacity: 0.34; }
+:root[data-theme="dark"] .pf-shade { flood-opacity: 0.42; }
+.field-sections :is(.motif, .lm, .deco, .adv, .lit, .sign, .walkers, .wpk, .dig) { filter: url(#pf-r); }
+.app[data-light="l"] .field-sections :is(.motif, .lm, .deco, .adv, .lit, .sign, .walkers, .wpk, .dig) { filter: url(#pf-l); }
+/* Rocks: a dark base, the stone, a lit top and a bright edge; moss on some in the warm months. */
+.rock-deep { fill: color-mix(in srgb, var(--stone) 52%, #1d2621); }
+.rock-lit { fill: color-mix(in srgb, var(--stone) 66%, #fffbea); }
+.rock-hi { fill: color-mix(in srgb, var(--stone) 34%, #ffffff); }
+.rock-moss { fill: color-mix(in srgb, var(--grass-c, var(--leaf-2)) 70%, #24401d); display: none; }
+.rock-moss.lt { fill: color-mix(in srgb, var(--grass-c, var(--leaf-2)) 70%, #e4f3a0); }
+.app:is([data-season="spring"], [data-season="summer"]) .rock-moss { display: inline; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rock-lit { fill: color-mix(in srgb, var(--stone) 80%, #fffbea); } :root:not([data-theme="light"]) .rock-hi { fill: color-mix(in srgb, var(--stone) 62%, #ffffff); } }
+:root[data-theme="dark"] .rock-lit { fill: color-mix(in srgb, var(--stone) 80%, #fffbea); }
+:root[data-theme="dark"] .rock-hi { fill: color-mix(in srgb, var(--stone) 62%, #ffffff); }
+/* Water: dark under the far bank, the sky mirrored near this bank, soft streaks of light. */
+.bank-face { fill: color-mix(in srgb, var(--ground) 38%, #5d4a2c); }
+.bank-lit { fill: color-mix(in srgb, var(--ground) 34%, #ecd9a6); }
+.water-far { fill: color-mix(in srgb, var(--water) 58%, #0f3a48); opacity: 0.55; }
+.water-sky { fill: color-mix(in srgb, var(--water) 42%, #f2fbff); opacity: 0.5; }
+.water-lip { fill: color-mix(in srgb, var(--water) 50%, #0c2a33); opacity: 0.4; }
+.water-streak { fill: #ffffff; opacity: 0.55; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .water-sky { opacity: 0.22; } :root:not([data-theme="light"]) .water-streak { opacity: 0.3; } :root:not([data-theme="light"]) .bank-lit { fill: color-mix(in srgb, var(--ground) 62%, #9a8458); } }
+:root[data-theme="dark"] .water-sky { opacity: 0.22; }
+:root[data-theme="dark"] .water-streak { opacity: 0.3; }
+:root[data-theme="dark"] .bank-lit { fill: color-mix(in srgb, var(--ground) 62%, #9a8458); }
+.field[data-tod="night"] :is(.water-sky, .water-streak) { opacity: 0.16; }
+.app[data-season="winter"] .bank-face { fill: color-mix(in srgb, var(--win-snow-b) 70%, #7d93a3); }
+.app[data-season="winter"] .bank-lit { fill: #ffffff; }
+.app[data-season="winter"] .water-far { fill: color-mix(in srgb, var(--win-ice) 70%, #6c8fa3); opacity: 0.45; }
+.app[data-season="winter"] .water-sky { fill: #ffffff; opacity: 0.55; }
+.app[data-season="winter"] .water-lip { fill: color-mix(in srgb, var(--win-ice) 60%, #5d7e90); opacity: 0.35; }
+/* The path: shade where the verge meets it on the sunny side, a lit lip on the other, worn flecks. */
+.path-shade { fill: color-mix(in srgb, var(--path) 62%, #5a4322); opacity: 0.32; }
+.path-lit { fill: color-mix(in srgb, var(--path) 45%, var(--path-hi)); opacity: 0.75; }
+.path-dab { fill: color-mix(in srgb, var(--path) 66%, #5e4a2c); opacity: 0.3; }
+.path-dab.lt { fill: var(--path-hi); opacity: 0.5; }
+.app[data-season="winter"] .path-shade { fill: color-mix(in srgb, var(--win-snow-b) 70%, #6f8aa0); opacity: 0.35; }
+.app[data-season="winter"] .path-lit { fill: #ffffff; opacity: 0.8; }
+.app[data-season="winter"] .path-dab { display: none; }
+/* The meadow painted with a broad brush: soft daubs of sunlit and shaded grass, short strokes. */
+.mdab { fill: color-mix(in srgb, var(--grass-c) 38%, #f3f9d0); opacity: 0.36; }
+.mdab.dk { fill: color-mix(in srgb, var(--grass-c) 70%, #1a3313); opacity: 0.22; }
+.mstroke { fill: color-mix(in srgb, var(--grass-c) 50%, #eef7bd); opacity: 0.6; }
+.mstroke.dk { fill: color-mix(in srgb, var(--grass-c) 72%, #13280e); opacity: 0.38; }
+.app[data-season="autumn"] .mdab { fill: color-mix(in srgb, var(--grass-c) 45%, #fbe6a2); }
+.app[data-season="winter"] .mdab { fill: #ffffff; opacity: 0.55; }
+.app[data-season="winter"] .mdab.dk { fill: color-mix(in srgb, var(--win-snow-b) 60%, #7f9cb2); opacity: 0.25; }
+.app[data-season="winter"] .mstroke { fill: #ffffff; opacity: 0.6; }
+.app[data-season="winter"] .mstroke.dk { fill: color-mix(in srgb, var(--win-snow-b) 50%, #7891a6); opacity: 0.3; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mdab { opacity: 0.12; } :root:not([data-theme="light"]) .mstroke { opacity: 0.22; } :root:not([data-theme="light"]) .mdab.dk { opacity: 0.28; } }
+:root[data-theme="dark"] .mdab { opacity: 0.12; }
+:root[data-theme="dark"] .mstroke { opacity: 0.22; }
+:root[data-theme="dark"] .mdab.dk { opacity: 0.28; }
+.field[data-tod="night"] :is(.mdab, .mstroke):not(.dk) { opacity: 0.1; }
+.lvh-info { margin: 18px 0 0; font-size: 11px; color: var(--muted); opacity: 0.7; }
+.lvh-info:empty { display: none; }
+.day-note { margin: 10px 0 0; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.4; text-align: center;
+  color: var(--ink); background: color-mix(in srgb, var(--accent) 12%, var(--glass-2, transparent)); }
 .harvest-tag { position: relative; display: inline-block; margin: 10px auto 6px; padding: 7px 16px 7px 28px; border-radius: 4px 10px 10px 4px;
   font-family: "Young Serif", Georgia, serif; font-size: 17px; color: #4a3820; background: #ecdcb9;
   box-shadow: 0 2px 0 #d8c39a, 0 6px 14px -6px rgb(60 40 10 / 0.45); rotate: -2deg; transform-origin: 8px 50%;
@@ -2898,6 +2977,10 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 <div class="app" id="app" lang="de" data-state="idle" data-tab="timer">
   <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
+      <!-- Painted light for the small things in the forest: a lit rim on the side of the sun,
+           a soft shade on the other side. One for light from the right, one from the left. -->
+      <filter id="pf-r" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="m"><feFuncA type="linear" slope="2.6" intercept="-1.4"/></feComponentTransfer><feGaussianBlur in="m" stdDeviation="0.45" result="bl"/><feOffset in="bl" dx="-0.50" dy="0.7" result="bo"/><feComposite in="bl" in2="bo" operator="arithmetic" k2="2" k3="-2" result="rg"/><feComposite in="rg" in2="m" operator="in" result="rimA"/><feFlood class="pf-rim"/><feComposite in2="rimA" operator="in" result="rim"/><feGaussianBlur in="m" stdDeviation="1.5" result="bl2"/><feOffset in="bl2" dx="1.60" dy="-2.2" result="bs"/><feComposite in="bl2" in2="bs" operator="arithmetic" k2="1.4" k3="-1.4" result="sg"/><feComposite in="sg" in2="m" operator="in" result="shA"/><feFlood class="pf-shade"/><feComposite in2="shA" operator="in" result="shade"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/><feMergeNode in="rim"/></feMerge></filter>
+      <filter id="pf-l" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="m"><feFuncA type="linear" slope="2.6" intercept="-1.4"/></feComponentTransfer><feGaussianBlur in="m" stdDeviation="0.45" result="bl"/><feOffset in="bl" dx="0.50" dy="0.7" result="bo"/><feComposite in="bl" in2="bo" operator="arithmetic" k2="2" k3="-2" result="rg"/><feComposite in="rg" in2="m" operator="in" result="rimA"/><feFlood class="pf-rim"/><feComposite in2="rimA" operator="in" result="rim"/><feGaussianBlur in="m" stdDeviation="1.5" result="bl2"/><feOffset in="bl2" dx="-1.60" dy="-2.2" result="bs"/><feComposite in="bl2" in2="bs" operator="arithmetic" k2="1.4" k3="-1.4" result="sg"/><feComposite in="sg" in2="m" operator="in" result="shA"/><feFlood class="pf-shade"/><feComposite in2="shA" operator="in" result="shade"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/><feMergeNode in="rim"/></feMerge></filter>
       <radialGradient id="g-sun"><stop class="gs-a" offset="0"/><stop class="gs-b" offset="0.35"/><stop class="gs-c" offset="1"/></radialGradient>
       <radialGradient id="g-horizon"><stop class="gh-a" offset="0"/><stop class="gh-b" offset="1"/></radialGradient>
       <linearGradient id="g-mist" x1="0" y1="0" x2="0" y2="1"><stop class="gmist-a" offset="0"/><stop class="gmist-b" offset="0.55"/><stop class="gmist-a" offset="1"/></linearGradient>
@@ -2951,6 +3034,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       <div class="level-bar" aria-hidden="true"><span id="levelFill"></span></div>
       <p class="hint" id="heroHint"></p>
     </div>
+    <p class="day-note" id="dayNote" role="status" hidden></p>
     <div class="clock" id="clock" aria-live="off">00:00:00</div>
 
     <dl class="stats">
@@ -3123,6 +3207,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       </div>
       <p class="backup-msg" id="backupMsg" role="status"></p>
     </section>
+    <p class="fine lvh-info" id="lvhInfo"></p>
     <section class="backup offline" id="offline" hidden aria-labelledby="offlineTitle">
       <h3 id="offlineTitle">Ohne Internet</h3>
       <p class="muted" id="offlineNote"></p>
@@ -3225,6 +3310,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
   const sheetClose = $('sheetClose');
   const dateEl = $('today');
   const resumeBox = $('resumeBox');
+  const dayNote = $('dayNote');
   const resumeText = $('resumeText');
   const resumeYes = $('resumeYes');
   const resumeNo = $('resumeNo');
@@ -3870,6 +3956,46 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     const cy = 2 * my - (ay + by) / 2;
     return `M${r1(ax)} ${r1(ay)}A${r1(ex)} ${r1(ey)} 0 0 1 ${r1(bx)} ${r1(by)}Q${r1(cx)} ${r1(cy)} ${r1(ax)} ${r1(ay)}Z`;
   }
+
+  // A stone: a rounded, slightly uneven polygon with a flat underside.
+  function rockPath(x, y, rx, ry, seed, n = 7) {
+    const rr = mulberry32(seed);
+    const off = rr() * 6.283;
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const a = off + (i / n) * Math.PI * 2;
+      const k = 0.84 + rr() * 0.2;
+      pts.push([x + Math.cos(a) * rx * k, Math.min(y + ry * 0.62, y + Math.sin(a) * ry * k)]);
+    }
+    const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+    let m = mid(pts[n - 1], pts[0]);
+    let d = `M${r1(m[0])} ${r1(m[1])}`;
+    for (let i = 0; i < n; i++) {
+      const q = mid(pts[i], pts[(i + 1) % n]);
+      d += `Q${r1(pts[i][0])} ${r1(pts[i][1])} ${r1(q[0])} ${r1(q[1])}`;
+    }
+    return d + 'Z';
+  }
+  // A stone painted in light: a dark base, the stone, a lit top towards the sun, a bright
+  // edge, and in the warm months a little moss on some. Returns the layers as paths, so
+  // many stones can share them.
+  function rockLayers(x, y, rx, ry, L, seed, acc) {
+    const lx = L === 0 ? 0.45 : Math.max(-1, Math.min(1, L));
+    acc.deep += rockPath(x, y + ry * 0.12, rx * 1.05, ry * 1.04, seed);
+    acc.body += rockPath(x + lx * rx * 0.04, y - ry * 0.04, rx * 0.95, ry * 0.92, seed);
+    acc.lit += rockPath(x + lx * rx * 0.2, y - ry * 0.3, rx * 0.62, ry * 0.55, seed);
+    acc.hi += rockPath(x + lx * rx * 0.34, y - ry * 0.48, rx * 0.28, ry * 0.22, seed);
+    if (seed % 3 === 0) {
+      acc.moss += clumpPath(x - lx * rx * 0.3, y - ry * 0.55, rx * 0.42, ry * 0.3, seed + 7, 6);
+      acc.mossLt += clumpPath(x - lx * rx * 0.22, y - ry * 0.66, rx * 0.22, ry * 0.14, seed + 7, 5);
+    }
+    return acc;
+  }
+  function rockSvg(acc) {
+    return (acc.deep ? `<path class="rock-deep" d="${acc.deep}"/><path class="stone" d="${acc.body}"/><path class="rock-lit" d="${acc.lit}"/><path class="rock-hi" d="${acc.hi}"/>` : '') +
+      (acc.moss ? `<path class="rock-moss" d="${acc.moss}"/><path class="rock-moss lt" d="${acc.mossLt}"/>` : '');
+  }
+  const rockAcc = () => ({ deep: '', body: '', lit: '', hi: '', moss: '', mossLt: '' });
 
   // A clump of leaves: an oval with a scalloped, slightly uneven edge. The same seed gives
   // the same edge, so the lighter layers painted on a clump follow its outline.
@@ -5648,23 +5774,41 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     let out = '';
     {
       if (t < 0.34) {
+        // A bush painted like a crown: clumps with a dark underside and a lit top.
         const tone = ' t' + Math.floor(rnd() * 3);
-        let sh = '';
-        let ba = '';
-        let hi = '';
-        for (const [dx, dy, r] of [[-7, -5, 7], [0, -8, 8.5], [7.5, -4.5, 6.5]]) {
+        const pr = mulberry32((Math.round(x * 97) * 131 + Math.round(y * 13)) >>> 0);
+        const lx0 = 0.9 * (L === 0 ? 0.45 : L);
+        const ln = Math.hypot(lx0, 0.78);
+        const lx = lx0 / ln;
+        const ly = -0.78 / ln;
+        let deep = '';
+        let shade = '';
+        let mid = '';
+        let lit = '';
+        let snowD = '';
+        for (const [dx, dy, r] of [[-8, -4.6, 6], [-2.6, -9, 6.6], [4.6, -8.4, 6], [8.6, -4.2, 5.2], [0.4, -4, 6.6]]) {
           const cx = x + dx * s;
           const cy = y + dy * s;
-          const rr = r * s;
-          sh += `<circle class="lshade${tone}" cx="${r1(cx - rr * 0.17 * L)}" cy="${r1(cy + rr * 0.22)}" r="${r1(rr)}"/>`;
-          ba += `<circle class="leaf${tone}" cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(rr)}"/>`;
-          hi += `<circle class="lhi${tone}" cx="${r1(cx + rr * 0.22 * L)}" cy="${r1(cy - rr * 0.25)}" r="${r1(rr * 0.42)}"/>`;
+          const rx = r * s * 1.1;
+          const ry = r * s * 0.94;
+          const sd = Math.floor(pr() * 4294967295);
+          const f = (dx / 10) * lx + ((dy + 6.5) / 6) * ly;
+          const P = (sh, k) => clumpPath(cx + lx * rx * sh, cy + ly * ry * sh, rx * k, ry * k, sd, 7);
+          deep += P(-0.08, 1.06);
+          shade += P(0.06, 0.92);
+          if (f > -0.4) mid += P(0.18, 0.7);
+          if (f > 0.05) lit += P(0.32, 0.42);
+          if (dy < -6) snowD += oval(cx, cy - ry * 0.5, rx * 0.7, ry * 0.3);
         }
-        out += `<g class="bush">${sh}${ba}${hi}</g>`;
+        out += `<ellipse class="ground" cx="${r1(x - Math.sign(L) * 3 * s)}" cy="${r1(y + 0.6)}" rx="${r1(17 * s)}" ry="${r1(2.6 * s)}"/>` +
+          `<g class="bush"><path class="ldeep${tone}" d="${deep}"/><path class="lshade${tone}" d="${shade}"/>` +
+          (mid ? `<path class="leaf${tone}" d="${mid}"/>` : '') + (lit ? `<path class="lhi${tone}" d="${lit}"/>` : '') +
+          `<path class="snow" d="${snowD}"/></g>`;
       } else if (t < 0.56) {
-        out += `<ellipse class="stone" cx="${r1(x)}" cy="${r1(y - 2.6 * s)}" rx="${r1(6.4 * s)}" ry="${r1(3.8 * s)}"/>` +
-          `<ellipse class="stone-hi" cx="${r1(x + 1.8 * s * L)}" cy="${r1(y - 4.2 * s)}" rx="${r1(2.8 * s)}" ry="${r1(1.3 * s)}"/>` +
-          `<ellipse class="snow" cx="${r1(x)}" cy="${r1(y - 5 * s)}" rx="${r1(4.8 * s)}" ry="${r1(1.7 * s)}"/>`;
+        const seed = (Math.round(x * 31) * 53 + Math.round(y * 7)) >>> 0;
+        out += `<ellipse class="ground" cx="${r1(x - Math.sign(L) * 1.5 * s)}" cy="${r1(y + 0.4)}" rx="${r1(7.6 * s)}" ry="${r1(1.6 * s)}"/>` +
+          rockSvg(rockLayers(x, y - 2.6 * s, 6.6 * s, 4.2 * s, L, seed, rockAcc())) +
+          `<ellipse class="snow" cx="${r1(x)}" cy="${r1(y - 5.4 * s)}" rx="${r1(4.6 * s)}" ry="${r1(1.6 * s)}"/>`;
       } else if (t < 0.8) {
         let d = '';
         for (let k = -2; k <= 2; k++) {
@@ -5800,8 +5944,37 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
         steps += oval(x + sd * 1.8 + (rnd() - 0.5) * 0.6, y, 0.9, 1.5);
       }
     }
+    // Painted light on the path: the verge on the sunny side shades its edge, the other
+    // edge catches the light, and worn flecks of earth and light lie along it.
+    const L = lightDir();
+    const sd = (L === 0 ? 0.45 : L) > 0 ? 1 : -1;
+    const band = (f0, f1) => {
+      const l = [];
+      const r = [];
+      for (let i = 0; i < pts.length; i++) {
+        if (i % 2 && i !== pts.length - 1) continue;
+        const [x, y] = pts[i];
+        const w = pathW(y) / 2;
+        l.push([x + w * f0, y]);
+        r.push([x + w * f1, y]);
+      }
+      return ribbonPath(l, r);
+    };
+    const dr = mulberry32(hashStr(seed + '#pathdab'));
+    let dabs = '';
+    let dabsLt = '';
+    for (let i = 0; i < pts.length; i += 3) {
+      const [x, y] = pts[i];
+      const w = pathW(y) / 2;
+      if (w < 3.4) continue;
+      const d = leafPath(x + (dr() - 0.5) * w * 1.3, y + (dr() - 0.5) * 4, (dr() - 0.5) * 0.7 + (dr() < 0.5 ? 0 : Math.PI), 2 + dr() * 2.6, 0.7 + dr() * 0.5);
+      if (dr() < 0.6) dabs += d; else dabsLt += d;
+    }
     return `<path class="path-edge" d="${side(1.6, 1)}"/><path class="path" d="${side(0, 1)}"/>` +
       `<path class="path-mid" d="${side(0, 0.46)}"/>` +
+      `<path class="path-shade" d="${sd > 0 ? band(0.42, 1) : band(-1, -0.42)}"/>` +
+      `<path class="path-lit" d="${sd > 0 ? band(-1, -0.74) : band(0.74, 1)}"/>` +
+      (dabs ? `<path class="path-dab" d="${dabs}"/>` : '') + (dabsLt ? `<path class="path-dab lt" d="${dabsLt}"/>` : '') +
       (steps ? `<path class="path-step" d="${steps}"/>` : '') +
       (stones ? `<path class="path-stone" d="${stones}"/>` : '') +
       leaves.map((d, i) => (d ? `<path class="leaf t${i}" d="${d}"/>` : '')).join('') +
@@ -5880,9 +6053,15 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
         for (const [px, py, r] of [[-16, -9, 3], [-9, -5, 2.4], [14, -10, 2.8], [20, -6, 2.2]]) pads += `M${px} ${py}L${px + r} ${py - r * 0.25}A${r} ${r * 0.6} 0 1 1 ${r1(px + r * 0.6)} ${r1(py + r * 0.45)}Z`;
         if (warm) flower = `<circle class="lily-flower" cx="-16.4" cy="-9.8" r="1.5"/>`;
       }
-      b = `<ellipse class="bank" cx="0" cy="-7" rx="44" ry="12"/><ellipse class="bank-wet" cx="0" cy="-7.4" rx="41" ry="10.4"/>` +
-        `<ellipse class="water-fill${winter ? ' iced' : ''}" cx="0" cy="-7.6" rx="39" ry="9.4"/><ellipse class="water-deep" cx="2" cy="-7" rx="26" ry="5.6"/>` +
-        `<path class="glint" d="M-26 -12h12M6 -13.6h16M-6 -3h10"/>` +
+      b = `<ellipse class="bank" cx="0" cy="-7" rx="44" ry="12"/>` +
+        `<path class="bank-face" d="M-43.6 -7.6A44 12 0 0 1 43.6 -7.6A41.6 9.4 0 0 0 -43.6 -7.6Z"/>` +
+        `<path class="bank-lit" d="M-42 -5A43 10.6 0 0 0 42 -5A41 9 0 0 1 -42 -5Z"/>` +
+        `<ellipse class="bank-wet" cx="0" cy="-7.4" rx="41" ry="10.4"/>` +
+        `<ellipse class="water-fill${winter ? ' iced' : ''}" cx="0" cy="-7.6" rx="39" ry="9.4"/>` +
+        `<path class="water-far" d="M-39 -7.6A39 9.4 0 0 1 39 -7.6A39 5.6 0 0 0 -39 -7.6Z"/>` +
+        `<ellipse class="water-deep" cx="2" cy="-7" rx="26" ry="5.6"/>` +
+        `<path class="water-sky" d="M-34 -4A36 6.4 0 0 0 34 -4A34 3.4 0 0 1 -34 -4Z"/>` +
+        `<path class="water-streak" d="M-26 -12Q-20 -11.2 -14 -12Q-20 -12.5 -26 -12ZM6 -13.6Q14 -12.8 22 -13.6Q14 -14.1 6 -13.6ZM-6 -3Q-1 -2.3 4 -3Q-1 -3.5 -6 -3Z"/>` +
         (tod === 'night' ? `<ellipse class="moon-ref" cx="-6" cy="-9" rx="4" ry="1.3"/>` : '') +
         (pads ? `<path class="lilypad" d="${pads}"/>${flower}` : '') +
         (warm ? `<g class="pond-frog"><ellipse class="frog" cx="14" cy="-11.4" rx="1.7" ry="1.2"/><circle class="frog-eye" cx="13.4" cy="-12.4" r="0.55"/><circle class="frog-eye" cx="14.6" cy="-12.4" r="0.55"/></g>` : '') +
@@ -6887,9 +7066,9 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     }
     const cr = riverCrossing(y0, h, seed);
     const offPath = (px) => Math.abs(px - cr.x) > PATH_W / 2 + 12;
-    // Stones on the banks, lit from above.
-    let stones = '';
-    let stonesHi = '';
+    // Stones on the banks, painted in light like the rocks in the meadow.
+    const racc = rockAcc();
+    const Lr = lightDir();
     for (let i = 0; i < 6; i++) {
       const k = 3 + Math.floor(rnd() * (n - 5));
       const [x, y] = centre[k];
@@ -6901,8 +7080,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       const rx = 2.4 + rnd() * 2.2;
       const ry = 1.5 + rnd();
       if (!offPath(sx)) continue;
-      stones += oval(sx, sy, rx, ry);
-      stonesHi += oval(sx - rx * 0.15, sy - ry * 0.35, rx * 0.55, ry * 0.4);
+      rockLayers(sx, sy, rx * 1.1, ry * 1.25, Lr, (hashStr(seed + '#st' + i) >>> 0), racc);
     }
     // The sky glints on the water near the far bank.
     let glint = '';
@@ -6914,7 +7092,9 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       const len = 6 + rnd() * 10;
       const cx = x + nx * off;
       const cy = y + ny * off;
-      glint += `M${r1(cx - tx * len / 2)} ${r1(cy - ty * len / 2)}L${r1(cx + tx * len / 2)} ${r1(cy + ty * len / 2)}`;
+      // A streak of light, pointed at both ends, like a brush stroke.
+      glint += `M${r1(cx - tx * len / 2)} ${r1(cy - ty * len / 2)}Q${r1(cx + nx * 1.3)} ${r1(cy + ny * 1.3)} ${r1(cx + tx * len / 2)} ${r1(cy + ty * len / 2)}` +
+        `Q${r1(cx - nx * 0.7)} ${r1(cy - ny * 0.7)} ${r1(cx - tx * len / 2)} ${r1(cy - ty * len / 2)}Z`;
     }
     // Reeds and grass grow along both banks, with a cattail here and there.
     let reeds = '';
@@ -7078,16 +7258,38 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
         glitter += dragonflyMarkup(centre[k][0], centre[k][1] - 4 - rd() * 4, rd() * 3);
       }
     }
+    // Painted water: the far bank's earth wall in shade and dark water beneath it, the
+    // sky mirrored in the near half, a dark lip where the near bank's grass leans over,
+    // and the near bank's edge in the sun.
+    const band = (fa, fb) => {
+      const a = [];
+      const b = [];
+      centre.forEach(([x, y], i) => {
+        if (i % 2 && i !== n) return;
+        const [nx, ny] = normal(i);
+        const hw = halfAt(i);
+        const ua = fa(hw, i);
+        const ub = fb(hw, i);
+        a.push([x + nx * ua, y + ny * ua]);
+        b.push([x + nx * ub, y + ny * ub]);
+      });
+      return ribbonPath(a, b);
+    };
     return way + `<path class="bank" d="${ribbon(4.2, 1)}"/>` +
+      `<path class="bank-face" d="${band((hw) => hw + 4.2, (hw) => hw + 0.6)}"/>` +
+      `<path class="bank-lit" d="${band((hw) => -hw * 0.9 - 0.8, (hw) => -hw * 0.9 - 3.4)}"/>` +
       `<path class="bank-wet" d="${ribbon(1.3, 1)}"/>` +
       `<path class="water-fill" d="${ribbon(0, 1)}"/>` + mirror +
-      `<path class="water-deep" d="${ribbon(-3.5, 0.75)}"/>` + glitter +
-      `<path class="glint" d="${glint}"/>` +
+      `<path class="water-far" d="${band((hw) => hw, (hw, i) => hw * (0.34 + 0.12 * Math.sin(i * 0.45 + ph)))}"/>` +
+      `<path class="water-deep" d="${ribbon(-3.5, 0.75)}"/>` +
+      `<path class="water-sky" d="${band((hw, i) => -hw * (0.16 + 0.12 * Math.sin(i * 0.35 + ph2)), (hw) => -hw * 0.78)}"/>` +
+      `<path class="water-lip" d="${band((hw) => -hw * 0.74, (hw) => -hw * 0.9)}"/>` + glitter +
+      `<path class="water-streak" d="${glint}"/>` +
       `<path class="ripple" d="${ripples}"/>` +
-      `<path class="stone" d="${stones}"/><path class="stone-hi" d="${stonesHi}"/>` +
+      rockSvg(racc) +
       (grass ? `<path class="blade" d="${grass}"/>` : '') +
       (reeds ? `<path class="reed" d="${reeds}"/>` : '') +
-      (tails ? `<path class="cattail" d="${tails}"/>` : '') + lilies + rapids + crossing + life;
+      (tails ? `<path class="cattail" d="${tails}"/>` : '') + lilies + rapids + (crossing ? `<g class="lit">${crossing}</g>` : '') + life;
   }
   const hasRapids = (seed) => hashStr(seed + '#rapids') % 2 === 0;
   // Rocks lying across the stream; white water foams around them and rushes on downstream.
@@ -7171,7 +7373,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     };
     const left = rnd() < 0.5;
     let out = '';
-    const at = (x, y, sc, body) => `<g transform="translate(${r1(x)} ${r1(y)}) scale(${sc})">${body}</g>`;
+    const at = (x, y, sc, body) => `<g class="lit" transform="translate(${r1(x)} ${r1(y)}) scale(${sc})">${body}</g>`;
     const sc = small ? 1.05 : 1.35;
     const place = (kind, onLeft) => {
       if (kind === 'hut') {
@@ -7450,10 +7652,17 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     for (let x = -4; x <= LAND_W + 12; x += 8) d += `L${x} ${r1(fn(x))}`;
     return d + `L${LAND_W + 12} 160L-12 160Z`;
   }
-  // A fir seen from afar: three tiers, slightly uneven.
-  function landFir(x, y, h, rnd) {
+  // A fir seen from afar: three tiers, slightly uneven. With `out`, the half towards the
+  // sun is also drawn into out.d, so it can be painted lighter.
+  function landFir(x, y, h, rnd, out) {
     const w = h * (0.3 + rnd() * 0.06);
     const t = (f) => r1(y - h * f);
+    if (out) {
+      const sd = out.side;
+      out.d += `M${r1(x)} ${t(1)}L${r1(x + sd * w * 0.5)} ${t(0.62)}L${r1(x + sd * w * 0.3)} ${t(0.6)}` +
+        `L${r1(x + sd * w * 0.78)} ${t(0.26)}L${r1(x + sd * w * 0.5)} ${t(0.25)}L${r1(x + sd * w)} ${r1(y)}` +
+        `L${r1(x + sd * w * 0.12)} ${r1(y)}L${r1(x + sd * w * 0.05)} ${t(0.6)}Z`;
+    }
     return `M${r1(x)} ${t(1)}L${r1(x + w * 0.5)} ${t(0.62)}L${r1(x + w * 0.3)} ${t(0.6)}` +
       `L${r1(x + w * 0.78)} ${t(0.26)}L${r1(x + w * 0.5)} ${t(0.25)}L${r1(x + w)} ${r1(y)}` +
       `L${r1(x - w)} ${r1(y)}L${r1(x - w * 0.5)} ${t(0.25)}L${r1(x - w * 0.78)} ${t(0.26)}` +
@@ -7468,25 +7677,75 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       oval(x + r * 0.6, cy + r * 0.58, r * 0.84, r * 0.76) +
       oval(x, cy + r * 0.9, r * 0.9, r * 0.6);
   }
+  // A broadleaf crown seen from afar, painted like the big trees: a few clumps, the sides
+  // towards the sun lit; close up also a dark underside and a bright cap.
+  function landCrownPaint(x, y, h, rnd, detail) {
+    const r = h * 0.34;
+    const cy = y - h + r * 1.05;
+    const k0 = 0.95 + rnd() * 0.15;
+    const pr = mulberry32((Math.round(x * 53) * 977 + Math.round(h * 31)) >>> 0);
+    const L = lightDir();
+    const lx0 = 0.9 * (L === 0 ? 0.45 : L);
+    const ln = Math.hypot(lx0, 0.78);
+    const lx = lx0 / ln;
+    const ly = -0.78 / ln;
+    const C = { x, y: cy + r * 0.5, rx: r * 1.5, ry: r * 1.3 };
+    const n = detail ? 9 : 7;
+    const out = { body: '', lit: '', deep: '', hi: '' };
+    for (const [mx, my, ex, ey] of [[x, cy, r * k0, r], [x - r * 0.62, cy + r * 0.62, r * 0.82, r * 0.74],
+      [x + r * 0.6, cy + r * 0.58, r * 0.84, r * 0.76], [x, cy + r * 0.9, r * 0.9, r * 0.6]]) {
+      const sd = Math.floor(pr() * 4294967295);
+      const f = ((mx - C.x) / C.rx) * lx + ((my - C.y) / C.ry) * ly;
+      out.body += clumpPath(mx, my, ex, ey, sd, n);
+      if (detail) out.deep += clumpPath(mx - lx * ex * 0.08, my + ey * 0.12, ex * 1.05, ey * 1.05, sd, n);
+      if (f > -0.35) out.lit += clumpPath(mx + lx * ex * 0.26, my + ly * ey * 0.3, ex * 0.6, ey * 0.55, sd, n);
+      if (detail && f > 0.15) out.hi += clumpPath(mx + lx * ex * 0.42, my + ly * ey * 0.48, ex * 0.3, ey * 0.26, sd, 6);
+    }
+    return out;
+  }
+  // Painted trees for a layer of land: firs with a lit half, crowns in clumps of light.
+  function landPainter(add) {
+    const L = lightDir();
+    const side = (L === 0 ? 0.45 : L) > 0 ? 1 : -1;
+    return {
+      fir(layer, x, y, h, rnd) {
+        const o = { d: '', side };
+        add(layer, 'kc', landFir(x, y, h, rnd, o));
+        add(layer, 'kc lt', o.d);
+      },
+      crown(layer, k, x, y, h, rnd, detail) {
+        const c = landCrownPaint(x, y, h, rnd, detail);
+        if (c.deep) add(layer, k + ' dp', c.deep);
+        add(layer, k, c.body);
+        if (c.lit) add(layer, k + ' lt', c.lit);
+        if (c.hi) add(layer, k + ' lt2', c.hi);
+      },
+    };
+  }
+  // Dark undersides first, then the trees, then their lit sides and caps.
+  const landRank = (k) => (/ dp$/.test(k) ? 0 : / lt2$/.test(k) ? 3 : / lt$/.test(k) ? 2 : 1);
+  const landLayer = (group) => Object.entries(group).sort((a, b) => landRank(a[0]) - landRank(b[0])).map(([k, d]) => `<path class="${k}" d="${d}"/>`).join('');
+
   function landMarkup() {
     const rnd = mulberry32(hashStr('lichtung'));
     const L = lightDir() || 0.4;
     const by = { far: {}, mid: {}, grove: {} };
     const add = (layer, k, d) => { by[layer][k] = (by[layer][k] || '') + d; };
+    const paint = landPainter(add);
     // Far tree line along the ridge.
     for (let x = -6; x < LAND_W + 8; x += 5 + rnd() * 4) {
       const h = 7 + rnd() * 8;
       const y = landRidge(x) + 3;
-      if (rnd() < 0.45) add('far', 'kc', landFir(x, y, h * 1.2, rnd));
-      else add('far', ['k1', 'k2', 'k3'][Math.floor(rnd() * 3)], landCrown(x, y, h, rnd));
+      if (rnd() < 0.45) paint.fir('far', x, y, h * 1.2, rnd);
+      else paint.crown('far', ['k1', 'k2', 'k3'][Math.floor(rnd() * 3)], x, y, h, rnd, false);
     }
     // Groups of trees on the nearer hill, leaving the middle open behind today's tree.
     for (const [a, b] of [[-10, 120], [272, 410]]) {
       for (let x = a; x < b; x += 9 + rnd() * 9) {
         const h = 13 + rnd() * 12;
         const y = landHill(x) + 4;
-        if (rnd() < 0.4) add('mid', 'kc', landFir(x, y, h * 1.25, rnd));
-        else add('mid', ['k1', 'k2', 'k3'][Math.floor(rnd() * 3)], landCrown(x, y, h, rnd));
+        if (rnd() < 0.4) paint.fir('mid', x, y, h * 1.25, rnd);
+        else paint.crown('mid', ['k1', 'k2', 'k3'][Math.floor(rnd() * 3)], x, y, h, rnd, false);
       }
     }
     // A grove at each edge, partly out of the picture, framing the clearing.
@@ -7498,7 +7757,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     for (const [x, kind, h] of grove) {
       const y = landMeadow(x) + 3;
       if (kind === 'fir') {
-        add('grove', 'kc', landFir(x, y, h, rnd));
+        paint.fir('grove', x, y, h, rnd);
         trunks += `M${r1(x - h * 0.03)} ${r1(y)}L${r1(x - h * 0.03)} ${r1(y - h * 0.06)}L${r1(x + h * 0.03)} ${r1(y - h * 0.06)}L${r1(x + h * 0.03)} ${r1(y)}Z`;
         // Snow lies on the upper edge of each tier, thicker toward the stem.
         const w = h * 0.33;
@@ -7510,10 +7769,8 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
         }
       } else {
         const k = kind === 'bush' ? 'k2' : ['k1', 'k3'][Math.floor(rnd() * 2)];
-        add('grove', k, landCrown(x, kind === 'bush' ? y + 2 : y - h * 0.22, kind === 'bush' ? h : h * 0.8, rnd));
+        paint.crown('grove', k, x, kind === 'bush' ? y + 2 : y - h * 0.22, kind === 'bush' ? h : h * 0.8, rnd, true);
         if (kind !== 'bush') trunks += band(x, y, x + (rnd() - 0.5) * 2, y - h * 0.4, h * 0.07, h * 0.045);
-        const r = h * 0.8 * 0.34;
-        lights += oval(x + L * r * 0.45, y - h * 0.22 - h * 0.8 + r * 0.8, r * 0.55, r * 0.4);
       }
     }
     // Grass along the rim of the meadow, and a few flowers in spring and summer.
@@ -7536,13 +7793,13 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
         ff += f;
       }
     }
-    const layer = (name) => Object.entries(by[name]).map(([k, d]) => `<path class="${k}" d="${d}"/>`).join('');
+    const layer = (name) => landLayer(by[name]);
     // Where today's tree stands the meadow rises a little and is a shade lighter.
     const knoll = `<path class="knoll" d="M118 ${r1(landMeadow(118) + 7)}Q200 ${r1(landMeadow(200) - 6)} 282 ${r1(landMeadow(282) + 7)}Z"/>` +
       `<ellipse class="knoll-lit" cx="${r1(200 - L * 22)}" cy="${r1(landMeadow(200) + 4)}" rx="58" ry="5"/>`;
     return `<g class="far"><path class="kg" d="${landBand(landRidge)}"/>${layer('far')}</g>` +
       `<g class="mid"><path class="kg" d="${landBand(landHill)}"/>${layer('mid')}</g>` +
-      `<g class="grove"><path class="trunk" d="${trunks}"/>${layer('grove')}<path class="k1 lhi" d="${lights}"/><path class="snowcap" d="${snow}"/></g>` +
+      `<g class="grove"><path class="trunk" d="${trunks}"/>${layer('grove')}${lights ? `<path class="k1 lhi" d="${lights}"/>` : ''}<path class="snowcap" d="${snow}"/></g>` +
       `<path class="meadow" d="${landBand(landMeadow)}"/>` + knoll +
       `<g class="kg"><path class="tuft" d="${tufts}"/>${blooms}</g>` +
       `<path class="gb" d="${fb}"/><path class="gf" d="${ff}"/>`;
@@ -8217,6 +8474,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 
   // ---------- rendering ----------
   let lastMinute = -1;
+  let harvesting = false; // the leaves are falling; the card comes next
 
   // The phone's status bar takes the colour at the top of the screen: the sky on the
   // timer and in the forest, the page colour on the weeks.
@@ -8673,6 +8931,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
         let body = '';
         // Rolling ground: a rise along the strip's lower edge, a different shape each time.
         body += patchMarkup(seed, top, bottom);
+        body += meadowMarkup(seed, top, bottom);
         const trees = members.filter((m) => m.it.type === 'tree').length;
         body += grassMarkup(Math.round((grassTotal / totalTrees) * Math.max(1, trees)) + 4, seed, top + 6, bottom + 2);
         body += pathMarkup(pathPts(Math.max(top - 3, g.pathFrom || -1e9), bottom + 3), seed);
@@ -9008,6 +9267,39 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       `<path class="snow" d="M${r1(bx - 0.6)} ${r1(top + 0.4)}q${r1(w / 2)} -3.2 ${r1(w + 1.2)} 0Z"/></g>`;
   }
 
+  // The meadow painted with a broad brush: soft daubs of sunlit and of shaded grass, and
+  // short strokes, so the ground has the painted look of the trees. All of it stays inside
+  // its strip, so nothing from a lower strip lies over the trees of the one above.
+  function meadowMarkup(seed, top, bottom) {
+    const rnd = mulberry32(hashStr(seed + '#meadow'));
+    const h = bottom - top;
+    if (h < 24) return '';
+    let lt = '';
+    let dk = '';
+    let sl = '';
+    let sd = '';
+    const nd = 2 + Math.floor(rnd() * 3);
+    for (let i = 0; i < nd; i++) {
+      const ry = Math.min(6 + rnd() * 9, h / 2 - 4);
+      const rx = 36 + rnd() * 80;
+      const cx = -10 + rnd() * 420;
+      const cy = top + ry * 1.25 + rnd() * Math.max(1, h - ry * 2.5);
+      const d = clumpPath(cx, cy, rx, ry, Math.floor(rnd() * 4294967295), 9);
+      if (rnd() < 0.55) lt += d; else dk += d;
+    }
+    const ns = Math.round(h / 8);
+    for (let i = 0; i < ns; i++) {
+      const x = rnd() * 400;
+      const y = top + 4 + rnd() * (h - 8);
+      const len = 6 + rnd() * 10;
+      const a = (rnd() - 0.5) * 0.3 + (rnd() < 0.5 ? 0 : Math.PI);
+      const d = leafPath(x, y, a, len, 1.1 + rnd() * 1.1);
+      if (rnd() < 0.6) sl += d; else sd += d;
+    }
+    return (dk ? `<path class="mdab dk" d="${dk}"/>` : '') + (lt ? `<path class="mdab" d="${lt}"/>` : '') +
+      (sd ? `<path class="mstroke dk" d="${sd}"/>` : '') + (sl ? `<path class="mstroke" d="${sl}"/>` : '');
+  }
+
   // A wide, low rise of ground; alternate rows bend the other way.
   // Soft patches of lighter and darker ground, so the meadow is not one flat colour,
   // without lines running across the forest.
@@ -9271,11 +9563,12 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     // Layer 3: the ridge and the hill with their tree lines, and a hut where the path ends.
     const by = { far: {}, mid: {} };
     const add = (layer, k, d) => { by[layer][k] = (by[layer][k] || '') + d; };
+    const paint = landPainter(add);
     for (let x = -6; x < 408; x += 5 + rnd() * 4) {
       const h = 6 + rnd() * 7;
       const y = vRidge(x) + 3;
-      if (rnd() < 0.5) add('far', 'kc', landFir(x, y, h * 1.25, rnd));
-      else add('far', ['k1', 'k2', 'k3'][Math.floor(rnd() * 3)], landCrown(x, y, h, rnd));
+      if (rnd() < 0.5) paint.fir('far', x, y, h * 1.25, rnd);
+      else paint.crown('far', ['k1', 'k2', 'k3'][Math.floor(rnd() * 3)], x, y, h, rnd, false);
     }
     const hutX = pathX(166) + 15;
     for (let x = -10; x < 412; x += 8 + rnd() * 9) {
@@ -9283,10 +9576,10 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       if (Math.abs(x - hutX) < 16 || Math.abs(x - FARM_X - 3) < 22) continue;
       const h = 11 + rnd() * 10;
       const y = vHill(x) + 4;
-      if (rnd() < 0.42) add('mid', 'kc', landFir(x, y, h * 1.25, rnd));
-      else add('mid', ['k1', 'k2', 'k3'][Math.floor(rnd() * 3)], landCrown(x, y, h, rnd));
+      if (rnd() < 0.42) paint.fir('mid', x, y, h * 1.25, rnd);
+      else paint.crown('mid', ['k1', 'k2', 'k3'][Math.floor(rnd() * 3)], x, y, h, rnd, false);
     }
-    const layer = (name) => Object.entries(by[name]).map(([k, d]) => `<path class="${k}" d="${d}"/>`).join('');
+    const layer = (name) => landLayer(by[name]);
     const hills = `<g transform="translate(0 ${VISTA_SKY})"><g class="land vista">` +
       `<g class="far"><path class="kg" d="${vBand(vRidge, 190)}"/>${layer('far')}</g>` +
       `<g class="mid"><path class="kg" d="${vBand(vHill, 196)}"/>${hillPath()}${layer('mid')}</g>` +
@@ -9966,6 +10259,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 
   function renderAll() {
     app.dataset.season = seasonNow();
+    app.dataset.light = lightDir() < 0 ? 'l' : 'r';
     app.dataset.weather = weatherNow();
     app.dataset.special = specialNow();
     updateLightTrees();
@@ -9982,12 +10276,13 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     app.dataset.state = !s ? 'idle' : running ? 'run' : 'pause';
     statusEl.textContent = !s ? 'Bereit' : running ? 'Lernt gerade' : 'Pausiert';
     toggleBtn.textContent = running ? 'Pause' : s ? 'Weiter' : 'Starten';
-    const blocked = !confirmBox.hidden || !resumeBox.hidden;
+    const blocked = harvesting || !confirmBox.hidden || !resumeBox.hidden;
     toggleBtn.disabled = blocked;
     endBtn.disabled = !s || blocked;
   }
 
   function tick() {
+    if (closeStaleSession()) { updateUI(); renderAll(); }
     const shown = fmtClock(Math.floor(sessionMs() / 1000));
     // Leading zeros recede, so the digits that count stand out.
     const lead = shown === '00:00:00' ? 8 : shown.startsWith('00:00:') ? 6 : shown.startsWith('00:') ? 3 : 0;
@@ -10004,16 +10299,22 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     const m = dayKey() + '|' + hk + '|' + Math.floor(tsec / 60);
     if (m !== lastMinute) {
       lastMinute = m;
+      // A sign of life about once a minute while the timer runs, so after a sudden end
+      // of the app the question below knows roughly when it was last open.
+      if (isRunning()) { state.session.seenAt = Date.now(); writeLocal(); }
       renderAll();
     }
   }
 
   // ---------- actions ----------
   function start() {
+    // A session paused on an earlier day is never carried into today.
+    closeStaleSession();
     if (!state.session) {
       state.session = { accum: 0, runStart: Date.now(), day: dayKey() };
     } else if (!state.session.runStart) {
       state.session.runStart = Date.now();
+      delete state.session.pausedAt;
     }
     touch();
     updateUI();
@@ -10026,7 +10327,9 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     if (s && s.runStart) {
       s.accum += Date.now() - s.runStart;
       s.runStart = null;
+      s.pausedAt = Date.now();
       delete s.hiddenAt;
+      delete s.seenAt;
       touch();
       updateUI();
       lastMinute = -1;
@@ -10173,9 +10476,47 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     tick();
     if (sec > 0) {
       const wait = harvest ? harvestFx() : 0;
-      if (wait) setTimeout(() => showSheet(sec, key, newGold), wait);
-      else showSheet(sec, key, newGold);
+      if (wait) {
+        // No new start while the leaves fall; the card follows.
+        harvesting = true;
+        updateUI();
+        setTimeout(() => { harvesting = false; updateUI(); showSheet(sec, key, newGold); }, wait);
+      } else showSheet(sec, key, newGold);
     }
+  }
+
+  // ---------- a new day ----------
+  // A session counts for the day it started on, so a session that runs past midnight
+  // still grows the evening's tree. But a session left paused is closed when its day is
+  // over: its time is saved to its own day and today begins with a new tree. Only a short
+  // break after midnight (under three hours, by a night owl) may still be continued.
+  const STALE_PAUSE = 3 * 3600 * 1000;
+  function closeStaleSession() {
+    const s = state.session;
+    if (!s || s.runStart || !s.day || s.day === dayKey()) return false;
+    const pausedAt = Number(s.pausedAt) || 0;
+    const midnight = parseKey(dayKey()).getTime();
+    if (pausedAt >= midnight && Date.now() - pausedAt < STALE_PAUSE) return false;
+    const key = s.day;
+    const sec = Math.round((Number(s.accum) || 0) / 1000);
+    awardGoldIfNeeded(); // while the session exists, so its own week counts
+    if (sec > 0) {
+      const prev = state.days[key] || { sec: 0, sessions: 0 };
+      state.days[key] = { sec: prev.sec + sec, sessions: (prev.sessions || 0) + 1 };
+    }
+    state.session = null;
+    awardGoldIfNeeded();
+    touch();
+    confirmBox.hidden = true;
+    lastMinute = -1;
+    if (sec >= 60) {
+      const when = key === dayBefore(dayKey(), 1) ? 'von gestern' : `vom ${dateLabel(key)}`;
+      dayNote.textContent = `Die Lernzeit ${when} (${fmtShort(sec)}) ist bei ihrem Tag gespeichert. Heute wächst ein neuer Baum.`;
+      dayNote.hidden = false;
+      clearTimeout(closeStaleSession.t);
+      closeStaleSession.t = setTimeout(() => { dayNote.hidden = true; }, 12000);
+    }
+    return true;
   }
 
   // ---------- after the app was closed ----------
@@ -10221,6 +10562,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
       const stopAt = Math.max(s.runStart, s.hiddenAt || Date.now());
       s.accum += stopAt - s.runStart;
       s.runStart = null;
+      s.pausedAt = stopAt;
       delete s.hiddenAt;
       touch();
     }
@@ -10446,28 +10788,45 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     scrollToNewest();
   });
 
-  // The home-screen app hangs its tab bar from 100lvh. On some iPhones 100lvh lies below
-  // the real bottom of the screen (it counts the status bar), which cut the bar off. Two
-  // invisible markers show where 100lvh is and where the screen really ends; the bar is
-  // lifted by the difference. The lowest bottom seen counts, so a view squeezed for a
-  // moment (by the keyboard) cannot push the bar up.
-  const lvhProbe = document.createElement('div');
-  const endProbe = document.createElement('div');
-  lvhProbe.style.cssText = 'position:fixed;left:0;top:100lvh;width:1px;height:0;visibility:hidden;pointer-events:none';
-  endProbe.style.cssText = 'position:fixed;left:0;bottom:0;width:1px;height:0;visibility:hidden;pointer-events:none';
-  let lowest = 0;
-  let lowestW = 0;
+  // The home-screen app hangs its tab bar from 100lvh. On some iPhones that lies below
+  // the visible screen, which cut the bar off at the bottom. So the app looks at where
+  // the bar really ends up and how far down the screen really goes (the visible area, and
+  // in a home-screen app never more than the screen itself), and lifts the bar by the
+  // difference. The lowest bottom seen counts, so a view squeezed for a moment by the
+  // keyboard cannot push the bar up. The numbers are shown in the settings, for checking.
+  const tabbarEl = document.querySelector('.tabbar');
+  let visBottom = 0;
+  let visW = 0;
+  let lvhInfo = '';
   function fitLvh() {
-    if (!document.documentElement.classList.contains('standalone')) return;
+    if (!document.documentElement.classList.contains('standalone') || !tabbarEl) return;
     try { if (!CSS.supports('height', '100lvh')) return; } catch (e) { return; }
-    if (!lvhProbe.isConnected) { document.body.append(lvhProbe, endProbe); }
-    if (window.innerWidth !== lowestW) { lowestW = window.innerWidth; lowest = 0; }
-    lowest = Math.max(lowest, endProbe.getBoundingClientRect().top);
-    const over = Math.round(lvhProbe.getBoundingClientRect().top - lowest);
-    document.documentElement.style.setProperty('--lvh-over', Math.max(0, Math.min(120, over)) + 'px');
+    const root = document.documentElement;
+    const was = parseFloat(getComputedStyle(root).getPropertyValue('--lvh-over')) || 0;
+    const vv = window.visualViewport;
+    const portrait = window.innerHeight >= window.innerWidth;
+    const screenH = portrait ? Math.max(screen.height, screen.width) : Math.min(screen.height, screen.width);
+    let bottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+    if (screenH) bottom = Math.min(bottom, screenH);
+    if (window.innerWidth !== visW) { visW = window.innerWidth; visBottom = 0; }
+    visBottom = Math.max(visBottom, bottom);
+    const gap = parseFloat(getComputedStyle(tabbarEl).getPropertyValue('--tab-gap')) || 12;
+    const rect = tabbarEl.getBoundingClientRect();
+    if (!rect.height) return; // bar not laid out yet: keep the last lift
+    const barBottom = rect.bottom + was; // where it sits without the lift
+    const lift = Math.max(0, Math.min(140, Math.round(barBottom - (visBottom - gap))));
+    root.style.setProperty('--lvh-over', lift + 'px');
+    const cs = getComputedStyle(root);
+    const safe = (v) => Math.round(parseFloat(cs.getPropertyValue(v)) || 0);
+    lvhInfo = `Anzeige ${Math.round(window.innerWidth)}×${Math.round(window.innerHeight)} · Fenster ${root.clientHeight} · sichtbar ${vv ? Math.round(vv.height) + '+' + Math.round(vv.offsetTop) : '–'} · Bildschirm ${screen.width}×${screen.height} · Rand ${safe('--safe-top')}/${safe('--safe-bottom')} · Leiste ${Math.round(barBottom)} · angehoben ${lift}`;
+    const el = document.getElementById('lvhInfo');
+    if (el) el.textContent = lvhInfo;
   }
   fitLvh();
+  requestAnimationFrame(() => fitLvh());
+  setTimeout(fitLvh, 600);
   window.addEventListener('pageshow', fitLvh);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { clearTimeout(fitLvh.t); fitLvh.t = setTimeout(fitLvh, 200); });
   window.addEventListener('orientationchange', () => setTimeout(fitLvh, 300));
   document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(fitLvh, 200); });
 
@@ -10707,7 +11066,12 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
         touch();
       }
     } else {
-      if (s && s.hiddenAt) {
+      // Away for hours or past midnight with the timer running: ask whether that was study
+      // time, as after a fresh start. Otherwise the timer simply ran on.
+      if (s && s.runStart && s.hiddenAt && (dayKey(new Date(s.hiddenAt)) !== dayKey() || Date.now() - s.hiddenAt > STALE_PAUSE)) {
+        resumeAsked = false;
+        checkResume();
+      } else if (s && s.hiddenAt) {
         delete s.hiddenAt;
         touch();
       }
@@ -11291,6 +11655,14 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 
   // ---------- init ----------
   syncNote.textContent = '';
+  closeStaleSession();
+  // The app ended without noticing it left view (it crashed or was cleared at once):
+  // the last sign of life stands in for the moment it was closed.
+  if (state.session && state.session.runStart && !state.session.hiddenAt && state.session.seenAt &&
+    Date.now() - state.session.seenAt > 5 * 60000) {
+    state.session.hiddenAt = Math.max(state.session.runStart, Number(state.session.seenAt));
+    touch();
+  }
   updateUI();
   renderAll();
   checkResume();
