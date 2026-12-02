@@ -299,8 +299,8 @@ body {
   /* The clearing takes the room the timer doesn't need; the tree stands at its foot. */
   display: flex;
   flex-direction: column;
-  min-height: clamp(240px, calc(100vh - 404px), 560px);
-  min-height: clamp(240px, calc(100svh - 404px - env(safe-area-inset-bottom, 0px)), 560px);
+  min-height: clamp(240px, calc(100vh - 318px), 640px);
+  min-height: clamp(240px, calc(100svh - 318px - env(safe-area-inset-bottom, 0px)), 640px);
   --field-sky: var(--sky);
   background: linear-gradient(to bottom, color-mix(in srgb, var(--field-sky) 66%, var(--sky-deep)) 0%, var(--field-sky) 48%, color-mix(in srgb, var(--field-sky) 70%, var(--ground)));
 }
@@ -340,8 +340,8 @@ body {
   margin-top: auto;
   width: min(290px, 86%);
   /* Big trees shrink on small screens, so Pause and Beenden stay in reach. */
-  max-height: min(310px, max(110px, calc(100vh - 536px)));
-  max-height: min(310px, max(110px, calc(100svh - 536px - env(safe-area-inset-bottom, 0px))));
+  max-height: min(340px, max(110px, calc(100vh - 450px)));
+  max-height: min(340px, max(110px, calc(100svh - 450px - env(safe-area-inset-bottom, 0px))));
 }
 .view > section.hero:first-child { margin-top: -20px; }
 @media (min-width: 520px) { .view > section.hero:first-child { margin-top: 0; } }
@@ -2749,17 +2749,16 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
 :root[data-theme="dark"] .bank-lit { fill: color-mix(in srgb, var(--ground) 62%, #9a8458); }
 .field[data-tod="night"] :is(.water-sky, .water-streak) { opacity: 0.16; }
 .app[data-season="winter"] .bank-face { fill: color-mix(in srgb, var(--win-snow-b) 70%, #7d93a3); }
-.app[data-season="winter"] .bank-lit { fill: #ffffff; }
+.app[data-season="winter"] .bank-lit { fill: var(--win-snow); opacity: 0.55; }
 .app[data-season="winter"] .water-far { fill: color-mix(in srgb, var(--win-ice) 70%, #6c8fa3); opacity: 0.45; }
 .app[data-season="winter"] .water-sky { fill: #ffffff; opacity: 0.55; }
 .app[data-season="winter"] .water-lip { fill: color-mix(in srgb, var(--win-ice) 60%, #5d7e90); opacity: 0.35; }
 /* The path: shade where the verge meets it on the sunny side, a lit lip on the other, worn flecks. */
-.path-shade { fill: color-mix(in srgb, var(--path) 62%, #5a4322); opacity: 0.32; }
+.path-shade { fill: color-mix(in srgb, var(--path) 62%, #5a4322); opacity: 0.16; }
 .path-lit { fill: color-mix(in srgb, var(--path) 45%, var(--path-hi)); opacity: 0.75; }
 .path-dab { fill: color-mix(in srgb, var(--path) 66%, #5e4a2c); opacity: 0.3; }
 .path-dab.lt { fill: var(--path-hi); opacity: 0.5; }
-.app[data-season="winter"] .path-shade { fill: color-mix(in srgb, var(--win-snow-b) 70%, #6f8aa0); opacity: 0.35; }
-.app[data-season="winter"] .path-lit { fill: #ffffff; opacity: 0.8; }
+.app[data-season="winter"] .path-shade { fill: color-mix(in srgb, var(--win-snow-b) 70%, #6f8aa0); opacity: 0.12; }
 .app[data-season="winter"] .path-dab { display: none; }
 /* The meadow painted with a broad brush: soft daubs of sunlit and shaded grass, short strokes. */
 .mdab { fill: color-mix(in srgb, var(--grass-c) 38%, #f3f9d0); opacity: 0.36; }
@@ -2912,6 +2911,21 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
 .panel .confirm { background: var(--glass-2); border-color: color-mix(in srgb, var(--ink) 16%, transparent); }
 .panel .confirm .btn { padding: 11px 12px; border-radius: 20px; font-size: 15px; line-height: 1.25; }
 @media (max-height: 700px) { .clock { font-size: 58px; } }
+/* Compact: the clearing and today's tree get the room, the numbers stay easy to read. */
+.panel { padding-top: 14px; padding-bottom: calc(var(--tabbar) - 6px); }
+.level { margin-top: 2px; font-size: 13.5px; }
+.level-bar { margin-top: 5px; }
+.hint { margin-top: 3px; font-size: 12.5px; min-height: 1.4em; }
+.clock { font-size: 54px; line-height: 1.04; margin-top: 0; }
+.stats { margin-top: 10px; gap: 7px; }
+.stat { padding: 7px 10px 8px; border-radius: 16px; }
+.stat dt { font-size: 12px; }
+.stat dd { font-size: 17px; line-height: 1.2; }
+.stat dd.sub, .stat .of { font-size: 12px; }
+.week-stat .bar { margin-top: 5px; }
+.panel .controls { margin-top: 12px; }
+.panel .controls .btn { padding-top: 11px; padding-bottom: 11px; }
+@media (max-height: 700px) { .clock { font-size: 46px; } .stats { margin-top: 8px; } .panel .controls { margin-top: 10px; } }
 
 /* Tab bar: a floating glass pill */
 .tabbar { left: max(14px, calc(50% - 216px)); right: max(14px, calc(50% - 216px)); bottom: var(--tab-gap); padding: 6px; border: 0; border-radius: 30px;
@@ -5972,8 +5986,8 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     }
     return `<path class="path-edge" d="${side(1.6, 1)}"/><path class="path" d="${side(0, 1)}"/>` +
       `<path class="path-mid" d="${side(0, 0.46)}"/>` +
-      `<path class="path-shade" d="${sd > 0 ? band(0.42, 1) : band(-1, -0.42)}"/>` +
-      `<path class="path-lit" d="${sd > 0 ? band(-1, -0.74) : band(0.74, 1)}"/>` +
+      `<path class="path-shade" d="${sd > 0 ? band(0.5, 1) : band(-1, -0.5)}"/>` +
+      `<path class="path-shade" d="${sd > 0 ? band(0.78, 1) : band(-1, -0.78)}"/>` +
       (dabs ? `<path class="path-dab" d="${dabs}"/>` : '') + (dabsLt ? `<path class="path-dab lt" d="${dabsLt}"/>` : '') +
       (steps ? `<path class="path-step" d="${steps}"/>` : '') +
       (stones ? `<path class="path-stone" d="${stones}"/>` : '') +
