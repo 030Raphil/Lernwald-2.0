@@ -302,8 +302,15 @@ body {
   min-height: clamp(240px, calc(100vh - 318px), 640px);
   min-height: clamp(240px, calc(100svh - 318px - env(safe-area-inset-bottom, 0px)), 640px);
   --field-sky: var(--sky);
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--field-sky) 66%, var(--sky-deep)) 0%, var(--field-sky) 48%, color-mix(in srgb, var(--field-sky) 70%, var(--ground)));
+  background: linear-gradient(to bottom, var(--sky-top) 0%, var(--sky-mid) 36%, var(--field-sky) 74%, color-mix(in srgb, var(--field-sky) 70%, var(--ground)));
 }
+/* The sky is painted with three colours: --sky-a overhead, --sky-b half way down and
+   --field-sky at the horizon, which also tints everything far away. On a grey day a veil
+   of cloud (--veil) takes the colour out of the upper two. */
+.scene { --field-sky: var(--sky); }
+.stage, .field, .scene { --veil: 0%; --veil-c: #97a3ae;
+  --sky-a: color-mix(in srgb, var(--field-sky) 62%, var(--sky-deep)); --sky-b: color-mix(in srgb, var(--field-sky) 88%, var(--sky-deep));
+  --sky-top: color-mix(in srgb, var(--sky-a), var(--veil-c) var(--veil)); --sky-mid: color-mix(in srgb, var(--sky-b), var(--veil-c) var(--veil)); }
 /* A couple of fair-weather clouds drift very slowly over the clearing by day. */
 .sky-clouds {
   position: absolute;
@@ -356,12 +363,12 @@ body {
 .app[data-tab="timer"][data-tod="night"] .gear { color: var(--night-muted); }
 
 /* The layers of the clearing. Further away means more of the sky's colour in it. */
-:is(.stage, .field) {
+:is(.field, .stage, .scene) {
   --lt: #4f8f58; --lt2: #3f7d4b; --lt3: #62a05a; --lc: #2f5f45;
 }
-.app[data-season="spring"] :is(.stage, .field) { --lt: #78b46e; --lt2: #9cc87c; --lt3: #e3aebd; --lc: #3b6a4f; }
-.app[data-season="autumn"] :is(.stage, .field) { --lt: #d48f3e; --lt2: #c8643b; --lt3: #cfb048; --lc: #3c6550; }
-.app[data-season="winter"] :is(.stage, .field) { --lt: #a59a90; --lt2: #978c84; --lt3: #b3a99f; --lc: #48675b; }
+.app[data-season="spring"] :is(.field, .stage, .scene) { --lt: #78b46e; --lt2: #9cc87c; --lt3: #e3aebd; --lc: #3b6a4f; }
+.app[data-season="autumn"] :is(.field, .stage, .scene) { --lt: #d48f3e; --lt2: #c8643b; --lt3: #cfb048; --lc: #3c6550; }
+.app[data-season="winter"] :is(.field, .stage, .scene) { --lt: #a59a90; --lt2: #978c84; --lt3: #b3a99f; --lc: #48675b; }
 /* The view at the top of the forest. */
 .mtn .mtn-rock { fill: color-mix(in srgb, var(--mtn) var(--mtn-k), var(--field-sky)); }
 .mtn .mtn-snow { fill: color-mix(in srgb, var(--mtn-snow) var(--mtn-k), var(--field-sky)); }
@@ -403,7 +410,7 @@ body {
 :root[data-theme="dark"] .land .grove path.lt { fill: color-mix(in srgb, var(--c) 86%, #fdfbd8); }
 :root[data-theme="dark"] .land .grove path.lt2 { fill: color-mix(in srgb, var(--c) 68%, #fffde8); }
 :root[data-theme="dark"] .land :is(.far, .mid) path.lt { opacity: 0.6; }
-:is(.stage, .field)[data-tod="night"] .land path:is(.lt, .lt2) { opacity: 0.3; }
+:is(.field, .stage, .scene)[data-tod="night"] .land path:is(.lt, .lt2) { opacity: 0.3; }
 .land .grove path.trunk { fill: color-mix(in srgb, var(--bark) var(--grove-k), #0a140d); }
 .land .grove path.snowcap { fill: color-mix(in srgb, var(--win-snow) var(--grove-k), var(--field-sky)); display: none; }
 .app[data-season="winter"] .land .grove path.snowcap { display: block; }
@@ -628,22 +635,7 @@ body {
 .app[data-state="run"] .status::before { background: var(--accent); }
 .app[data-state="pause"] .status::before { background: var(--sun); }
 
-/* On the finish card the tree stands in a small clearing of its own: sky, a warm
-   light behind it and a rounded meadow under its feet. */
-#sheetTree {
-  width: 100%;
-  max-width: 300px;
-  box-sizing: border-box;
-  padding: 18px 26px 0;
-  margin-top: 12px;
-  margin-bottom: 4px;
-  border-radius: 18px;
-  background:
-    radial-gradient(130% 46% at 50% 100%, var(--hero-body) 0 60%, transparent 61%),
-    radial-gradient(56% 50% at 50% 46%, rgb(255 240 188 / var(--sheet-glow)), rgb(255 240 188 / 0) 72%),
-    linear-gradient(to bottom, var(--sky), color-mix(in srgb, var(--sky) 55%, var(--ground)));
-}
-.stage #heroTree, #sheetTree {
+.stage #heroTree {
   height: auto;
   display: block;
   margin-left: auto;
@@ -794,7 +786,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
   border-radius: 24px;
   border: 1px solid var(--line);
   --field-sky: var(--sky);
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--field-sky) 72%, var(--sky-deep)) 0px, var(--field-sky) 120px, color-mix(in srgb, var(--field-sky) 84%, var(--ground)) 150px, var(--ground) 230px);
+  background: linear-gradient(to bottom, var(--sky-top) 0px, var(--sky-mid) 60px, var(--field-sky) 120px, color-mix(in srgb, var(--field-sky) 84%, var(--ground)) 150px, var(--ground) 230px);
   /* Rounded clipping without making the field a scroll box, so the snowfall can stay on screen. */
   clip-path: inset(0 round 22px);
 }
@@ -808,7 +800,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
     border-radius: 0;
     border-width: 0;
     clip-path: inset(0);
-    background: linear-gradient(to bottom, color-mix(in srgb, var(--field-sky) 72%, var(--sky-deep)) 0px, var(--field-sky) 120px, color-mix(in srgb, var(--field-sky) 84%, var(--ground)) 150px, var(--ground) 230px, var(--ground) calc(100% - 48px), var(--bg) 100%);
+    background: linear-gradient(to bottom, var(--sky-top) 0px, var(--sky-mid) 60px, var(--field-sky) 120px, color-mix(in srgb, var(--field-sky) 84%, var(--ground)) 150px, var(--ground) 230px);
   }
   .field > .haze { margin: -8px 0 calc(8px - 100vh); }
   /* The page melts into the sky instead of meeting it at a hard line. */
@@ -833,8 +825,14 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
   margin: -8px -6px calc(8px - 100vh);
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--field-sky) 40%, transparent) 0%, color-mix(in srgb, var(--field-sky) 12%, transparent) 22%, transparent 40%);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--sky-top) 46%, transparent) 0%, color-mix(in srgb, var(--sky-mid) 14%, transparent) 20%, transparent 36%);
 }
+.field-end { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 92px; z-index: 3; pointer-events: none; display: block; }
+.fe-0 { fill: color-mix(in srgb, var(--bg) 42%, var(--ground)); }
+.fe-1 { fill: color-mix(in srgb, var(--bg) 72%, var(--ground)); }
+.fe-2 { fill: var(--bg); }
+/* Where the hills meet the page, no sliver of ground may show. */
+.field { box-shadow: inset 0 -4px 0 var(--bg); }
 .view-in { animation: view-in 140ms cubic-bezier(.23, 1, .32, 1); }
 @keyframes view-in { from { opacity: 0; } }
 .today-glow { fill: url(#g-today); animation: today-glow 4.5s ease-in-out infinite; }
@@ -978,7 +976,6 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 .find-tile strong { font-size: 14px; line-height: 1.25; }
 .find-tile span { color: var(--muted); font-size: 12px; }
 .find-icon { width: 52px; height: 39px; flex: none; overflow: visible; margin-bottom: 2px; }
-.finds-more { display: block; margin: 12px auto 0; min-width: 0; padding-left: 18px; padding-right: 18px; }
 
 .find { color: var(--accent); font-weight: 700; margin-top: 10px !important; }
 .gold-note { color: var(--gold-text); font-weight: 700; margin-top: 10px !important; }
@@ -1011,6 +1008,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 .app[data-season="spring"] { --kirsch: var(--kirsch-spring); }
 .app[data-season="autumn"] { --kirsch: var(--kirsch-autumn); }
 .cherry .wood { fill: var(--cherry-bark); }
+.cherry .twig-line { stroke: var(--cherry-bark); }
 .cherry-band { fill: none; stroke: color-mix(in srgb, var(--cherry-bark) 50%, #f3dfd2); stroke-width: 0.9; stroke-linecap: round; opacity: 0.85; }
 .blossom { fill: #fff9fb; }
 .blossom.pk { fill: #f2a3ba; }
@@ -1072,6 +1070,10 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 .bark-line { fill: none; stroke: color-mix(in srgb, var(--bark) 55%, #000); stroke-width: 0.9; stroke-linecap: round; opacity: 0.55; }
 .birch .wood { fill: var(--birch); }
 .birch .wood-shade { opacity: 0.1; }
+.shrub-stem { fill: none; stroke: color-mix(in srgb, var(--bark) 82%, #5a2f28); stroke-linecap: round; }
+.shrub-hip { fill: #c2352f; }
+.frost { fill: none; stroke: var(--win-snow); stroke-width: 0.55; stroke-linecap: round; opacity: 0.8; }
+.twig-line.thin { opacity: 0.86; }
 .birch-mark { fill: none; stroke: #2f2a25; stroke-width: 1.4; stroke-linecap: round; }
 .golden .wood { fill: var(--gold-bark); }
 
@@ -1109,12 +1111,12 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 .app[data-season="autumn"] { --t0: var(--aut-1); --t1: var(--aut-2); --t2: var(--aut-3); }
 .app[data-season="autumn"] .blade { stroke: var(--aut-grass); }
 .app[data-season="autumn"] .flower { fill: var(--aut-2); }
-.app[data-season="autumn"] :is(.field, .stage)[data-tod="day"] { --field-sky: color-mix(in srgb, #e9c98a 14%, var(--sky)); }
+.app[data-season="autumn"] :is(.field, .stage, .scene)[data-tod="day"] { --field-sky: color-mix(in srgb, #e9c98a 14%, var(--sky)); }
 
 /* Winter: snow on the crowns and ground, frozen pond and river, falling flakes */
 .app[data-season="winter"] { --t0: var(--win-snow); --t1: var(--win-snow); --t2: var(--win-snow-b); --shade-mix: #46647a; --light-mix: #ffffff; }
 .app[data-season="winter"] .ground { fill: var(--win-snow-b); opacity: .6; }
-.app[data-season="winter"] :is(.field, .stage) { --sky: var(--win-sky); --ground: var(--win-ground); }
+.app[data-season="winter"] :is(.field, .stage, .scene) { --sky: var(--win-sky); --ground: var(--win-ground); }
 .app[data-season="winter"] .water { stroke: var(--win-ice); }
 .app[data-season="winter"] .water-light { stroke: var(--win-snow); stroke-dasharray: none; animation: none; opacity: .6; }
 .app[data-season="winter"] .pond { fill: var(--win-ice); }
@@ -1311,8 +1313,8 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 .news-burst i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; background: #fff3c4; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: news-ray 1.6s ease-out var(--d) 2 both; }
 @keyframes news-ring { from { transform: scale(0.2); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
 @keyframes news-ray { 0% { transform: rotate(var(--a)) translateY(0) scale(0.4); opacity: 0; } 25% { opacity: 1; } 100% { transform: rotate(var(--a)) translateY(-52px) scale(1.2); opacity: 0; } }
-.news-note { position: absolute; max-width: 260px; padding: 8px 14px 9px; border-radius: 14px; background: var(--card, #fffdf6); color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.3; box-shadow: 0 6px 22px rgba(30, 40, 20, 0.22); animation: news-in 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.3) both; }
-.news-note span { display: block; font-size: 12px; font-weight: 600; color: var(--muted, #6b7a6b); margin-bottom: 1px; }
+.news-note { position: absolute; max-width: 260px; padding: 8px 14px 9px; border-radius: 14px; background: var(--surface); color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.3; box-shadow: 0 6px 22px rgba(30, 40, 20, 0.22); animation: news-in 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.3) both; }
+.news-note span { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 1px; }
 @keyframes news-in { from { transform: translateY(8px) scale(0.92); opacity: 0; } }
 .visitor.greeter { bottom: 12px; left: 64%; width: 46px; height: 36px; }
 .visitor.greeter svg { width: 100%; height: 100%; display: block; overflow: visible; }
@@ -1362,12 +1364,48 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 @keyframes cloud-shadow { from { transform: translateX(-480px); } to { transform: translateX(560px); } }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cloud-shadows i { opacity: 0.55; } }
 :root[data-theme="dark"] .cloud-shadows i { opacity: 0.55; }
-.mirror { opacity: 0.34; }
+.mirror { opacity: 0.52; }
+.mirror-cut { fill: color-mix(in srgb, var(--water) 78%, #1d5566); opacity: 0.45; }
+.app[data-season="winter"] .mirror-cut { fill: color-mix(in srgb, var(--win-ice) 80%, #ffffff); }
+.app[data-season="winter"] .mirror { opacity: 0.55; }
+/* Lights above the blue of the night: lanterns, windows, moon and sun on the water. */
+.field-sections { position: relative; }
+.field-lights { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.field-lights svg { position: absolute; left: 0; width: 100%; height: auto; display: block; overflow: visible; }
+.shine-a { fill: #fffbe8; }
+.shine-b { fill: #f3efd6; opacity: 0.55; }
+.shine-wash { fill: url(#g-shine); }
+.shine.sun :is(.shine-a, .shine-b) { fill: #ffd9a0; }
+.shine.sun .shine-wash { opacity: 0.8; }
+.shine.moon .shine-a { opacity: 0.92; }
+.shine.polar .shine-a { fill: #5cf0ac; opacity: 0.42; }
+.shine.polar .shine-b { fill: #a58cf5; opacity: 0.38; }
+.gsh-a { stop-color: #fff3cf; stop-opacity: 0.5; }
+.gsh-b { stop-color: #fff3cf; stop-opacity: 0; }
+.fl.live .shine-a { animation: shine 3.4s ease-in-out infinite; }
+.fl.live .shine-b { animation: shine 3.4s ease-in-out -1.7s infinite; }
+@keyframes shine { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.45; } }
+.fl.live .polar .shine-a { animation-name: shine-polar; animation-duration: 5.2s; }
+.fl.live .polar .shine-b { animation-name: shine-polar; animation-duration: 6.4s; }
+@keyframes shine-polar { 0%, 100% { opacity: 0.5; } 50% { opacity: 0.2; } }
+.fl-glow { fill: url(#g-lamp); opacity: 0.62; }
+.fl-pool { fill: url(#g-lamp); opacity: 0.4; }
+.field .lamp > :is(.lamp-glow, .lamp-pool) { display: none; }
+.fl-core { fill: #fff3c8; }
+.field[data-tod="morning"] .field-lights :is(.fl-lamp, .fl-glow, .win) { display: none; }
+.field[data-tod="evening"] .fl-glow { opacity: 0.4; }
+.field[data-tod="evening"] .fl-pool { opacity: 0.22; }
+.field.greet .fl-lamp { animation: fl-on 0.9s ease-out var(--ld, 0s) both; }
+@keyframes fl-on { from { opacity: 0; } }
+/* The sky lies in the water: rosy at dusk, green under the northern lights. */
+.app[data-season] .field:is([data-tod="evening"], [data-tod="morning"]) .water-sky { fill: color-mix(in srgb, var(--field-sky) 74%, #ffffff); opacity: 0.55; }
+.app[data-aurora] .field[data-tod="night"] .water-sky { fill: #4fe0a6; opacity: 0.32; }
+.app[data-aurora] .field[data-tod="night"] .water-deep { fill: color-mix(in srgb, var(--win-ice) 66%, #1f8f80); }
 .glitter { fill: #ffffff; animation: twinkle 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 .glitter.moon { fill: #e8eef8; }
 #vista.greet .rainbow { animation: rainbow-in 3.5s ease-out both; }
 @keyframes rainbow-in { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .gust, .cloud-shadows { display: none !important; } .field-sections .sway, .glitter { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .fl.live :is(.shine-a, .shine-b), .field.greet .fl-lamp { animation: none; } .gust, .cloud-shadows { display: none !important; } .field-sections .sway, .glitter { animation: none; } }
 .wpk-black { fill: #26221f; }
 .wpk-white { fill: #f4f1ea; }
 .wpk-red { fill: #c8372d; }
@@ -1398,13 +1436,39 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 .star.sign { opacity: 0.95; }
 .albino { --animal: #f3efe6; --animal-light: #ffffff; --fox: #f3efe6; }
 .albino :is(.animal-shade, .fox-shade, .leg-shade) { fill: #d9d3c6; }
+.finds-title { display: flex; align-items: baseline; }
+.finds-title .rare-count { margin-left: auto; }
+.finds-album { list-style: none; padding: 0; margin: 0; }
+.finds-album > li { display: flex; min-width: 0; }
+.finds-album .find-tile { position: relative; width: 100%; box-sizing: border-box; font: inherit; color: inherit; padding: 0 0 10px; overflow: hidden; border: 0; border-radius: 18px;
+  background: var(--glass-card); box-shadow: inset 0 0 0 1px var(--glass-line), 0 8px 20px -16px rgb(0 0 0 / 0.4); }
+button.find-tile { cursor: pointer; transition: transform 140ms cubic-bezier(.23, 1, .32, 1); }
+button.find-tile:active { transform: scale(0.97); }
+button.find-tile:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+/* Each find sits in a small painted patch of forest. */
+.find-scene { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 68px; margin-bottom: 7px; padding-bottom: 7px; box-sizing: border-box;
+  background: radial-gradient(120% 60% at 50% 108%, color-mix(in srgb, var(--leaf) 46%, var(--surface)) 0 62%, transparent 63%), linear-gradient(to bottom, color-mix(in srgb, var(--sky-deep) 26%, var(--surface)), color-mix(in srgb, var(--sun) 12%, var(--surface))); }
+.finds-album .find-icon { width: 62px; height: 46px; margin: 0; }
+.find-when { color: var(--muted); font-size: 12.5px; }
+.finds-album .find-n { position: absolute; top: 7px; right: 7px; padding: 1px 7px; border-radius: 999px; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent-ink); background: var(--accent); }
+.finds-album .unknown { box-shadow: inset 0 0 0 1px var(--glass-line); background: transparent; }
+.finds-album .unknown .find-scene { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+.finds-album .unknown .find-icon { filter: brightness(0); opacity: 0.13; }
+.finds-album .unknown strong { font-weight: 600; color: var(--muted); font-size: 13px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .finds-album .unknown .find-icon { filter: brightness(0) invert(1); opacity: 0.12; } }
+:root[data-theme="dark"] .finds-album .unknown .find-icon { filter: brightness(0) invert(1); opacity: 0.12; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .find-scene { background: radial-gradient(120% 60% at 50% 108%, color-mix(in srgb, var(--leaf-2) 44%, var(--bg)) 0 62%, transparent 63%), linear-gradient(to bottom, #1b2b46, #2c4354); } }
+:root[data-theme="dark"] .find-scene { background: radial-gradient(120% 60% at 50% 108%, color-mix(in srgb, var(--leaf-2) 44%, var(--bg)) 0 62%, transparent 63%), linear-gradient(to bottom, #1b2b46, #2c4354); }
+.app[data-season="winter"] .find-scene { --leaf: var(--win-ground); --leaf-2: #9db4cc; }
+.app[data-season="winter"] .finds-album .find-tile:not(.unknown) .find-scene { background: radial-gradient(120% 60% at 50% 108%, color-mix(in srgb, var(--win-ground) 88%, #b9cfe0) 0 62%, transparent 63%), linear-gradient(to bottom, color-mix(in srgb, var(--sky-deep) 34%, var(--surface)), color-mix(in srgb, var(--sun) 12%, var(--surface))); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .app[data-season="winter"] .finds-album .find-tile:not(.unknown) .find-scene { background: radial-gradient(120% 60% at 50% 108%, #55687f 0 62%, transparent 63%), linear-gradient(to bottom, #1b2b46, #2c4354); } }
+:root[data-theme="dark"] .app[data-season="winter"] .finds-album .find-tile:not(.unknown) .find-scene { background: radial-gradient(120% 60% at 50% 108%, #55687f 0 62%, transparent 63%), linear-gradient(to bottom, #1b2b46, #2c4354); }
 .rare-moon { fill: #f4f1d8; opacity: 0.9; }
 .owl-sil { fill: #2b2622; }
 .owl-circle { animation: owl-circle 16s linear infinite; }
 @keyframes owl-circle { from { transform: rotate(0) translate(16px) rotate(0); } to { transform: rotate(360deg) translate(16px) rotate(-360deg); } }
 .rare-in { animation: rare-in 1.4s ease-out both; }
 @keyframes rare-in { from { opacity: 0; } }
-.rare-grid .find-tile.unknown .find-icon { filter: brightness(0); opacity: 0.16; }
 .rare-hint { margin: -4px 0 12px; color: var(--muted, #6b7a6b); font-size: 14px; line-height: 1.4; }
 .rare-count { font-size: 14px; font-weight: 600; color: var(--muted, #6b7a6b); margin-left: 6px; }
 .tapfx { pointer-events: none; }
@@ -1537,7 +1601,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 .app[data-state="run"] .status::before { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); animation: status-pulse 2.4s ease-out infinite; }
 @keyframes status-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 0%, transparent); } }
 .stage #heroTree { margin-bottom: 4px; }
-.sky-probe { position: absolute; width: 1px; height: 1px; top: 0; left: 0; background: color-mix(in srgb, var(--field-sky) 66%, var(--sky-deep)); opacity: 0; pointer-events: none; }
+.sky-probe { position: absolute; width: 1px; height: 1px; top: 0; left: 0; background: var(--sky-top); opacity: 0; pointer-events: none; }
 .land path.knoll { fill: color-mix(in srgb, var(--hero-body) 88%, #ffffff); }
 .land ellipse.knoll-lit { fill: #ffffff; opacity: 0.16; }
 :root[data-theme="dark"] .land path.knoll { fill: color-mix(in srgb, var(--hero-body) 90%, #ffffff); }
@@ -1585,11 +1649,15 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 .panel .controls { margin-top: 16px; flex-wrap: nowrap; }
 .panel .controls .btn { flex: 1 1 0; max-width: 190px; min-width: 0; }
 .panel .confirm { text-align: center; }
+.panel:has(> .confirm:not([hidden])) > :is(.stats, .controls) { visibility: hidden; }
+.panel > .confirm { position: absolute; left: 20px; right: 20px; bottom: calc(var(--tabbar) - 6px); max-width: 420px; margin: 0 auto; padding: 16px 14px 14px; border: 0; animation: ask-in 220ms cubic-bezier(.23, 1, .32, 1); }
+.panel > .confirm[hidden] { display: none; }
+@keyframes ask-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .panel > .confirm { animation: none; } }
 @media (max-width: 359px) { .clock { font-size: 50px; } .stats { gap: 6px; } .stat { padding: 8px; } .stat dd { font-size: 14px; } }
 @media (min-width: 520px) { .panel { margin: -24px -18px 0; padding-bottom: 22px; border-radius: 28px; } .hero { overflow: hidden; } }
 .lm-text { font-size: 3.6px; font-weight: 700; fill: color-mix(in srgb, var(--bark) 60%, #1a0f08); }
 .water-fill.iced { fill: var(--win-ice, #dceef5); }
-.moon-ref { fill: #f4f1d8; opacity: 0.7; }
 .pond-mist { fill: #ffffff; opacity: 0.35; }
 .pond-frog { animation: frog-hop 9s ease-in-out infinite; }
 .apple { fill: #d8492f; }
@@ -1647,13 +1715,23 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 .vista { position: absolute; top: 8px; left: 6px; right: 6px; z-index: -1; pointer-events: none; }
 @media (max-width: 519px) { .vista { left: 0; right: 0; } }
 .vista-layer { position: absolute; top: 0; left: 0; width: 100%; height: auto; overflow: visible; will-change: transform; }
-.aurora { opacity: 0.5; fill: url(#g-aurora); mix-blend-mode: screen; animation: aurora 14s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
-.aurora.a1 { animation-duration: 18s; opacity: 0.38; }
-.aurora.a2 { animation-duration: 11s; opacity: 0.3; }
-@keyframes aurora { from { transform: translateX(-10px) scaleY(0.9); opacity: 0.25; } to { transform: translateX(12px) scaleY(1.08); opacity: 0.6; } }
-.ga-a { stop-color: #8ff0c0; stop-opacity: 0; }
-.ga-b { stop-color: #6fe3a8; stop-opacity: 0.75; }
-.ga-c { stop-color: #4bb7d6; stop-opacity: 0; }
+/* Northern lights: two painted layers of curtains, drifting slowly against each other. */
+/* They are wider than their frame, so their ends never show; the frame cuts them off, or the page would grow sideways. */
+.aurora-sky { position: absolute; left: 0; right: 0; overflow: hidden; pointer-events: none; }
+.aurora-sky:empty { display: none; }
+.aurora-sky canvas { position: absolute; left: -8%; top: 0; width: 116%; height: 100%; transform-origin: 50% 74%; will-change: transform, opacity; }
+.au-0 { animation: aurora-a 17s ease-in-out infinite alternate; }
+.au-1 { animation: aurora-b 13s ease-in-out infinite alternate; }
+@keyframes aurora-a { 0% { transform: translateX(-2.4%) scaleY(0.94) skewX(-1.6deg); opacity: 0.78; } 45% { opacity: 1; } 100% { transform: translateX(2.4%) scaleY(1.07) skewX(2deg); opacity: 0.86; } }
+@keyframes aurora-b { 0% { transform: translateX(3%) scaleY(1.05); opacity: 0.35; } 50% { opacity: 0.95; } 100% { transform: translateX(-3%) scaleY(0.93); opacity: 0.55; } }
+.stage > .aurora-sky { top: 0; height: 76%; }
+.vista > .aurora-sky { top: -138px; height: 274px; }
+.finish-scene > .aurora-sky { top: -4%; height: 74%; }
+/* Its light falls on the snow. */
+.app[data-aurora] :is(.field, .stage, .scene)[data-tod="night"] { --field-sky: #3c6f86; --ground: color-mix(in srgb, color-mix(in srgb, var(--win-ground) 74%, #6f86d8) 82%, #46b894); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .app[data-aurora] :is(.field, .stage, .scene)[data-tod="night"] { --field-sky: #24505f; --ground: color-mix(in srgb, color-mix(in srgb, var(--win-ground) 44%, #3a4c9a) 80%, #1f9a78); } }
+:root[data-theme="dark"] .app[data-aurora] :is(.field, .stage, .scene)[data-tod="night"] { --field-sky: #24505f; --ground: color-mix(in srgb, color-mix(in srgb, var(--win-ground) 44%, #3a4c9a) 80%, #1f9a78); }
+@media (prefers-reduced-motion: reduce) { .aurora-sky canvas { animation: none; } .au-1 { opacity: 0.7; } }
 .flock { animation: flock 46s linear infinite; animation-delay: -12s; }
 .flock.geese { animation: geese 58s linear infinite; animation-delay: -30s; }
 .flock-bird { fill: none; stroke: color-mix(in srgb, var(--ink) 55%, var(--field-sky)); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; }
@@ -1725,7 +1803,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 .sc-hat { fill: color-mix(in srgb, #5a4030 var(--mid-k), var(--field-sky)); stroke: color-mix(in srgb, #5a4030 var(--mid-k), var(--field-sky)); stroke-width: 0.5; }
 .hill-hut .hut-window { fill: color-mix(in srgb, var(--water) 50%, #20323a); }
 .field:is([data-tod="night"], [data-tod="evening"]) .hill-hut .hut-window { fill: #ffd27a; }
-@media (prefers-reduced-motion: reduce) { .flock, .aurora, .fall-flow, .balloon-bob, .farm-sails, .train-smoke { animation: none; } .flock { display: none; } .balloon { animation: none; transform: translate(300px, 0); } }
+@media (prefers-reduced-motion: reduce) { .flock, .fall-flow, .balloon-bob, .farm-sails, .train-smoke { animation: none; } .flock { display: none; } .balloon { animation: none; transform: translate(300px, 0); } }
 .flakes { display: none; }
 .app[data-season="winter"] .flakes {
   display: block;
@@ -1767,11 +1845,17 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
   animation: rainfall linear infinite;
 }
 @keyframes rainfall { to { transform: translate(-14vh, 100vh) rotate(8deg); } }
-.app[data-weather="rain"] :is(.field, .stage) { --field-sky: color-mix(in srgb, #9aa6ad 34%, var(--sky)); }
-.app[data-weather="snow"] :is(.field, .stage) { --field-sky: color-mix(in srgb, #c7d0d8 45%, var(--sky)); }
+.app[data-weather="rain"] :is(.field, .stage, .scene) { --field-sky: color-mix(in srgb, #9aa6ad 34%, var(--sky)); }
+.app[data-weather="snow"] :is(.field, .stage, .scene) { --field-sky: color-mix(in srgb, #c7d0d8 45%, var(--sky)); }
 .cloud { fill: color-mix(in srgb, #f4f6f8 70%, var(--field-sky)); }
 .cloud-shade { fill: color-mix(in srgb, #8e9aa6 55%, var(--field-sky)); }
 .cloud-lit { fill: #ffffff; opacity: 0.85; }
+/* Clouds by moonlight are dark blue with a silver edge; at dusk they glow rosy from below. */
+:is([data-tod="night"]) .cloud { fill: color-mix(in srgb, #8d9bc8 42%, var(--field-sky)); }
+:is([data-tod="night"]) .cloud-shade { fill: color-mix(in srgb, #0c1434 46%, var(--field-sky)); }
+:is([data-tod="night"]) .cloud-lit { fill: #c3ceee; opacity: 0.5; }
+:is([data-tod="evening"], [data-tod="morning"]) .cloud { fill: color-mix(in srgb, #fff1ee 64%, var(--field-sky)); }
+:is([data-tod="evening"], [data-tod="morning"]) .cloud-shade { fill: color-mix(in srgb, #9a7fae 50%, var(--field-sky)); }
 .app[data-weather="rain"] .cloud-shade { fill: color-mix(in srgb, #7f8a94 70%, var(--field-sky)); }
 .app[data-weather="rain"] .cloud-lit { opacity: 0.35; }
 .app[data-weather="rain"] .cloud { fill: color-mix(in srgb, #b9c2c9 70%, var(--field-sky)); }
@@ -1828,10 +1912,12 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 .app[data-season="spring"] .blade { stroke: var(--spr-grass); }
 .app[data-season="spring"] .flower { fill: var(--spr-flower); }
 .app[data-season="spring"] .flower.alt { fill: var(--spr-blossom); }
-.app[data-season="spring"] :is(.field, .stage) { --sky: var(--spr-sky); --ground: var(--spr-ground); }
-.app[data-season="autumn"] :is(.field, .stage) { --ground: var(--aut-ground); }
+.app[data-season="spring"] :is(.field, .stage, .scene) { --sky: var(--spr-sky); --ground: var(--spr-ground); }
+.app[data-season="autumn"] :is(.field, .stage, .scene) { --ground: var(--aut-ground); }
 .patch { display: none; }
-.app[data-season="spring"] .patch { display: inline; fill: var(--win-snow); opacity: .45; }
+/* The last snow of the year, in spring only. */
+.thaw { display: none; }
+.app[data-season="spring"] .thaw { display: inline; fill: var(--win-snow); opacity: .45; }
 
 /* Summer: deep full crowns, poppies and cornflowers in the grass, bright sky, white water lilies */
 .app[data-season="summer"] { --t0: var(--sum-leaf-1); --t1: var(--sum-leaf-2); --t2: var(--sum-leaf-3); }
@@ -1845,7 +1931,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 .app[data-season="summer"] .blade { stroke: var(--sum-grass); }
 .app[data-season="summer"] .flower { fill: var(--sum-poppy); }
 .app[data-season="summer"] .flower.alt { fill: var(--sum-corn); }
-.app[data-season="summer"] :is(.field, .stage) { --sky: var(--sum-sky); }
+.app[data-season="summer"] :is(.field, .stage, .scene) { --sky: var(--sum-sky); }
 .app[data-season="summer"] .lily { fill: #fbe4ec; }
 
 .date { margin: 0; color: var(--muted); font-size: 15px; }
@@ -1908,7 +1994,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 .cv-stop-b { stop-color: var(--accent); stop-opacity: 0; }
 .cv-line { fill: none; stroke: var(--accent); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
 .cv-avg { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 4; stroke-linecap: round; opacity: 0.8; }
-.cv-label { font-size: 11px; font-weight: 600; fill: var(--ink); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.cv-label { font-size: 11px; font-weight: 600; fill: var(--ink); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: color-mix(in srgb, var(--surface) 86%, var(--bg)); stroke-width: 4px; stroke-linejoin: round; }
 .cv-label.soft { font-weight: 500; fill: var(--muted); }
 .cv-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
 .cv-dot.best { fill: var(--gold); }
@@ -1952,7 +2038,6 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 .slice-bark { fill: var(--bark-dark); }
 .slice-wood { fill: var(--wood); }
 .slice-line { fill: none; stroke: var(--wood-ring); stroke-width: 0.5; opacity: 0.7; }
-.slice-crack { fill: none; stroke: var(--wood-late); stroke-width: 0.8; stroke-linecap: round; opacity: 0.6; }
 .ring-core { fill: var(--wood-late); }
 .ring-track { fill: none; stroke: var(--wood-ring); opacity: 0.55; }
 .ring-fill { fill: none; stroke: var(--wood-late); stroke-linecap: round; }
@@ -2318,11 +2403,46 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 }
 .sheet-card p { margin: 4px 0; }
 #sheetClose { margin-top: 16px; }
+/* The finish card: today's clearing across the whole top, the tree grown in this session
+   in the middle of it, and the harvest tag hanging over its edge. */
+.finish { padding: 0 0 20px; }
+.finish > :not(.finish-scene, .harvest-tag) { margin-left: 22px; margin-right: 22px; }
+.finish-scene { --hero-body: var(--ground); position: relative; height: min(308px, 42vh); height: min(308px, 42svh); overflow: hidden;
+  background: linear-gradient(to bottom, var(--sky-top) 0%, var(--sky-mid) 40%, var(--field-sky) 76%); }
+.finish-scene > svg { position: absolute; left: 0; width: 100%; display: block; }
+.finish-scene .sky { top: 0; height: 100%; }
+.finish-scene .land { bottom: 30px; height: 140px; box-shadow: 0 31px 0 0 var(--hero-body); }
+.finish-scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.finish-scene[data-tod="morning"]::after { background: linear-gradient(to bottom, transparent 58%, rgb(255 196 150 / 0.14)); }
+.finish-scene[data-tod="evening"]::after { background: linear-gradient(to bottom, transparent 58%, rgb(206 104 120 / 0.18)); }
+.finish-scene[data-tod="night"]::after { background: linear-gradient(to bottom, transparent 52%, rgb(12 20 62 / 0.4) 90%); }
+#sheetTree { z-index: 1; bottom: 14px; height: calc(100% - 34px); overflow: visible; }
+.finish .harvest-tag { z-index: 2; margin: -21px auto 4px; }
+.finish h2 { margin-top: 8px; margin-bottom: 0; }
+.finish-time strong { display: block; font-size: 38px; line-height: 1.15; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.finish-time span { color: var(--muted); font-size: 14px; }
+.finish-level { color: var(--muted); font-size: 14px; }
+.finish .finish-level { margin-top: 12px; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 11%, transparent); }
+.finish-level strong { display: block; color: var(--ink); font-size: 15px; }
+.finish #sheetClose { width: calc(100% - 44px); }
 
 /* Atmosphere: the sky follows the time of day */
-:is(.field, .stage)[data-tod="morning"] { --field-sky: color-mix(in srgb, #f8d6a0 34%, var(--sky)); }
-:is(.field, .stage)[data-tod="evening"] { --field-sky: color-mix(in srgb, #f2a678 36%, var(--sky)); }
-:is(.field, .stage)[data-tod="night"] { --field-sky: color-mix(in srgb, #1b2747 60%, var(--sky)); }
+:is(.field, .stage, .scene)[data-tod="morning"] { --sky-a: #92b2dc; --sky-b: #dccfe2; --field-sky: #fbdcc2; }
+:is(.field, .stage, .scene)[data-tod="evening"] { --sky-a: #96a2d6; --sky-b: #dfabbf; --field-sky: #fbc59a; }
+:is(.field, .stage, .scene)[data-tod="night"] { --sky-a: #111a42; --sky-b: #283770; --field-sky: #4c5d98; }
+.app:is([data-weather="rain"], [data-weather="snow"]) :is(.field, .stage, .scene):not([data-tod="night"]) { --veil: 42%; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.field, .stage, .scene) { --veil-c: #56626e; } }
+:root[data-theme="dark"] :is(.field, .stage, .scene) { --veil-c: #56626e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.field, .stage, .scene)[data-tod="day"] { --sky-a: #17293d; --sky-b: #264553; --field-sky: #426a6e; } }
+:root[data-theme="dark"] :is(.field, .stage, .scene)[data-tod="day"] { --sky-a: #17293d; --sky-b: #264553; --field-sky: #426a6e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .app[data-season="winter"] :is(.field, .stage, .scene)[data-tod="day"] { --sky-a: #2c4763; --sky-b: #4a6d87; --field-sky: #83a2b0; } }
+:root[data-theme="dark"] .app[data-season="winter"] :is(.field, .stage, .scene)[data-tod="day"] { --sky-a: #2c4763; --sky-b: #4a6d87; --field-sky: #83a2b0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.field, .stage, .scene)[data-tod="morning"] { --sky-a: #25355f; --sky-b: #67597f; --field-sky: #c08c80; } }
+:root[data-theme="dark"] :is(.field, .stage, .scene)[data-tod="morning"] { --sky-a: #25355f; --sky-b: #67597f; --field-sky: #c08c80; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.field, .stage, .scene)[data-tod="evening"] { --sky-a: #1c2752; --sky-b: #5a4777; --field-sky: #bf7669; } }
+:root[data-theme="dark"] :is(.field, .stage, .scene)[data-tod="evening"] { --sky-a: #1c2752; --sky-b: #5a4777; --field-sky: #bf7669; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.field, .stage, .scene)[data-tod="night"] { --sky-a: #070c22; --sky-b: #131d42; --field-sky: #2b3a68; } }
+:root[data-theme="dark"] :is(.field, .stage, .scene)[data-tod="night"] { --sky-a: #070c22; --sky-b: #131d42; --field-sky: #2b3a68; }
 .sun { fill: color-mix(in srgb, var(--sun) 22%, #fffbe8); opacity: 0.95; }
 .sun.low { fill: color-mix(in srgb, var(--sun) 70%, #e8743c); opacity: 0.85; }
 .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
@@ -2340,7 +2460,15 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 .moon { fill: #f6f1d6; }
 .moon-dark { fill: #f6f1d6; opacity: 0.1; }
 .moon-glow { fill: url(#g-moon); }
-.gm-a { stop-color: #f6f1d6; stop-opacity: 0.22; }
+.gm-a { stop-color: #f6f1d6; stop-opacity: 0.34; }
+.moon-sea { fill: #b9b39a; opacity: 0.38; }
+.star.faint { opacity: 0.5; }
+.star.dust { opacity: 0.42; }
+.milky { fill: url(#g-milky); opacity: 0.55; }
+.milky.core { opacity: 0.6; }
+.gmw-a { stop-color: #c9d2ff; stop-opacity: 0.3; } .gmw-b { stop-color: #b7bdf2; stop-opacity: 0.14; } .gmw-c { stop-color: #b7bdf2; stop-opacity: 0; }
+/* Words on a morning or evening sky need the full ink. */
+.stage:is([data-tod="morning"], [data-tod="evening"]) .top .date { color: color-mix(in srgb, var(--ink) 82%, transparent); }
 .gm-b { stop-color: #f6f1d6; stop-opacity: 0; }
 .firefly { animation: firefly 4s ease-in-out infinite; }
 .firefly-glow { fill: #f4f0a0; opacity: 0.28; }
@@ -2478,31 +2606,18 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
   background: var(--accent);
 }
 
-.week-days {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 6px;
-  margin-top: 8px;
-}
-.wd {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  height: 20px;
-}
-.week-days.named .wd { height: 34px; }
-.wd i {
-  display: block;
-  width: min(100%, 12px);
-  border-radius: 3px 3px 1px 1px;
-  background: color-mix(in srgb, var(--accent) 55%, var(--surface));
-}
-.week-row.gold .wd i { background: color-mix(in srgb, var(--gold) 70%, var(--surface)); }
-.wd.is-today i { background: var(--accent); }
-.wd b { order: 2; margin-top: 3px; font-size: 11px; font-weight: 600; color: var(--muted); line-height: 1; }
-.wd.is-today b { color: var(--accent); }
-.wd i.none { height: 2px; border-radius: 1px; background: var(--line); }
+.week-land { display: block; width: calc(100% + 28px); height: auto; margin: 4px -14px -12px; }
+.wl-far { fill: color-mix(in srgb, color-mix(in srgb, var(--ground) 52%, var(--field-sky)) 90%, #44708c); opacity: 0.8; }
+.wl-near { fill: var(--ground); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wl-far { fill: color-mix(in srgb, var(--ground) 30%, #22384a); opacity: 1; } }
+:root[data-theme="dark"] .wl-far { fill: color-mix(in srgb, var(--ground) 30%, #22384a); opacity: 1; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wl-near { fill: color-mix(in srgb, var(--ground) 40%, #1c3040); } }
+:root[data-theme="dark"] .wl-near { fill: color-mix(in srgb, var(--ground) 40%, #1c3040); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wl-day { fill: rgb(255 255 255 / 0.78); } }
+:root[data-theme="dark"] .wl-day { fill: rgb(255 255 255 / 0.78); }
+.wl-day { font-size: 11px; font-weight: 700; text-anchor: middle; fill: color-mix(in srgb, var(--ink) 74%, var(--ground)); }
+.wl-day.later { opacity: 0.45; }
+.wl-day.is-today { fill: #17543a; font-weight: 800; }
 .streak { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Depth: a far hill line, and haze that softens the rows further back */
@@ -2528,11 +2643,11 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 .mpatch.lt { fill: color-mix(in srgb, var(--ground) 70%, #fbffe6); opacity: 0.4; }
 /* Grass: tufts of tapering blades, darker behind and lighter in front, in the colour
    of the season. In winter dry stalks poke through the snow. */
-:is(.field, .stage) { --grass-c: color-mix(in srgb, var(--leaf-2) 72%, var(--ground)); }
-.app[data-season="spring"] :is(.field, .stage) { --grass-c: var(--spr-grass); }
-.app[data-season="summer"] :is(.field, .stage) { --grass-c: var(--sum-grass); }
-.app[data-season="autumn"] :is(.field, .stage) { --grass-c: var(--aut-grass); }
-.app[data-season="winter"] :is(.field, .stage) { --grass-c: color-mix(in srgb, var(--aut-grass) 55%, var(--ground)); }
+:is(.field, .stage, .scene) { --grass-c: color-mix(in srgb, var(--leaf-2) 72%, var(--ground)); }
+.app[data-season="spring"] :is(.field, .stage, .scene) { --grass-c: var(--spr-grass); }
+.app[data-season="summer"] :is(.field, .stage, .scene) { --grass-c: var(--sum-grass); }
+.app[data-season="autumn"] :is(.field, .stage, .scene) { --grass-c: var(--aut-grass); }
+.app[data-season="winter"] :is(.field, .stage, .scene) { --grass-c: color-mix(in srgb, var(--aut-grass) 55%, var(--ground)); }
 .gb { fill: color-mix(in srgb, var(--grass-c) 72%, #0d1d0f); }
 .gf { fill: var(--grass-c); }
 .clover { fill: color-mix(in srgb, var(--grass-c) 70%, var(--ground)); opacity: 0.8; }
@@ -2670,11 +2785,12 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
   background: transparent;
   transition: background 600ms ease;
 }
-:is(.field, .stage)[data-tod="morning"]::after { background: rgb(255 196 130 / 0.1); }
-:is(.field, .stage)[data-tod="evening"]::after { background: rgb(236 124 64 / 0.12); }
-:is(.field, .stage)[data-tod="night"]::after { background: rgb(10 20 48 / 0.3); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.field, .stage)[data-tod="night"]::after { background: rgb(4 8 24 / 0.22); } }
-:root[data-theme="dark"] :is(.field, .stage)[data-tod="night"]::after { background: rgb(4 8 24 / 0.22); }
+.field[data-tod="morning"]::after { background: linear-gradient(to bottom, transparent 150px, rgb(255 196 150 / 0.1) 420px); }
+.field[data-tod="evening"]::after { background: linear-gradient(to bottom, transparent 150px, rgb(196 110 150 / 0.13) 420px); }
+.stage[data-tod="morning"]::after { background: linear-gradient(to bottom, transparent 58%, rgb(255 196 150 / 0.12) 86%); }
+.stage[data-tod="evening"]::after { background: linear-gradient(to bottom, transparent 58%, rgb(206 104 120 / 0.14) 86%); }
+.field[data-tod="night"]::after { background: linear-gradient(to bottom, transparent 140px, rgb(12 20 62 / 0.4) 430px); }
+.stage[data-tod="night"]::after { background: linear-gradient(to bottom, transparent 56%, rgb(12 20 62 / 0.34) 84%); }
 .field[data-tod="night"] .firefly-glow { opacity: 0.45; }
 
 /* At night the shadows are only faint */
@@ -2685,7 +2801,7 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
    A tint laid over meadow and tree (warm towards the sun, cool on the far side), and a
    glow on the horizon where the sun stands. The sky has its own colours already. */
 .sun-wash { position: absolute; inset: 0; z-index: 2; pointer-events: none; display: none; mix-blend-mode: multiply;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 22%, #000 58%); mask-image: linear-gradient(to bottom, transparent 22%, #000 58%); }
+  -webkit-mask-image: linear-gradient(to bottom, transparent 54%, #000 80%); mask-image: linear-gradient(to bottom, transparent 54%, #000 80%); }
 .sun-wash::before, .sun-wash::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
 .stage:is([data-tod="morning"], [data-tod="evening"], [data-tod="night"]) .sun-wash { display: block; }
 .stage[data-tod="morning"] .sun-wash {
@@ -2797,8 +2913,6 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
 :root[data-theme="dark"] .mstroke { opacity: 0.22; }
 :root[data-theme="dark"] .mdab.dk { opacity: 0.28; }
 .field[data-tod="night"] :is(.mdab, .mstroke):not(.dk) { opacity: 0.1; }
-.lvh-info { margin: 18px 0 0; font-size: 11px; color: var(--muted); opacity: 0.7; }
-.lvh-info:empty { display: none; }
 .day-note { margin: 10px 0 0; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.4; text-align: center;
   color: var(--ink); background: color-mix(in srgb, var(--accent) 12%, var(--glass-2, transparent)); }
 .harvest-tag { position: relative; display: inline-block; margin: 10px auto 6px; padding: 7px 16px 7px 28px; border-radius: 4px 10px 10px 4px;
@@ -2850,6 +2964,8 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
 .rc-end { justify-content: flex-start; padding-top: calc(env(safe-area-inset-top, 0px) + 22vh); }
 .recap-close:focus:not(:focus-visible) { outline: none; }
 .rc-hill.back { fill: #3f5f45; }
+.app[data-season="winter"] .rc-hill { fill: #c9cfe8; }
+.app[data-season="winter"] .rc-hill.back { fill: #8c8cb8; }
 .rc-hours { background: linear-gradient(165deg, #183f2e, #2b6447 60%, #4c8858); }
 .rc-bars { width: min(320px, 100%); margin-top: 26px; overflow: visible; }
 .rc-bar { fill: rgb(255 255 255 / 0.82); transform-box: fill-box; transform-origin: 50% 100%; animation: rc-bar 700ms cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--bi) * 22ms + 600ms); }
@@ -2882,14 +2998,15 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
 @media (prefers-reduced-motion: reduce) { .recap-slide .r, .rc-bar { animation: none; } }
 
 /* The way back into last month's review, on "Wochen" */
-.recap-card { display: flex; align-items: center; gap: 12px; width: 100%; margin: 4px 0 18px; padding: 0 14px 0 0; overflow: hidden; border: 0; border-radius: 20px; cursor: pointer;
-  text-align: left; color: #fffaf0; background: linear-gradient(110deg, #24365a, #6b5a86 60%, #c98c74); font: inherit; -webkit-tap-highlight-color: transparent; }
+.recap-card { position: relative; display: block; width: 100%; height: 158px; margin: 4px 0 18px; padding: 0; overflow: hidden; border: 0; border-radius: 22px; cursor: pointer;
+  text-align: left; color: #fffaf0; background: linear-gradient(to bottom, #1b2850 0%, #4a4683 42%, #a06a8c 72%, #e0a07e 100%); font: inherit; -webkit-tap-highlight-color: transparent; }
 .recap-card:active { scale: 0.985; }
-.recap-card-art { flex: 0 0 auto; width: 112px; height: 74px; display: block; }
-.recap-card-text { display: grid; gap: 2px; flex: 1 1 auto; min-width: 0; padding: 14px 0; }
-.recap-card-text strong { font-family: "Young Serif", Georgia, serif; font-weight: 400; font-size: 18px; line-height: 1.2; }
-.recap-card-text span { font-size: 14px; opacity: 0.85; }
-.recap-card-go { width: 20px; height: 20px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+.recap-card-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.recap-card-text { position: absolute; left: 18px; right: 56px; top: 14px; display: grid; gap: 1px; }
+.recap-card-text strong { font-family: "Young Serif", Georgia, serif; font-weight: 400; font-size: 20px; line-height: 1.2; }
+.recap-card-text span { font-size: 14px; opacity: 0.88; }
+.recap-card-go { position: absolute; right: 14px; top: 14px; box-sizing: border-box; width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: rgb(255 250 240 / 0.16);
+  fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 /* The forest's summary: one quiet bar under the title, its numbers side by side. */
 #forestStats { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; max-width: none; margin: 12px 0 0; padding: 11px 0; border-radius: 18px; background: var(--stat-bg); }
 #forestStats:empty { display: none; }
@@ -2919,7 +3036,8 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
 .stage .visitor.greeter { bottom: 78px; }
 .hero-glow { bottom: 56px; }
 .panel { margin-top: -70px; padding-top: 18px; border-radius: 32px 32px 0 0;
-  background: color-mix(in srgb, var(--ui-tint) 16%, var(--glass));
+  /* Frosted only where the meadow lies behind it; further down it is solid, so the foot of the picture never shows through as an edge. */
+  background: linear-gradient(to bottom, transparent 22px, color-mix(in srgb, var(--ui-tint) 15%, var(--surface)) 66px), color-mix(in srgb, var(--ui-tint) 16%, var(--glass));
   -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
   box-shadow: inset 0 1px 0 var(--glass-line), 0 -14px 34px -20px rgb(0 0 0 / 0.35); }
 .level { font-size: 14px; letter-spacing: 0.01em; }
@@ -2930,7 +3048,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
 .panel .btn { border-color: color-mix(in srgb, var(--ink) 14%, transparent); background: var(--glass-2); }
 .panel .btn.primary { background: linear-gradient(to bottom, color-mix(in srgb, var(--accent) 82%, #ffffff), var(--accent)); border-color: transparent;
   box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--accent) 80%, transparent), inset 0 1px 0 rgb(255 255 255 / 0.25); }
-.panel .confirm { background: var(--glass-2); border-color: color-mix(in srgb, var(--ink) 16%, transparent); }
+.panel .confirm { background: color-mix(in srgb, var(--ink) 7%, transparent); border-radius: 22px; }
 .panel .confirm .btn { padding: 11px 12px; border-radius: 20px; font-size: 15px; line-height: 1.25; }
 @media (max-height: 700px) { .clock { font-size: 58px; } }
 /* Compact: the clearing and today's tree get the room, the numbers stay easy to read. */
@@ -2959,6 +3077,30 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
 .to-today { border: 0; background: color-mix(in srgb, var(--ui-tint) 10%, var(--glass)); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
   box-shadow: inset 0 1px 0 var(--glass-line), 0 8px 24px -10px rgb(0 0 0 / 0.35); }
 
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .app[data-tod="day"] { --ui-tint: #6fa6b8; } }
+:root[data-theme="dark"] .app[data-tod="day"] { --ui-tint: #6fa6b8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .app[data-tod="morning"] { --ui-tint: #9a7fc0; } }
+:root[data-theme="dark"] .app[data-tod="morning"] { --ui-tint: #9a7fc0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .app[data-tod="evening"] { --ui-tint: #8a68c4; } }
+:root[data-theme="dark"] .app[data-tod="evening"] { --ui-tint: #8a68c4; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .app[data-tod="night"] { --ui-tint: #6f86e8; } }
+:root[data-theme="dark"] .app[data-tod="night"] { --ui-tint: #6f86e8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wl-day.is-today { fill: #a4f0c2; } }
+:root[data-theme="dark"] .wl-day.is-today { fill: #a4f0c2; }
+/* After dark the title of the forest and the gear stand on a night sky in both themes. */
+@media (max-width: 519px) {
+  .app[data-tod="night"] .forest h2 { color: var(--night-ink); }
+  .app[data-tab="forest"][data-tod="night"] .gear { color: var(--night-muted); }
+  .app[data-tod="night"] #forestStats { --ink: var(--night-ink); --muted: var(--night-muted); --glass-line: rgb(255 255 255 / 0.14); background: rgb(14 22 60 / 0.42); color: var(--night-ink); }
+}
+/* Snow takes on the colour of the hour: lilac at dusk, blue by moonlight. */
+.app[data-season="winter"] :is(.field, .stage, .scene):is([data-tod="evening"], [data-tod="morning"]) { --ground: color-mix(in srgb, var(--win-ground) 84%, #d79cc4); }
+.app[data-season="winter"] :is(.field, .stage, .scene)[data-tod="night"] { --ground: color-mix(in srgb, var(--win-ground) 74%, #6f86d8); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .app[data-season="winter"] :is(.field, .stage, .scene):is([data-tod="evening"], [data-tod="morning"]) { --ground: color-mix(in srgb, var(--win-ground) 74%, #a77fb8); } }
+:root[data-theme="dark"] .app[data-season="winter"] :is(.field, .stage, .scene):is([data-tod="evening"], [data-tod="morning"]) { --ground: color-mix(in srgb, var(--win-ground) 74%, #a77fb8); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .app[data-season="winter"] :is(.field, .stage, .scene)[data-tod="night"] { --ground: color-mix(in srgb, var(--win-ground) 44%, #3a4c9a); } }
+:root[data-theme="dark"] .app[data-season="winter"] :is(.field, .stage, .scene)[data-tod="night"] { --ground: color-mix(in srgb, var(--win-ground) 44%, #3a4c9a); }
+
 /* Forest: on a phone there is no header bar; the title and the numbers float in the sky.
    --head-h is the header's height, measured when the forest is drawn. */
 @media (max-width: 519px) {
@@ -2967,17 +3109,18 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
   .forest-head { position: relative; z-index: 5; padding-top: 38px; }
   .forest h2 { font-size: 30px; }
   .field { margin-top: calc(-1 * var(--head-h, 150px)); padding-top: calc(var(--head-h, 150px) + 8px);
-    background: linear-gradient(to bottom, color-mix(in srgb, var(--field-sky) 72%, var(--sky-deep)) 0px, var(--field-sky) calc(var(--head-h, 150px) + 120px),
-      color-mix(in srgb, var(--field-sky) 84%, var(--ground)) calc(var(--head-h, 150px) + 150px), var(--ground) calc(var(--head-h, 150px) + 230px), var(--ground) calc(100% - 48px), var(--bg) 100%); }
+    background: linear-gradient(to bottom, var(--sky-top) 0px, var(--sky-mid) calc(var(--head-h, 150px) * 0.8), var(--field-sky) calc(var(--head-h, 150px) + 110px),
+      color-mix(in srgb, var(--field-sky) 84%, var(--ground)) calc(var(--head-h, 150px) + 150px), var(--ground) calc(var(--head-h, 150px) + 230px)); }
   .field::before { display: none; }
   .field > .haze { margin-top: calc(-8px - var(--head-h, 150px)); margin-bottom: calc(8px + var(--head-h, 150px) - 100vh); }
   .vista { top: calc(var(--head-h, 150px) + 8px); }
   #forestStats { background: var(--glass-chip); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); box-shadow: inset 0 0 0 1px var(--glass-line); }
 }
-.field-probe { background: color-mix(in srgb, var(--field-sky) 72%, var(--sky-deep)); }
+.field-probe { background: var(--sky-top); }
 
 /* Weeks: soft cards without hard outlines */
 .weeks h2 { font-size: 30px; }
+.week-row { overflow: hidden; }
 .curve, .week-row { border: 0; background: var(--glass-card); box-shadow: inset 0 0 0 1px var(--glass-line), 0 10px 26px -18px rgb(0 0 0 / 0.35); border-radius: 22px; }
 .week-row.current { background: color-mix(in srgb, var(--accent) 12%, var(--glass-card)); }
 .week-bar { background: color-mix(in srgb, var(--ink) 10%, transparent); }
@@ -3022,15 +3165,17 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
       <linearGradient id="g-mist" x1="0" y1="0" x2="0" y2="1"><stop class="gmist-a" offset="0"/><stop class="gmist-b" offset="0.55"/><stop class="gmist-a" offset="1"/></linearGradient>
       <radialGradient id="g-today"><stop class="gt-a" offset="0"/><stop class="gt-b" offset="0.55"/><stop class="gt-c" offset="1"/></radialGradient>
       <radialGradient id="g-moon"><stop class="gm-a" offset="0"/><stop class="gm-b" offset="1"/></radialGradient>
+      <radialGradient id="g-milky"><stop class="gmw-a" offset="0"/><stop class="gmw-b" offset="0.5"/><stop class="gmw-c" offset="1"/></radialGradient>
       <radialGradient id="g-soft"><stop class="gsoft-a" offset="0"/><stop class="gsoft-b" offset="0.6"/><stop class="gsoft-c" offset="1"/></radialGradient>
+      <radialGradient id="g-shine"><stop class="gsh-a" offset="0"/><stop class="gsh-b" offset="1"/></radialGradient>
       <radialGradient id="g-lamp"><stop class="gl-a" offset="0"/><stop class="gl-b" offset="0.4"/><stop class="gl-c" offset="1"/></radialGradient>
-      <linearGradient id="g-aurora" x1="0" y1="0" x2="0" y2="1"><stop class="ga-a" offset="0"/><stop class="ga-b" offset="0.55"/><stop class="ga-c" offset="1"/></linearGradient>
     </defs>
   </svg>
   <div class="view" id="view-timer" role="tabpanel" aria-labelledby="tab-timer">
   <section class="hero" aria-label="Heutige Lerneinheit">
     <div class="stage" id="stage">
       <svg class="sky" id="heroSky" viewBox="0 0 400 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+      <div class="aurora-sky" id="heroAurora" aria-hidden="true"></div>
       <svg class="sky-clouds" id="heroClouds" viewBox="0 0 400 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
       <svg class="land" id="heroLand" viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
       <div class="hero-glow" aria-hidden="true"></div>
@@ -3105,7 +3250,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     <div class="confirm" id="confirm" hidden>
       <p>Lerneinheit beenden? Deine Zeit wird gespeichert und zählt für deinen Baum.</p>
       <div class="controls">
-        <button class="btn primary" id="confirmYes" type="button">Speichern und beenden</button>
+        <button class="btn primary" id="confirmYes" type="button">Beenden</button>
         <button class="btn" id="confirmNo" type="button">Weiterlernen</button>
       </div>
     </div>
@@ -3133,6 +3278,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
       <div class="vista" id="vista" aria-hidden="true"></div>
       <i class="sky-probe field-probe" id="fieldProbe" aria-hidden="true"></i>
       <div id="fieldSvg" class="field-sections" role="img" aria-label="Dein Wald"></div>
+      <svg class="field-end" id="fieldEnd" viewBox="0 0 400 92" preserveAspectRatio="none" aria-hidden="true"></svg>
     </div>
     <button class="to-today" id="toToday" type="button" hidden>
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v9.5M3.8 8.6 8 12.8l4.2-4.2"/></svg>
@@ -3149,14 +3295,14 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
       <button class="btn primary es-start" type="button" data-start>Erste Lerneinheit starten</button>
     </div>
     <div id="findsBlock" hidden>
-      <h3 class="finds-title">Entdeckungen</h3>
-      <ul class="finds" id="finds"></ul>
-      <button class="btn finds-more" id="findsMore" type="button" hidden></button>
+      <h3 class="finds-title">Entdeckungen <span class="rare-count" id="findsCount"></span></h3>
+      <p class="rare-hint">Tippe eine Karte an, dann zeigt dir der Wald die Stelle.</p>
+      <ul class="finds-grid finds-album" id="finds"></ul>
     </div>
     <div id="rareBlock" hidden>
       <h3 class="finds-title">Seltene Sichtungen <span class="rare-count" id="rareCount"></span></h3>
       <p class="rare-hint">Ganz selten zeigt sich vorne auf der Wiese etwas Besonderes. Tippe es an, dann kommt es ins Album.</p>
-      <ul class="finds-grid rare-grid" id="rareAlbum"></ul>
+      <ul class="finds-grid finds-album rare-grid" id="rareAlbum"></ul>
     </div>
     <p class="fine" id="syncNote" hidden></p>
   </section>
@@ -3244,7 +3390,6 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
       </div>
       <p class="backup-msg" id="backupMsg" role="status"></p>
     </section>
-    <p class="fine lvh-info" id="lvhInfo"></p>
     <section class="backup offline" id="offline" hidden aria-labelledby="offlineTitle">
       <h3 id="offlineTitle">Ohne Internet</h3>
       <p class="muted" id="offlineNote"></p>
@@ -3266,13 +3411,17 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     </div>
   </div>
   <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-    <div class="sheet-card">
-      <p class="date">Lerneinheit beendet</p>
-      <h2 id="sheetTitle">Gut gemacht</h2>
-      <p>Aktive Lernzeit: <strong id="sheetSession"></strong></p>
-      <p class="muted" id="sheetLevel"></p>
-      <svg id="sheetTree" viewBox="0 0 200 220" aria-hidden="true"></svg>
+    <div class="sheet-card finish">
+      <div class="finish-scene scene" id="finishScene" aria-hidden="true">
+        <svg class="sky" id="finishSky" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice"></svg>
+        <div class="aurora-sky" id="finishAurora"></div>
+        <svg class="land" id="finishLand" viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice"></svg>
+        <svg id="sheetTree" viewBox="0 0 200 220" preserveAspectRatio="xMidYMax meet"></svg>
+      </div>
       <p class="harvest-tag" id="sheetDay"></p>
+      <h2 id="sheetTitle">Gut gemacht</h2>
+      <p class="finish-time"><strong id="sheetSession"></strong><span>in dieser Lerneinheit</span></p>
+      <p class="finish-level" id="sheetLevel"></p>
       <p class="find" id="sheetFind" hidden></p>
       <p class="gold-note" id="sheetGold" hidden>Goldener Baum! Du hast diese Woche 40 Stunden geschafft.</p>
       <button class="btn primary" id="sheetClose" type="button">Zum Wald</button>
@@ -4283,6 +4432,144 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     return { wood, twigs, snowD };
   }
 
+  // A broadleaf tree in winter, drawn the way it grows: the trunk parts into a few main
+  // limbs, each limb bends towards the light and forks again and again into finer wood,
+  // down to a lace of twigs. Snow lies along the tops of the flatter limbs and in the
+  // forks, and hoarfrost whitens some of the twigs. The crown keeps the size it has in
+  // summer. Everything is fixed by the day, so a tree looks the same each time.
+  function bareTree(key, level, cx, cy, rx, ry, w, L) {
+    const rnd = mulberry32(hashStr(key + '#bare'));
+    const sun = (L === 0 ? 0.45 : L) > 0 ? 1 : -1;
+    const maxDepth = (level <= 2 ? 3 : level <= 4 ? 4 : 5) + (fineDetail ? 1 : 0) - (level >= 7 && !fineDetail ? 1 : 0);
+    let wood = '';
+    let hi = '';
+    let snowD = '';
+    let fine = '';
+    let finer = '';
+    let frost = '';
+    // How far it is from a point to the edge of the crown in a direction.
+    const reach = (x, y, a) => {
+      const dx = Math.cos(a) / (rx * 1.06);
+      const dy = Math.sin(a) / (ry * 1.08);
+      const px = (x - cx) / (rx * 1.06);
+      const py = (y - cy) / (ry * 1.08);
+      const A = dx * dx + dy * dy;
+      const B = px * dx + py * dy;
+      const C = px * px + py * py - 1;
+      const D = B * B - A * C;
+      return D <= 0 ? 0 : Math.max(0, (-B + Math.sqrt(D)) / A);
+    };
+    const grow = (x, y, a, w0, depth, share) => {
+      const room = reach(x, y, a);
+      // Outside the crown (the start of a low limb) it first has to get there.
+      const len = Math.max(3.4, (room || ry * 0.5) * share * (0.88 + rnd() * 0.24));
+      const last = depth >= maxDepth || w0 < 0.62;
+      const steps = last ? 2 : len > 16 ? 4 : 3;
+      const w1 = last ? w0 * 0.4 : w0 * 0.62;
+      const pts = [[x, y, a, w0]];
+      let ang = a;
+      let px = x;
+      let py = y;
+      for (let i = 1; i <= steps; i++) {
+        // Wood grows a little crooked, and turns up towards the light.
+        ang += (rnd() - 0.5) * 0.34 + (-Math.PI / 2 - ang) * 0.07;
+        px += Math.cos(ang) * len / steps;
+        py += Math.sin(ang) * len / steps;
+        pts.push([px, py, ang, w0 + (w1 - w0) * (i / steps)]);
+      }
+      if (w0 >= 1.15) {
+        const up = [];
+        const dn = [];
+        for (const [qx, qy, qa, qw] of pts) {
+          up.push([qx + Math.sin(qa) * qw / 2, qy - Math.cos(qa) * qw / 2]);
+          dn.push([qx - Math.sin(qa) * qw / 2, qy + Math.cos(qa) * qw / 2]);
+        }
+        wood += ribbonPath(up, dn);
+        // Light along the side of the limb that looks to the sun.
+        if (w0 > 2.2) {
+          const k = Math.sin(a) * sun < 0 && Math.abs(Math.cos(a)) < 0.7 ? -sun : 1;
+          const e1 = [];
+          const e2 = [];
+          for (const [qx, qy, qa, qw] of pts) {
+            const side = Math.abs(Math.cos(a)) < 0.7 ? k : Math.cos(a) > 0 ? 1 : -1;
+            e1.push([qx + Math.sin(qa) * qw * 0.42 * side, qy - Math.cos(qa) * qw * 0.42 * side]);
+            e2.push([qx + Math.sin(qa) * qw * 0.12 * side, qy - Math.cos(qa) * qw * 0.12 * side]);
+          }
+          hi += ribbonPath(e1, e2);
+        }
+        // Snow rests where the wood is flat enough to hold it.
+        const flat = Math.abs(Math.cos(a));
+        if (flat > 0.42 && len > 5) {
+          const s1 = [];
+          const s2 = [];
+          const from = 1;
+          for (let i = from; i < pts.length; i++) {
+            const [qx, qy, , qw] = pts[i];
+            const t = (i - from) / Math.max(1, pts.length - 1 - from);
+            const th = (0.5 + Math.min(1.5, qw * 0.3)) * Math.sin(Math.PI * (0.16 + t * 0.7)) * (0.6 + flat * 0.6);
+            s1.push([qx, qy - qw * 0.42 - th]);
+            s2.push([qx, qy - qw * 0.2]);
+          }
+          if (s1.length > 1) snowD += ribbonPath(s1, s2);
+        }
+      } else {
+        // Fine wood is a stroke; its ends are finer still.
+        const d = `M${r1(pts[0][0])} ${r1(pts[0][1])}Q${r1(pts[1][0])} ${r1(pts[1][1])} ${r1(px)} ${r1(py)}`;
+        if (w0 > 0.72) fine += d; else finer += d;
+        if (rnd() < 0.34) {
+          const [mx, my] = pts[1];
+          frost += `M${r1(mx)} ${r1(my - 0.35)}L${r1(px)} ${r1(py - 0.35)}`;
+        }
+      }
+      if (last) {
+        // A twig ends in two or three little fingers.
+        const n = fineDetail ? 3 : 2;
+        for (let i = 0; i < n; i++) {
+          const b = ang + (i - (n - 1) / 2) * 0.62 + (rnd() - 0.5) * 0.3;
+          const l = Math.min(len * 0.55, 6) * (0.7 + rnd() * 0.5);
+          finer += `M${r1(px)} ${r1(py)}L${r1(px + Math.cos(b) * l)} ${r1(py + Math.sin(b) * l)}`;
+        }
+        return;
+      }
+      // The end parts in two, a stronger and a weaker one; a side shoot leaves on the way.
+      const lead = rnd() < 0.5 ? 1 : -1;
+      const open = 0.34 + rnd() * 0.2;
+      grow(px, py, ang + lead * open * 0.6, w1 * 0.94, depth + 1, 0.44);
+      grow(px, py, ang - lead * open * 1.25, w1 * 0.74, depth + 1, 0.42);
+      if (w0 > 1.3 && snowD && Math.abs(Math.cos(a)) > 0.2) snowD += oval(px, py - w1 * 0.42, w1 * 0.62, w1 * 0.3);
+      const at = pts[Math.max(1, Math.floor(steps * 0.5))];
+      const s2 = Math.cos(a) > 0 === rnd() < 0.62 ? 1 : -1;
+      grow(at[0], at[1], at[2] + s2 * (0.62 + rnd() * 0.4), at[3] * 0.5, depth + (at[3] < 2 ? 2 : 1), 0.4);
+    };
+    // The trunk rises into the crown and hands its strength on to the main limbs.
+    const n = level <= 2 ? 3 : level <= 5 ? 4 : 5;
+    const forkY = Math.min(206, cy + ry * (level <= 3 ? 0.78 : 0.92) + level * 0.5);
+    const topY = cy + ry * (level <= 3 ? 0.42 : 0.5);
+    const tx = (y) => 100 + (cx - 100) * ((214 - y) / (214 - cy)) + Math.sin((214 - y) / 26 + hashStr(key) % 6) * Math.min(1.4, w * 0.09);
+    const l1 = [];
+    const l2 = [];
+    for (let i = 0; i <= 5; i++) {
+      const y = 214 + (topY - 214) * (i / 5);
+      const ww = w * (1 - 0.34 * Math.pow(i / 5, 1.2));
+      l1.push([tx(y) - ww / 2, y]);
+      l2.push([tx(y) + ww / 2, y]);
+    }
+    wood += ribbonPath(l1, l2);
+    const flip = rnd() < 0.5 ? 1 : -1;
+    for (let i = 0; i < n; i++) {
+      // Fanned from one side to the other; the outer limbs leave the trunk lower down.
+      const u = n === 1 ? 0 : (i / (n - 1)) * 2 - 1;
+      const a = -Math.PI / 2 + u * (level <= 3 ? 0.86 : 1.06) + (rnd() - 0.5) * 0.18;
+      const out = Math.abs(u);
+      const y = topY + (forkY - topY) * out * (u * flip > 0 ? 0.62 : 1);
+      const ww = w * (0.62 - out * 0.2);
+      grow(tx(y), y, a, ww, 1, out > 0.8 ? 0.46 : 0.42);
+    }
+    // Old trees keep one long, low limb.
+    if (level >= 7) grow(tx(forkY + ry * 0.22), forkY + ry * 0.22, flip > 0 ? -0.36 : -Math.PI + 0.36, w * 0.36, 2, 0.6);
+    return { wood, hi, snowD, fine, finer, frost };
+  }
+
   // A Scots pine: young, a bushy little cone of needle tufts; with age the lower trunk
   // gets bare, the bark above turns orange, and the crown spreads into flat, uneven pads
   // of blue-green needles on crooked branches.
@@ -4803,6 +5090,46 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
       }
       stake = `<path class="stake" d="M93 216V${r1(214 - h * 0.6)}"/><path class="tie" d="M93 ${r1(214 - h * 0.42)}L${r1(100 + lean * 0.1)} ${r1(214 - h * 0.4)}"/>`;
       woodExtra += trunkShade(100, 214, 100 + lean * 0.3, forkY, w, w * 0.75);
+    } else if (snow && !birch) {
+      // Winter: the bare tree, as tall and wide as in summer.
+      const cx = 100 + lean;
+      const cy = 214 - h + ry;
+      const b = bareTree(key, level, cx, cy, rx, ry, w, L);
+      const crownBottom = cy + ry * 0.92;
+      const th = 214 - crownBottom;
+      wood += b.wood;
+      woodExtra += trunkShade(100, 214, 100 + (cx - 100) * (th / (214 - cy)), crownBottom, w, w * 0.8);
+      if (b.hi) woodExtra += `<path class="wood-hi" d="${b.hi}"/>`;
+      if (cherry) {
+        let m = '';
+        const marks = 3 + level;
+        for (let i = 0; i < marks; i++) {
+          const t = 0.08 + (i + rnd() * 0.5) / marks * 0.84;
+          const ww = w * (1 - 0.2 * t);
+          m += `M${r1(100 + (cx - 100) * t * 0.5 - ww * (0.1 + rnd() * 0.25))} ${r1(214 - th * t)}h${r1(ww * (0.26 + rnd() * 0.22))}`;
+        }
+        woodExtra += `<path class="cherry-band" d="${m}"/>`;
+      } else if (level >= 3) {
+        let d = '';
+        const lines = Math.min(4, level - 2);
+        for (let i = 0; i < lines; i++) {
+          const ox = (i / Math.max(1, lines - 1) - 0.5) * w * 0.5;
+          const y1 = 214 - th * (0.55 + rnd() * 0.35);
+          d += `M${r1(100 + ox)} ${r1(211 - rnd() * 6)}Q${r1(100 + ox * 1.2 + (rnd() - 0.5) * 2)} ${r1((212 + y1) / 2)} ${r1(100 + (cx - 100) * 0.3 + ox * 0.8)} ${r1(y1)}`;
+        }
+        woodExtra += `<path class="bark-line" d="${d}"/>`;
+      }
+      if (level >= 6) {
+        const ky = 214 - th * 0.55;
+        const kx = 100 + (cx - 100) * 0.3 + away * w * 0.12;
+        woodExtra += `<ellipse class="knot-rim" cx="${r1(kx)}" cy="${r1(ky)}" rx="${r1(w * 0.2)}" ry="${r1(w * 0.3)}"/>` +
+          `<ellipse class="knot" cx="${r1(kx)}" cy="${r1(ky + 0.6)}" rx="${r1(w * 0.12)}" ry="${r1(w * 0.2)}"/>`;
+      }
+      twigs = `<path class="twig-line" d="${b.fine}" stroke-width="${fineDetail ? 0.9 : 1}"/><path class="twig-line thin" d="${b.finer}" stroke-width="${fineDetail ? 0.55 : 0.7}"/>`;
+      // A little snow blown against the foot.
+      front += `<path class="frost" d="${b.frost}"/><path class="snow" d="${b.snowD}${oval(100 - w * 0.5, 213.6, w * 0.9, 1.7)}${oval(100 + w * 0.6, 214, w * 0.8, 1.4)}"/>`;
+      top = cy - ry * 1.05;
+      half = Math.max(16, rx * 1.12);
     } else {
       // A tree with a real crown: one or more leaf masses above a trunk.
       const cx = 100 + lean;
@@ -5814,6 +6141,28 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
         // A bush painted like a crown: clumps with a dark underside and a lit top.
         const tone = ' t' + Math.floor(rnd() * 3);
         const pr = mulberry32((Math.round(x * 97) * 131 + Math.round(y * 13)) >>> 0);
+        if (seasonNow() === 'winter') {
+          // In winter it is a shrub of bare twigs with snow on it, some with red rose hips.
+          let stems = '';
+          let caps = '';
+          let hips = '';
+          const berries = pr() < 0.42;
+          for (let k = 0; k < 9; k++) {
+            const u = (k / 8) * 2 - 1;
+            const a = u * 1.05 + (pr() - 0.5) * 0.2;
+            const len = (12.5 - Math.abs(u) * 3 + pr() * 2.4) * s;
+            const ex = x + u * 3 * s + Math.sin(a) * len;
+            const ey = y - Math.cos(a) * len * 0.95;
+            const mx = x + u * 3.4 * s + Math.sin(a) * len * 0.42;
+            const my = y - Math.cos(a) * len * 0.56;
+            stems += `M${r1(x + u * 3 * s)} ${r1(y)}Q${r1(mx)} ${r1(my)} ${r1(ex)} ${r1(ey)}M${r1(mx)} ${r1(my)}L${r1(mx + (u < 0 ? -1 : 1) * 3.4 * s)} ${r1(my - 3.6 * s)}`;
+            if (k % 2) caps += oval(ex - Math.sin(a) * 1.4 * s, ey + 0.4 * s, 2.7 * s, 1.35 * s);
+            if (berries) hips += oval(mx + (u < 0 ? -1 : 1) * 3.4 * s, my - 3.4 * s, 0.85 * s, 0.95 * s) + (k % 2 ? '' : oval(ex, ey, 0.85 * s, 0.95 * s));
+          }
+          return `<ellipse class="ground" cx="${r1(x - Math.sign(L) * 2 * s)}" cy="${r1(y + 0.6)}" rx="${r1(13 * s)}" ry="${r1(2.2 * s)}"/>` +
+            `<g class="shrub"><path class="shrub-stem" d="${stems}" stroke-width="${r1(0.95 * s)}"/>` +
+            (hips ? `<path class="shrub-hip" d="${hips}"/>` : '') + `<path class="snow" d="${caps}${oval(x, y - 0.2 * s, 6.4 * s, 1.5 * s)}"/></g>`;
+        }
         const lx0 = 0.9 * (L === 0 ? 0.45 : L);
         const ln = Math.hypot(lx0, 0.78);
         const lx = lx0 / ln;
@@ -6034,6 +6383,10 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
   function lampMarkup(x, y, sd) {
     const lx = x;
     const ly = y - 14.5;
+    if (lightsAcc) {
+      lightsAcc.push(`<g class="fl-lamp" style="--ld:${y < 1200 ? r1(0.3 + y / 420) : 0.2}s"><ellipse class="fl-pool" cx="${r1(x - sd * 7)}" cy="${r1(y + 1)}" rx="24" ry="6.4"/>` +
+        `<circle class="fl-glow" cx="${r1(lx)}" cy="${r1(ly)}" r="19"/><circle class="fl-core" cx="${r1(lx)}" cy="${r1(ly)}" r="1.9"/></g>`);
+    }
     return `<g class="lamp" style="--ld:${y < 1200 ? r1(0.3 + y / 420) : 0.2}s"><ellipse class="lamp-pool" cx="${r1(x - sd * 7)}" cy="${r1(y + 1)}" rx="22" ry="6"/>` +
       `<ellipse class="ground" cx="${r1(x + 1.2)}" cy="${r1(y + 0.4)}" rx="2.4" ry="0.8"/>` +
       `<path class="lamp-post" d="M${r1(x - 0.8)} ${r1(y)}V${r1(y - 12)}H${r1(x + 0.8)}V${r1(y)}Z"/>` +
@@ -6099,7 +6452,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
         `<ellipse class="water-deep" cx="2" cy="-7" rx="26" ry="5.6"/>` +
         `<path class="water-sky" d="M-34 -4A36 6.4 0 0 0 34 -4A34 3.4 0 0 1 -34 -4Z"/>` +
         `<path class="water-streak" d="M-26 -12Q-20 -11.2 -14 -12Q-20 -12.5 -26 -12ZM6 -13.6Q14 -12.8 22 -13.6Q14 -14.1 6 -13.6ZM-6 -3Q-1 -2.3 4 -3Q-1 -3.5 -6 -3Z"/>` +
-        (tod === 'night' ? `<ellipse class="moon-ref" cx="-6" cy="-9" rx="4" ry="1.3"/>` : '') +
+        (it.refl || '') +
         (pads ? `<path class="lilypad" d="${pads}"/>${flower}` : '') +
         (warm ? `<g class="pond-frog"><ellipse class="frog" cx="14" cy="-11.4" rx="1.7" ry="1.2"/><circle class="frog-eye" cx="13.4" cy="-12.4" r="0.55"/><circle class="frog-eye" cx="14.6" cy="-12.4" r="0.55"/></g>` : '') +
         `<path class="hut-jetty" d="M20 -1L30 -1L27 -10L19 -10Z"/><path class="hut-jetty-line" d="M19.6 -7.4H27.8M20 -4.6H28.8"/>` +
@@ -6563,8 +6916,8 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     $('rareCount').textContent = `${kinds.filter((k) => got[k]).length} von ${kinds.length}`;
     box.innerHTML = kinds.map((k) => {
       const r = got[k];
-      return `<li class="find-tile${r ? '' : ' unknown'}"><svg class="find-icon" viewBox="0 0 40 30" aria-hidden="true">${rareSprite(k)}</svg>` +
-        `<strong>${r ? RARE[k].name : '???'}</strong><span>${r ? parseKey(r.first).toLocaleDateString('de-DE', { day: 'numeric', month: 'short' }) : 'Noch nicht gesehen'}</span></li>`;
+      return `<li><div class="find-tile${r ? '' : ' unknown'}"><span class="find-scene"><svg class="find-icon" viewBox="0 0 40 30" aria-hidden="true">${rareSprite(k)}</svg></span>` +
+        `<strong>${r ? RARE[k].name : '???'}</strong><span class="find-when">${r ? parseKey(r.first).toLocaleDateString('de-DE', { day: 'numeric', month: 'short' }) : 'Noch nicht gesehen'}</span></div></li>`;
     }).join('');
   }
 
@@ -7138,6 +7491,83 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     const halfAt = (i) => (10.5 + Math.sin(i / 4.2 + ph2) * 4) * wide;
     return { centre, normal, halfAt, n };
   }
+  // ---------- mirrored in the water ----------
+  // A stroke of light on water: pointed at both ends, thickest in the middle.
+  const lens = (x, y, w, h) => `M${r1(x - w)} ${r1(y)}Q${r1(x)} ${r1(y - h)} ${r1(x + w)} ${r1(y)}Q${r1(x)} ${r1(y + h)} ${r1(x - w)} ${r1(y)}Z`;
+  // Lights that shine after dark lie in a layer of their own above the blue of the night,
+  // so they really glow. While a section is drawn, they are collected here.
+  let lightsAcc = null;
+  // A lit window: a warm glow, and its light in the water below, from `yWater` on.
+  function windowLight(x, y, yWater) {
+    const rnd = mulberry32(Math.round(x * 31 + y * 7) >>> 0);
+    let d = '';
+    for (let i = 0; i < 4; i++) d += lens(x + (rnd() - 0.5) * 2.4, yWater + i * 2.6, 2 + rnd() * 2.4, 0.6);
+    return `<circle class="fl-glow" cx="${r1(x)}" cy="${r1(y)}" r="13"/><g class="shine sun win"><path class="shine-a" d="${d}"/></g>`;
+  }
+  // How bright the moon is tonight: 0 at new moon, 1 at full moon, dimmer behind clouds.
+  function moonShine() {
+    const w = weatherNow();
+    return (1 - Math.cos(moonPhase() * 2 * Math.PI)) / 2 * (w === 'snow' || w === 'rain' ? 0.6 : 1);
+  }
+  // The moon (or the low sun) on the water: a trail of short strokes, narrow at the far
+  // bank and wider towards you, in two sets that glitter in turn.
+  function shineTrail(x, yFar, yNear, seed, tod = timeOfDay()) {
+    const k = tod === 'night' ? moonShine() : weatherNow() === 'rain' || weatherNow() === 'snow' ? 0 : 0.85;
+    if (tod === 'day' || k < 0.1) return '';
+    const rnd = mulberry32(hashStr(seed + '#schein'));
+    const sets = ['', ''];
+    const span = yNear - yFar;
+    const rows = Math.max(4, Math.round(span / 1.7));
+    for (let i = 0; i < rows; i++) {
+      const u = (i + 0.5) / rows;
+      const w = (3.4 + u * 7.4) * (0.6 + rnd() * 0.7);
+      sets[i % 2] += lens(x + (rnd() - 0.5) * (2 + u * 6), yFar + u * span, w, 0.9 + u * 0.7);
+      if (rnd() < 0.5) sets[(i + 1) % 2] += lens(x + (rnd() < 0.5 ? -1 : 1) * (w + 2 + rnd() * 5), yFar + u * span + 0.6, 1.6 + rnd() * 2, 0.6);
+    }
+    return `<g class="shine ${tod === 'night' ? 'moon' : 'sun'}" style="opacity:${r3(0.3 + 0.7 * k)}"><ellipse class="shine-wash" cx="${r1(x)}" cy="${r1(yFar + span * 0.55)}" rx="34" ry="${r1(span * 0.62)}"/>` +
+      `<path class="shine-a" d="${sets[0]}"/><path class="shine-b" d="${sets[1]}"/></g>`;
+  }
+  // The trees behind the water, upside down in it. They hang from the far bank, a little
+  // shortened, and gentle ripples in the colour of the water cut through them.
+  function mirrorTrees(refl, farAt, nearAt, clip, seed) {
+    if (!refl.length) return '';
+    const cid = 'rc' + (hashStr(seed + '#mirror') % 1e9);
+    const rnd = mulberry32(hashStr(seed + '#wellen'));
+    let inner = '';
+    let cuts = '';
+    for (const m of refl) {
+      const sc = 0.6 * (0.92 + mulberry32(hashStr(m.it.key + '#size'))() * 0.16);
+      const full = m.it.type === 'golden' ? goldenMarkup(m.it.key) : treeMarkup(m.it.sec / 60, m.it.key);
+      const half = Number((/data-half="([\d.]+)"/.exec(full) || [0, 80])[1]) * sc + 2;
+      const x = Math.max(half + 2, Math.min(398 - half, m.x));
+      // Only the big shapes: fine lights, frost and the shadow on the ground are not seen in water.
+      const plain = full.replace(/<path class="(?:lhi2?|frost|twig-line thin|snow)[^"]*"[^>]*\/>/g, '').replace(/<ellipse class="ground"[^>]*\/>/g, '');
+      const bank = farAt(x);
+      const near = nearAt(x);
+      // Shortened so that the crown still lies in the water, not only the trunk.
+      const tall = (214 - Number((/data-top="([-\d.]+)"/.exec(full) || [0, 100])[1])) * sc;
+      const sq = Math.max(0.2, Math.min(0.7, (near - bank) * 1.02 / Math.max(12, tall)));
+      inner += `<g transform="translate(${r1(x - 100 * sc)} ${r1(bank - 1 + 214 * sc * sq)}) scale(${r3(sc)} ${r3(-sc * sq)})">${plain}</g>`;
+      for (let y = bank + 1.6 + rnd(); y < near; y += 2.7 + rnd() * 1.8) {
+        cuts += lens(x + (rnd() - 0.5) * half * 1.7, y, half * (0.4 + rnd() * 0.5), 0.45 + rnd() * 0.35);
+      }
+    }
+    return `<clipPath id="${cid}"><path d="${clip}"/></clipPath><g clip-path="url(#${cid})"><g class="mirror">${inner}</g><path class="mirror-cut" d="${cuts}"/></g>`;
+  }
+  // The same for the pond: what stands behind it, within its oval, and the moon on it.
+  function pondMirror(m, items) {
+    const ls = LANDMARK_SCALE.teich || 1;
+    const near = items.filter((o) => ['tree', 'golden'].includes(o.it.type) && m.y - o.y > 12 * ls && m.y - o.y < 100 && Math.abs(o.x - m.x) < 36 * ls + o.hw * 0.4)
+      .sort((a, b) => b.y - a.y).slice(0, 3);
+    const inOval = (x, side) => -7.6 + side * 9.4 * Math.sqrt(Math.max(0, 1 - ((x - 0) / 39) ** 2));
+    if (lightsAcc && timeOfDay() !== 'day') lightsAcc.push(shineTrail(m.x + 6 * ls, m.y - 15 * ls, m.y - 1 * ls, m.it.key + '#teich'));
+    if (!near.length) return '';
+    // mirrorTrees works in the forest's own units; the pond draws around its own middle.
+    const farAt = (x) => m.y + inOval((x - m.x) / ls, -1) * ls;
+    const nearAt = (x) => m.y + inOval((x - m.x) / ls, 1) * ls;
+    const oval2 = `M${r1(m.x - 39 * ls)} ${r1(m.y - 7.6 * ls)}A${r1(39 * ls)} ${r1(9.4 * ls)} 0 1 1 ${r1(m.x + 39 * ls)} ${r1(m.y - 7.6 * ls)}A${r1(39 * ls)} ${r1(9.4 * ls)} 0 1 1 ${r1(m.x - 39 * ls)} ${r1(m.y - 7.6 * ls)}Z`;
+    return `<g transform="scale(${r3(1 / ls)}) translate(${r1(-m.x)} ${r1(-m.y)})">${mirrorTrees(near, farAt, nearAt, oval2, m.it.key + '#teich')}</g>`;
+  }
   function riverMarkup(y0, h, seed, refl = []) {
     const style = riverStyle(seed);
     const wide = style === 'brook' ? 0.58 : 1;
@@ -7350,15 +7780,40 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
       if (k0 >= 0) rapids = rapidsMarkup(centre[k0], normal(k0), halfAt(k0), rr, season === 'winter');
     }
     // Mirror images of the trees on the bank, and light glittering on the water.
-    let mirror = '';
-    if (refl.length && !(season === 'winter')) {
-      const cid = 'rc' + (hashStr(seed) % 1e8);
-      let inner = '';
-      for (const m of refl) {
-        const sc = r3(0.6 * (0.92 + mulberry32(hashStr(m.it.key + '#size'))() * 0.16));
-        inner += `<g transform="translate(${r1(m.x - 100 * sc)} ${r1(m.y + 214 * sc)}) scale(${sc} ${-sc})">${treeMarkup(m.it.sec / 60, m.it.key)}</g>`;
+    const edgeAt = (x, up) => {
+      let k = 1;
+      while (k < n - 1 && centre[k][0] < x) k++;
+      const f = Math.max(0, Math.min(1, (x - centre[k - 1][0]) / ((centre[k][0] - centre[k - 1][0]) || 1)));
+      const yAt = (q) => centre[q][1] + normal(q)[1] * halfAt(q) * up;
+      return yAt(k - 1) * (1 - f) + yAt(k) * f;
+    };
+    const farAt = (x) => edgeAt(x, 1);
+    const nearAt = (x) => edgeAt(x, -0.9);
+    const seen = refl.map((m) => ({ m, gap: farAt(m.x) - m.y })).filter((q) => q.gap > -6 && q.gap < 84)
+      .sort((a, b) => a.gap - b.gap).slice(0, 6).map((q) => q.m);
+    const mirror = mirrorTrees(seen, farAt, nearAt, ribbon(0, 1), seed);
+    // Moonlight or the low sun lies on the water where nothing stands in its way, as near
+    // as possible to where it stands in the sky; on aurora nights the curtains show too.
+    if (lightsAcc && timeOfDay() !== 'day') {
+      const night = timeOfDay() === 'night';
+      const sp = sunPos();
+      const want = night ? 322 : Math.max(40, Math.min(360, sp ? sp[0] : 300));
+      const busy = life.taken.concat([[cr.x, PATH_W / 2 + 16]]);
+      const room = (x, w) => busy.every(([bx, bw]) => Math.abs(bx - x) > bw + w);
+      let mx = -1;
+      for (let d = 0; d < 260 && mx < 0; d += 5) for (const x of [want - d, want + d]) if (mx < 0 && x > 26 && x < 376 && room(x, 9)) mx = x;
+      if (mx > 0) lightsAcc.push(shineTrail(mx, farAt(mx) + 1.5, nearAt(mx) - 1.2, seed));
+      if (auroraNow()) {
+        const ra = mulberry32(hashStr(seed + '#polar'));
+        const col = ['', ''];
+        for (let x = 12; x < 392; x += 9 + ra() * 13) {
+          if (!room(x, 6) || Math.abs(x - mx) < 22) continue;
+          const [a, b] = [farAt(x) + 1.5, nearAt(x) - 1.5];
+          const c = ra() < 0.72 ? 0 : 1;
+          for (let y = a; y < b; y += 2 + ra() * 1.6) col[c] += lens(x + (ra() - 0.5) * 4, y, 3.4 + ra() * 5.5, 0.55 + ra() * 0.35);
+        }
+        lightsAcc.push(`<g class="shine polar"><path class="shine-a" d="${col[0]}"/><path class="shine-b violet" d="${col[1]}"/></g>`);
       }
-      mirror = `<clipPath id="${cid}"><path d="${ribbon(0, 1)}"/></clipPath><g class="mirror" clip-path="url(#${cid})">${inner}</g>`;
     }
     let glitter = '';
     {
@@ -7407,17 +7862,17 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
       `<path class="bank-face" d="${band((hw) => hw + 4.2, (hw) => hw + 0.6)}"/>` +
       `<path class="bank-lit" d="${band((hw) => -hw * 0.9 - 0.8, (hw) => -hw * 0.9 - 3.4)}"/>` +
       `<path class="bank-wet" d="${ribbon(1.3, 1)}"/>` +
-      `<path class="water-fill" d="${ribbon(0, 1)}"/>` + mirror +
+      `<path class="water-fill" d="${ribbon(0, 1)}"/>` +
       `<path class="water-far" d="${band((hw) => hw, (hw, i) => hw * (0.34 + 0.12 * Math.sin(i * 0.45 + ph)))}"/>` +
       `<path class="water-deep" d="${ribbon(-3.5, 0.75)}"/>` +
-      `<path class="water-sky" d="${band((hw, i) => -hw * (0.16 + 0.12 * Math.sin(i * 0.35 + ph2)), (hw) => -hw * 0.78)}"/>` +
+      `<path class="water-sky" d="${band((hw, i) => -hw * (0.16 + 0.12 * Math.sin(i * 0.35 + ph2)), (hw) => -hw * 0.78)}"/>` + mirror +
       `<path class="water-lip" d="${band((hw) => -hw * 0.74, (hw) => -hw * 0.9)}"/>` + glitter +
       `<path class="water-streak" d="${glint}"/>` +
       `<path class="ripple" d="${ripples}"/>` +
       rockSvg(racc) +
       (grass ? `<path class="blade" d="${grass}"/>` : '') +
       (reeds ? `<path class="reed" d="${reeds}"/>` : '') +
-      (tails ? `<path class="cattail" d="${tails}"/>` : '') + lilies + rapids + (crossing ? `<g class="lit">${crossing}</g>` : '') + life;
+      (tails ? `<path class="cattail" d="${tails}"/>` : '') + lilies + rapids + (crossing ? `<g class="lit">${crossing}</g>` : '') + life.svg;
   }
   const hasRapids = (seed) => hashStr(seed + '#rapids') % 2 === 0;
   // Rocks lying across the stream; white water foams around them and rushes on downstream.
@@ -7501,26 +7956,37 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     };
     const left = rnd() < 0.5;
     let out = '';
+    const taken = [];
+    const lamp = (x, y, r) => { if (lightsAcc) lightsAcc.push(windowLight(x, y, r)); };
     const at = (x, y, sc, body) => `<g class="lit" transform="translate(${r1(x)} ${r1(y)}) scale(${sc})">${body}</g>`;
     const sc = small ? 1.05 : 1.35;
     const place = (kind, onLeft) => {
       if (kind === 'hut') {
         const [bx, by] = bankAt(spot(onLeft, 34, 96), true);
+        taken.push([bx + 3, 24]);
+        const q = sc * (small ? 0.85 : 1);
+        lamp(bx + 5.6 * q, by + 2 - 9.4 * q, by + 6);
         return at(bx, by + 2, sc * (small ? 0.85 : 1), hutMarkup(cold, winter, !small && rnd() < 0.5));
       }
       if (kind === 'mill') {
         const [bx, by] = bankAt(spot(onLeft, 30, 92), true);
+        taken.push([bx, 32]);
+        const q = sc * (small ? 0.95 : 1);
+        lamp(bx - 5 * q, by + 1 - 17.4 * q, by + 5);
         return at(bx, by + 1, sc * (small ? 0.95 : 1), millMarkup(winter, onLeft));
       }
       if (kind === 'boat') {
         const [x, y] = centre[spot(onLeft, 40, 100)];
+        taken.push([x, 18]);
         return at(x, y + 1, sc, boatMarkup(winter, true));
       }
       if (kind === 'jetty') {
         const [bx, by] = bankAt(spot(onLeft, 36, 100), true);
+        taken.push([bx + 8, 24]);
         return at(bx, by + 1, sc * (small ? 0.85 : 1), jettyMarkup(winter));
       }
       const [bx, by] = bankAt(spot(onLeft, 30, 110), false);
+      taken.push([bx, 10]);
       return at(bx, by - 3, sc, heronMarkup(rnd() < 0.5 ? 1 : -1));
     };
     out += place(plan.main, left);
@@ -7532,7 +7998,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
       out += at(x, y, sc, `<g class="fish-jump" style="animation-delay:-${(hashStr(seed) % 70) / 10}s"><path class="fish" d="M-2.6 0Q0 -1.6 2.6 0Q0 1.6 -2.6 0ZM2.4 0L4 -1.2L4 1.2Z"/></g>` +
         `<ellipse class="fish-ring" style="animation-delay:-${(hashStr(seed) % 70) / 10}s" cx="5" cy="0.6" rx="3" ry="1"/>`);
     }
-    return out;
+    return { svg: out, taken };
   }
   // A small wooden jetty with a rowboat tied to it (in winter, snow on both).
   function jettyMarkup(winter) {
@@ -7633,22 +8099,51 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
   }
 
   // ---------- atmosphere ----------
-  function timeOfDay() {
-    const h = new Date().getHours();
-    if (h >= 5 && h < 9) return 'morning';
-    if (h >= 9 && h < 17) return 'day';
-    if (h >= 17 && h < 21) return 'evening';
-    return 'night';
+  // Sunrise and sunset in hours on the device's clock, for today's date at the latitude
+  // of Berlin: in December it is dark by five, in June it stays light until ten.
+  let sunCache = null;
+  function sunTimes() {
+    const d = new Date();
+    const k = dayKey();
+    if (sunCache && sunCache.k === k) return sunCache;
+    const y = d.getFullYear();
+    const n = Math.round((new Date(y, d.getMonth(), d.getDate(), 12) - new Date(y, 0, 0, 12)) / 86400000);
+    const rad = Math.PI / 180;
+    const lat = 52.5 * rad;
+    const decl = 23.44 * rad * Math.sin(2 * Math.PI * (284 + n) / 365);
+    const c = (Math.sin(-0.83 * rad) - Math.sin(lat) * Math.sin(decl)) / (Math.cos(lat) * Math.cos(decl));
+    const half = Math.acos(Math.max(-1, Math.min(1, c))) * 12 / Math.PI;
+    const b = 2 * Math.PI * (n - 81) / 364;
+    const eot = (9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b)) / 60;
+    const off = (m) => new Date(y, m, 1).getTimezoneOffset();
+    const dst = (Math.max(off(0), off(6)) - d.getTimezoneOffset()) / 60;
+    const noon = 12.1 + dst - eot;
+    sunCache = { k, rise: noon - half, set: noon + half, half };
+    return sunCache;
   }
-
-  // The sun crosses the sky from 5 to 21 o'clock: low in the east (left) in the morning,
-  // high at midday, low in the west (right) in the evening. Null at night.
-  function sunPos() {
+  // Dawn and dusk begin a little before the sun is up and end a little after it is down.
+  const DUSK = 0.75;
+  function timeOfDay() {
     const d = new Date();
     const h = d.getHours() + d.getMinutes() / 60;
-    if (h < 5 || h >= 21) return null;
-    const t = (h - 5) / 16;
-    return [40 + t * 320, 42 - Math.sin(t * Math.PI) * 30];
+    const { rise, set } = sunTimes();
+    if (h < rise - DUSK || h >= set + DUSK) return 'night';
+    if (h < rise + 1.5) return 'morning';
+    if (h < set - 1.4) return 'day';
+    return 'evening';
+  }
+
+  // The sun crosses the sky from dawn to dusk: low in the east (left) in the morning,
+  // highest at midday, low in the west (right) in the evening. Null at night.
+  function sunPos() {
+    if (timeOfDay() === 'night') return null;
+    const d = new Date();
+    const h = d.getHours() + d.getMinutes() / 60;
+    const { rise, set, half } = sunTimes();
+    const t = Math.max(0, Math.min(1, (h - rise + DUSK) / (set - rise + 2 * DUSK)));
+    // The winter sun keeps low, the summer sun climbs high.
+    const climb = Math.max(0.55, Math.min(1, 0.55 + (half - 3.8) / 4.6 * 0.45));
+    return [40 + t * 320, 42 - Math.sin(t * Math.PI) * 30 * climb];
   }
 
   // Where the light comes from: -1 from the left, 0 from above, 1 from the right.
@@ -7709,8 +8204,11 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     const rx = r1(Math.max(0.01, Math.abs(k) * r));
     const sweep = waxing ? (k > 0 ? 0 : 1) : (k > 0 ? 1 : 0);
     const lit = `M${r1(cx)} ${r1(cy - r)}A${r} ${r} 0 0 ${waxing ? 1 : 0} ${r1(cx)} ${r1(cy + r)}A${rx} ${r} 0 0 ${sweep} ${r1(cx)} ${r1(cy - r)}Z`;
-    return `<circle class="moon-glow" cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(r * 3.4)}"/>` +
-      `<circle class="moon-dark" cx="${r1(cx)}" cy="${r1(cy)}" r="${r}"/><path class="moon" d="${lit}"/>`;
+    // The seas of the moon show when it is nearly full.
+    const seas = k < -0.7 ? oval(cx - r * 0.3, cy - r * 0.28, r * 0.3, r * 0.26) + oval(cx + r * 0.22, cy - r * 0.38, r * 0.2, r * 0.17) +
+      oval(cx - r * 0.12, cy + r * 0.2, r * 0.24, r * 0.17) + oval(cx + r * 0.36, cy + r * 0.12, r * 0.16, r * 0.2) + oval(cx - r * 0.46, cy + r * 0.3, r * 0.12, r * 0.1) : '';
+    return `<circle class="moon-glow" cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(r * 4.6)}"/>` +
+      `<circle class="moon-dark" cx="${r1(cx)}" cy="${r1(cy)}" r="${r}"/><path class="moon" d="${lit}"/>` + (seas ? `<path class="moon-sea" d="${seas}"/>` : '');
   }
 
   // The sky above the trees. The sun shines with a soft glow and, when it is low,
@@ -7722,15 +8220,31 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     if (tod === 'night') {
       const rnd = mulberry32(hashStr('stars'));
       let stars = '';
+      let faint = '';
       let twinkle = '';
-      for (let i = 0; i < 28; i++) {
+      const n = Math.round(30 + starH * 0.16);
+      for (let i = 0; i < n; i++) {
         const x = r1(rnd() * 400);
-        const y = r1(6 + rnd() * starH);
-        const r = r1(0.6 + rnd() * 1.1);
-        if (i % 4 === 0) twinkle += `<circle class="star twinkle" style="animation-delay:${r1(rnd() * 6)}s" cx="${x}" cy="${y}" r="${r}"/>`;
+        // Fewer stars low down, where the air is thick.
+        const y = r1(6 + Math.pow(rnd(), 1.35) * starH);
+        const r = r1(0.5 + Math.pow(rnd(), 2) * 1.2);
+        if (i % 7 === 0) twinkle += `<circle class="star twinkle" style="animation-delay:${r1(rnd() * 6)}s" cx="${x}" cy="${y}" r="${r1(Math.max(0.9, r))}"/>`;
+        else if (r < 0.8) faint += oval(x, y, r, r);
         else stars += oval(x, y, r, r);
       }
-      return `<path class="star" d="${stars}"/>${twinkle}` + constellationsMarkup(starH) + moonMarkup(moonAt[0], moonAt[1], 10) +
+      // Over the clearing, where there is a lot of sky, the Milky Way runs across it.
+      let milky = '';
+      if (starH > 200) {
+        const my = starH * 0.42;
+        let dust = '';
+        for (let i = 0; i < 90; i++) {
+          const u = rnd() * 2 - 1;
+          const v = (rnd() + rnd() + rnd() - 1.5) * 34;
+          dust += oval(200 + u * 250, my - u * 120 + v, 0.35 + rnd() * 0.35, 0.35 + rnd() * 0.35);
+        }
+        milky = `<g transform="rotate(-26 200 ${r1(my)})"><ellipse class="milky" cx="200" cy="${r1(my)}" rx="300" ry="52"/><ellipse class="milky core" cx="220" cy="${r1(my + 3)}" rx="230" ry="20"/></g><path class="star dust" d="${dust}"/>`;
+      }
+      return milky + `<path class="star faint" d="${faint}"/><path class="star" d="${stars}"/>${twinkle}` + constellationsMarkup(starH) + moonMarkup(moonAt[0], moonAt[1], starH > 200 ? 15 : 11) +
         (specialNow() === 'newyear' ? fireworksMarkup(mulberry32(hashStr('fw' + horizon)), 400, starH) : '') + clouds;
     }
     // While it rains or snows, clouds hide the sun.
@@ -7987,6 +8501,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
   }
   function grassMarkup(count, seed, yTop, yBot) {
     const rnd = mulberry32(hashStr(seed + '#grass'));
+    const snowy = seasonNow() === 'winter';
     let out = '';
     let back = '';
     let front = '';
@@ -8004,6 +8519,8 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
       const y = yTop + rnd() * (yBot - yTop);
       const h = 6 + rnd() * 6;
       const [b, f] = tuftPaths(x, y, h, rnd);
+      // In winter the grass shows only in loose groups; between them the snow lies calm.
+      if (snowy && Math.sin(x / 31 + y / 53) + Math.sin(y / 37 - x / 71) < 0.45) continue;
       back += b;
       front += f;
       if (i % 4 === 3) {
@@ -8025,7 +8542,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
       flowers + (hearts ? `<g class="flower-heart">${hearts}</g>` : '');
     if (seasonNow() === 'spring') {
       for (let i = 0; i < 2; i++) {
-        out += `<ellipse class="patch" cx="${r1(20 + rnd() * 360)}" cy="${r1(yTop + rnd() * (yBot - yTop))}" rx="${r1(8 + rnd() * 10)}" ry="2.5"/>`;
+        out += `<ellipse class="thaw" cx="${r1(20 + rnd() * 360)}" cy="${r1(yTop + rnd() * (yBot - yTop))}" rx="${r1(8 + rnd() * 10)}" ry="2.5"/>`;
       }
     }
     return out;
@@ -8084,19 +8601,79 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
   // A full column is 8 hours, the same in every week, so weeks can be compared.
   const DAY_LETTERS = ['M', 'D', 'M', 'D', 'F', 'S', 'S'];
   const DAY_NAMES = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
-  function weekDays(wk, isCurrent) {
+  // Every week is a small landscape with the seven trees of its days, as tall as they
+  // grew. Days without learning keep a tuft of grass. They are drawn when they come into view.
+  const weekLands = new Map();
+  let weekLandWatch = null;
+  function weekLandSig(wk) {
+    let sig = seasonNow() + lightDir() + dayKey();
+    for (let i = 0; i < 7; i++) sig += '|' + Math.round(liveSec(dayBefore(wk, -i)) / 60);
+    return sig;
+  }
+  function weekLandMarkup(wk) {
     const today = dayKey();
-    let cols = '';
+    const rnd = mulberry32(hashStr(wk + '#woche'));
+    const p1 = rnd() * 6;
+    const p2 = rnd() * 6;
+    const far = (x) => 58 + 4.5 * Math.sin(x / 52 + p2) + 2 * Math.sin(x / 23 + p1);
+    const near = (x) => 72 + 3 * Math.sin(x / 66 + p1) + 1.2 * Math.sin(x / 25 + p2);
+    const hill = (fn) => {
+      let d = `M-2 ${r1(fn(-2))}`;
+      for (let x = 8; x <= 380; x += 10) d += `L${x} ${r1(fn(x))}`;
+      return d + 'V102H-2Z';
+    };
+    let firs = '';
+    for (let x = rnd() * 14; x < 378; x += 7 + rnd() * 20) {
+      const h = 5 + rnd() * 7;
+      if (rnd() < 0.55) firs += landFir(x, far(x) + 2, h * 1.2, rnd);
+      else firs += clumpPath(x, far(x) - h * 0.35, h * 0.42, h * 0.4, Math.floor(rnd() * 4294967295), 7);
+    }
+    let trees = '';
+    let gb = '';
+    let gf = '';
+    let letters = '';
+    const was = fineDetail;
+    fineDetail = false;
+    try {
+      for (let i = 0; i < 7; i++) {
+        const k = dayBefore(wk, -i);
+        const x = 27 + i * 54;
+        const y = near(x) + 4;
+        const sec = k <= today ? liveSec(k) : 0;
+        if (sec > 0) trees += `<g transform="translate(${r1(x - 30)} ${r1(y - 64.2)}) scale(0.3)">${markupFor(sec, k)}</g>`;
+        else if (k <= today) for (let t = -1; t <= 1; t++) { const [b, f] = tuftPaths(x + t * 4.5, y, 4.5 + rnd() * 2.5, rnd); gb += b; gf += f; }
+        letters += `<text class="wl-day${k === today ? ' is-today' : k > today ? ' later' : ''}" x="${x}" y="93">${DAY_LETTERS[i]}</text>`;
+      }
+    } finally { fineDetail = was; }
+    return `<path class="wl-far" d="${hill(far)}${firs}"/><path class="wl-near" d="${hill(near)}"/><path class="gb" d="${gb}"/><path class="gf" d="${gf}"/>${trees}${letters}`;
+  }
+  function weekLandSvg(wk) {
+    const today = dayKey();
     const said = [];
     for (let i = 0; i < 7; i++) {
       const k = dayBefore(wk, -i);
-      const sec = k <= today ? liveSec(k) : 0;
-      const h = sec > 0 ? Math.max(2, Math.min(1, sec / (8 * 3600)) * 18) : 0;
-      const cls = (k === today ? ' is-today' : '') + (k > today ? ' later' : '');
-      cols += `<span class="wd${cls}"><i${h ? ` style="height:${r1(h)}px"` : ' class="none"'}></i>${isCurrent ? `<b>${DAY_LETTERS[i]}</b>` : ''}</span>`;
-      if (k <= today) said.push(`${DAY_NAMES[i]} ${sec > 0 ? fmtDur(sec) : 'frei'}`);
+      if (k <= today) said.push(`${DAY_NAMES[i]} ${liveSec(k) > 0 ? fmtDur(liveSec(k)) : 'frei'}`);
     }
-    return `<div class="week-days${isCurrent ? ' named' : ''}" role="img" aria-label="${said.join(', ')}">${cols}</div>`;
+    const hit = weekLands.get(wk);
+    const ready = hit && hit.sig === weekLandSig(wk);
+    return `<svg class="week-land scene" data-tod="day" data-wk="${wk}"${ready ? ' data-drawn' : ''} viewBox="0 13 378 87" role="img" aria-label="${said.join(', ')}">${ready ? hit.html : ''}</svg>`;
+  }
+  function drawWeekLand(svg) {
+    if (svg.hasAttribute('data-drawn')) return;
+    const wk = svg.dataset.wk;
+    const html = weekLandMarkup(wk);
+    weekLands.set(wk, { sig: weekLandSig(wk), html });
+    svg.innerHTML = html;
+    svg.setAttribute('data-drawn', '');
+  }
+  function watchWeekLands() {
+    if (weekLandWatch) weekLandWatch.disconnect();
+    const open = weekList.querySelectorAll('.week-land:not([data-drawn])');
+    if (!('IntersectionObserver' in window)) { open.forEach(drawWeekLand); return; }
+    weekLandWatch = new IntersectionObserver((entries, me) => {
+      for (const e of entries) if (e.isIntersecting) { me.unobserve(e.target); drawWeekLand(e.target); }
+    }, { rootMargin: '500px 0px' });
+    open.forEach((el) => weekLandWatch.observe(el));
   }
 
   // ---------- the learning curve ----------
@@ -8187,7 +8764,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     const W = Math.max(260, Math.round($('curvePlot').clientWidth || 320));
     const H = 176;
     const padL = 32;
-    const padR = 14;
+    const padR = 20;
     const padT = 22;
     const padB = 24;
     const pw = W - padL - padR;
@@ -8224,7 +8801,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     const every = Math.max(1, Math.ceil((n - 1 - start) / slots));
     for (let i = n - 1 - every; i > start; i -= every) ticks.add(i);
     for (const i of [...ticks].sort((a, b) => a - b)) {
-      if (i !== start && i !== n - 1 && (X(i) - X(start) < 52 || X(n - 1) - X(i) < 52)) continue;
+      if (i !== start && i !== n - 1 && (X(i) - X(start) < 78 || X(n - 1) - X(i) < 62)) continue;
       const anchor = i === start ? 'start' : i === n - 1 ? 'end' : 'middle';
       out += `<text class="cv-axis" x="${r1(X(i) + (anchor === 'start' ? -2 : anchor === 'end' ? 2 : 0))}" y="${H - 6}" text-anchor="${anchor}">${i === n - 1 ? 'Heute' : dayShort(keys[i])}</text>`;
     }
@@ -8236,11 +8813,11 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     out += `<g class="${curveAnimate ? 'cv-draw' : ''}">`;
     if (pts.length > 1) out += `<path class="cv-area" d="${line}L${r1(pts[pts.length - 1][0])} ${base}L${r1(pts[0][0])} ${base}Z"/>`;
     out += `<path class="cv-line" d="${line}" pathLength="1"/>`;
-    // The average, labelled at the left where the line starts.
+    // The average: a dashed line with its sign at the end; the number stands above the chart.
     if (days > 1) {
       const ya = r1(Y(avg));
       out += `<line class="cv-avg" x1="${padL}" x2="${padL + pw}" y1="${ya}" y2="${ya}"/>`;
-      out += `<text class="cv-label soft" x="${padL + 4}" y="${r1(Y(avg) - 5)}">Ø ${shortDur(avg)}</text>`;
+      out += `<text class="cv-label soft" x="${padL + pw + 8}" y="${r1(Y(avg) + 3.8)}">Ø</text>`;
     }
     // The best day gets its value; today gets a dot at the end of the line.
     let best = start;
@@ -8394,7 +8971,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
       const step = n > 1 ? (rMax - r0) / (n - 1) : 0;
       let svg = `<path class="slice-bark" d="${wobbly(97, 1.2)}"/>` +
         `<path class="slice-wood" d="${wobbly(rWood + 1, 0.9)}"/>`;
-      // Fine growth lines all over the wood, and two thin cracks from the middle.
+      // Fine growth lines all over the wood.
       let lines = '';
       for (let r = 6; r < rWood - 1; r += 3.2) lines += wobbly(r, 0.25 + r * 0.006);
       svg += `<path class="slice-line" d="${lines}"/>`;
@@ -8409,15 +8986,6 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
           `<path class="ring-track" d="${path}" stroke-width="${r1(w)}"/>` +
           `<path class="ring-fill${cls}${fresh}"${lenAttr} d="${path}" pathLength="100" stroke-width="${r1(w * 0.86)}" stroke-dasharray="${r1(frac * 100)} 100"/></g>`;
       });
-      // A dry crack running in from the bark, as in a real slice of wood.
-      let crack = '';
-      const ca = rnd() * Math.PI * 2;
-      for (let i = 0; i <= 6; i++) {
-        const r = rWood + 2 - i * 7;
-        const a = ca + (i % 2 ? 0.05 : -0.05) + (rnd() - 0.5) * 0.04;
-        crack += `${i ? 'L' : 'M'}${r1(100 + Math.cos(a) * r)} ${r1(100 + Math.sin(a) * r)}`;
-      }
-      svg += `<path class="slice-crack" d="${crack}"/>`;
       svg += `<circle class="ring-core" cx="100" cy="100" r="3.6"/>`;
       ringsEl.innerHTML = `<svg viewBox="0 0 200 200" role="img" aria-label="Baumscheibe: ein Jahresring pro Woche">${svg}</svg>`;
     } else {
@@ -8437,9 +9005,10 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
         `<div class="week-top"><strong>${isCurrent ? 'Diese Woche' : range}</strong><span class="week-hours">${fmtDur(sec)}</span></div>` +
         `<div class="week-meta">${isCurrent ? range : ''}${isCurrent && gold ? ' · ' : ''}${gold}</div>` +
         `<div class="week-bar"><span style="width:${pct.toFixed(1)}%"></span></div>` +
-        weekDays(wk, isCurrent) +
+        weekLandSvg(wk) +
         `</li>`;
     }).join('');
+    watchWeekLands();
     weeksEmpty.hidden = weeks.length > 0;
     weeksDirty = false;
   }
@@ -8676,6 +9245,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     heroSky.innerHTML = heroSkyMarkup(units, unitPx, below);
     heroClouds.innerHTML = fairCloudsMarkup('fair' + hk);
     heroClouds.style.top = Math.round(below + 4) + 'px';
+    hangAurora($('heroAurora'));
     renderLand();
     syncBarColour();
 
@@ -8836,16 +9406,23 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     const calm = reducedMotion();
     newsTimer = setTimeout(() => {
       if (views.forest.hidden || Math.abs(window.scrollY - startY) > 40) return;
-      const scale = fieldSvg.clientWidth / 400;
-      const y0 = forestSections.length ? forestSections[0].y0 : 0;
-      const top = fieldSvg.getBoundingClientRect().top + window.scrollY;
-      const py = top + (target.y - y0 - target.h * 0.5) * scale;
-      window.scrollTo({ top: Math.max(0, py - window.innerHeight * 0.45), behavior: calm ? 'auto' : 'smooth' });
-      newsTimer = setTimeout(() => sparkleAt(target, fresh), calm ? 50 : 1000);
+      pointTo(target, fresh, 'Neu im Wald');
     }, calm ? 200 : 1900);
   }
-  function sparkleAt(target, fresh) {
+  // Glide to a place in the forest and let it sparkle, with a small note.
+  function pointTo(target, marks, title) {
+    clearTimeout(newsTimer);
+    const calm = reducedMotion();
+    const scale = fieldSvg.clientWidth / 400;
+    const y0 = forestSections.length ? forestSections[0].y0 : 0;
+    const top = fieldSvg.getBoundingClientRect().top + window.scrollY;
+    const py = top + (target.y - y0 - target.h * 0.5) * scale;
+    window.scrollTo({ top: Math.max(0, py - window.innerHeight * 0.45), behavior: calm ? 'auto' : 'smooth' });
+    newsTimer = setTimeout(() => sparkleAt(target, marks, title), calm ? 50 : 1000);
+  }
+  function sparkleAt(target, fresh, title = 'Neu im Wald') {
     if (views.forest.hidden) return;
+    fieldEl.querySelectorAll('.news').forEach((old) => old.remove());
     const scale = fieldSvg.clientWidth / 400;
     const y0 = forestSections.length ? forestSections[0].y0 : 0;
     const host = fieldEl.getBoundingClientRect();
@@ -8861,12 +9438,13 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     let rays = '';
     for (let i = 0; i < 10; i++) rays += `<i style="--a:${i * 36}deg;--d:${(i % 3) * 0.08}s"></i>`;
     el.innerHTML = `<div class="news-burst" style="left:${Math.round(cx)}px;top:${Math.round(cy)}px">${rays}<b></b></div>` +
-      `<div class="news-note"><span>Neu im Wald</span>${names.join(', ')}${more > 0 ? ` und ${more} mehr` : ''}</div>`;
+      `<div class="news-note"><span>${title}</span>${names.join(', ')}${more > 0 ? ` und ${more} mehr` : ''}</div>`;
     fieldEl.appendChild(el);
     const note = el.querySelector('.news-note');
     const w = note.offsetWidth;
+    const noteH = note.offsetHeight + 6;
     note.style.left = `${Math.round(Math.max(8, Math.min(host.width - w - 8, cx - w / 2)))}px`;
-    note.style.top = `${Math.round(Math.max(8, cy - target.h * scale * 0.6 - 44))}px`;
+    note.style.top = `${Math.round(Math.max(8, cy - Math.max(34, target.h * scale * 0.6) - noteH))}px`;
     setTimeout(() => el.classList.add('out'), 4200);
     setTimeout(() => el.remove(), 5200);
   }
@@ -8879,7 +9457,31 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     if (o < cur - 0.02) fieldEl.style.setProperty('--mist', o.toFixed(2));
   }, { passive: true });
 
+  // Where the forest ends, the page rises over it like layers of cut paper: three soft
+  // hills, each nearer to the colour of the page, with firs and trees standing on them.
+  function fieldEndMarkup() {
+    const rnd = mulberry32(hashStr('waldrand'));
+    const hill = (base, a1, a2, p1, p2) => (x) => base + Math.sin(x / 78 + p1) * a1 + Math.sin(x / 31 + p2) * a2;
+    let out = '';
+    [[hill(34, 7, 2.4, 0.6, 1.1), 9, 0.34, 17], [hill(52, 8, 2.2, 2.6, 0.2), 8, 0.4, 15], [hill(74, 6, 1.6, 4.3, 2.2), 6, 0, 0]].forEach(([f, , trees, size], i) => {
+      let d = `M-4 ${r1(f(-4))}`;
+      for (let x = 4; x <= 404; x += 8) d += `L${x} ${r1(f(x))}`;
+      d += 'L404 96L-4 96Z';
+      if (trees) {
+        for (let x = 4 + rnd() * 10; x < 398; x += 6 + rnd() * 13) {
+          if (rnd() > trees + 0.24) continue;
+          const h = size * (0.6 + rnd() * 0.6);
+          if (rnd() < 0.62) d += landFir(x, f(x) + 2, h * 1.15, rnd);
+          else d += clumpPath(x, f(x) - h * 0.5, h * 0.34, h * 0.36, Math.floor(rnd() * 4294967295), 7) + band(x, f(x) + 2, x, f(x) - h * 0.3, h * 0.09, h * 0.07);
+        }
+      }
+      out += `<path class="fe-${i}" d="${d}"/>`;
+    });
+    return out;
+  }
+
   function renderForest() {
+    if (!$('fieldEnd').firstChild) $('fieldEnd').innerHTML = fieldEndMarkup();
     if (!forestTip.hidden) closeTip();
     fineDetail = false;
     try { renderForestNow(); } finally { fineDetail = true; }
@@ -9105,7 +9707,10 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
           else if (it.type === 'walkers') body += walkersMarkup(m.x, m.y, it.left, it.s, it.rest);
           else if (it.type === 'deco') body += decoMarkup(it, m.x, m.y);
           else if (it.type === 'heart') body += heartItem(it, m.x, m.y);
-          else if (it.type === 'landmark') body += landmarkMarkup(it, m.x, m.y);
+          else if (it.type === 'landmark') {
+            if (it.kind === 'teich') it.refl = pondMirror(m, g.items);
+            body += landmarkMarkup(it, m.x, m.y);
+          }
           else if (it.type === 'advent') body += `<g class="pick adv" data-info="v|${it.n}" transform="translate(${r1(m.x)} ${r1(m.y)}) scale(${ADV_SCALE})"><title>${ADVENT[it.n - 1][1]}</title>${adventArt(ADVENT[it.n - 1][0])}</g>`;
           else if (it.type === 'month') body += signMarkup(it.key, m.x, m.y);
           else if (it.type === 'animal') body += animalItem(it, Math.max(22, Math.min(378, m.x)), m.y);
@@ -9138,10 +9743,10 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
       const bottom = top + h;
       riverMarks.push({ id: 'r|' + key, x: 200, y: top + h * 0.55, h: 20, label: 'Neuer Fluss' });
       placed.push({ top, bottom, make: () => {
-        // Trees standing right above the bank show in the water, upside down.
+        // Trees standing above the bank show in the water, upside down.
         const refl = [];
         for (const st of strips) for (const m of st.members) {
-          if (m.it.type !== 'tree' || m.y > top + 8 || m.y < top - 46 || levelFor(m.it.sec) < 3 || refl.length >= 2) continue;
+          if (!['tree', 'golden'].includes(m.it.type) || m.y > bottom || m.y < top - 84 || (m.it.type === 'tree' && levelFor(m.it.sec) < 2)) continue;
           refl.push(m);
         }
         return `<g class="pick" data-info="r|${key}">${riverMarkup(top, h, key, refl)}</g>`;
@@ -9266,6 +9871,13 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     const head = vista.meadow;
     vistaEl.innerHTML = vista.layers.map(([svg, k]) =>
       `<svg class="vista-layer" data-k="${k}" viewBox="0 0 400 260" preserveAspectRatio="xMidYMin meet">${svg}</svg>`).join('');
+    if (auroraNow()) {
+      const host = document.createElement('div');
+      host.className = 'aurora-sky';
+      host.dataset.k = '0.55';
+      vistaEl.insertBefore(host, vistaEl.children[1]);
+      hangAurora(host);
+    }
     vistaLayers = Array.from(vistaEl.children);
     applyParallax();
 
@@ -9276,6 +9888,9 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     fieldSvg.innerHTML = sections.map((sec, i) =>
       `<svg viewBox="0 ${r1(sec.y0)} 400 ${r1(r1(sec.y1) - r1(sec.y0))}" data-i="${i}" aria-hidden="true"></svg>`).join('');
     const els = Array.from(fieldSvg.children);
+    const lightsEl = document.createElement('div');
+    lightsEl.className = 'field-lights';
+    fieldSvg.appendChild(lightsEl);
     // Shadows of clouds drift slowly over the forest on bright days.
     {
       let cs = fieldEl.querySelector('.cloud-shadows');
@@ -9301,10 +9916,18 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
       const sec = forestSections[Number(el.dataset.i)];
       const was = fineDetail;
       fineDetail = false;
+      lightsAcc = timeOfDay() === 'day' ? null : [];
       try {
         el.innerHTML = (el.dataset.i === '0' ? head : '') + sec.rows.map((r) => r.make()).join('');
+        if (lightsAcc && lightsAcc.length) {
+          const all = forestSections[forestSections.length - 1].y1 - forestSections[0].y0;
+          const box = document.createElement('div');
+          box.innerHTML = `<svg class="fl${el.classList.contains('live') ? ' live' : ''}" data-i="${el.dataset.i}" viewBox="${el.getAttribute('viewBox')}" style="top:${((sec.y0 - forestSections[0].y0) / all * 100).toFixed(4)}%" aria-hidden="true">${lightsAcc.join('')}</svg>`;
+          lightsEl.appendChild(box.firstChild);
+        }
       } finally {
         fineDetail = was;
+        lightsAcc = null;
       }
       if (liveSvgs.has(el)) startMoving();
     };
@@ -9325,6 +9948,8 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
       liveWatch = new IntersectionObserver((entries) => {
         for (const e of entries) {
           e.target.classList.toggle('live', e.isIntersecting);
+          const fl = lightsEl.querySelector(`[data-i="${e.target.dataset.i}"]`);
+          if (fl) fl.classList.toggle('live', e.isIntersecting);
           if (e.isIntersecting) liveSvgs.add(e.target); else liveSvgs.delete(e.target);
         }
         startMoving();
@@ -9356,39 +9981,40 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
 
   // The discoveries as small tiles, grouped by month, newest first. Only the two newest
   // months show at first; the rest open with a button, so the list never gets endless.
-  let findsAll = false;
   let lastFinds = [];
+  // The discoveries as a collection: one card for each kind, the latest first, with how
+  // often it was found and when last; what is still missing waits as a shadow. Tapping a
+  // card shows where the latest one is in the forest.
+  const FIND_ORDER = ['river', 'rabbit', 'fox', 'deer', 'family', 'hedgehog', 'owl', 'bird', 'squirrel', 'woodpecker', 'badger', 'kingfisher', 'beaver', 'ducks', 'frog', 'butterflies'];
+  const FIND_WHERE = { squirrel: 'Bei Laubbäumen', woodpecker: 'Bei einer Birke', badger: 'Bei einer Tanne', kingfisher: 'Bei einer Weide', frog: 'Ab März', butterflies: 'Ab April', family: 'Am goldenen Baum' };
   function renderFinds(finds) {
     lastFinds = finds;
-    const groups = [];
-    for (const f of finds.slice().reverse()) {
-      const m = f.key.slice(0, 7);
-      if (!groups.length || groups[groups.length - 1].m !== m) groups.push({ m, items: [] });
-      groups[groups.length - 1].items.push(f);
-    }
-    const shownGroups = findsAll ? groups : groups.slice(0, 2);
+    const by = {};
+    for (const f of finds) (by[f.kind] = by[f.kind] || []).push(f.key);
+    const got = Object.keys(by).sort((a, b) => (by[a][by[a].length - 1] < by[b][by[b].length - 1] ? 1 : -1));
+    const missing = FIND_ORDER.filter((k) => !by[k]);
     const thisYear = new Date().getFullYear();
     const dayText = (k) => k === dayKey() ? 'Heute' : k === dayBefore(dayKey(), 1) ? 'Gestern'
-      : parseKey(k).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric' });
-    findsList.innerHTML = shownGroups.map((g) => {
-      const d = parseKey(g.m + '-01');
-      const title = d.toLocaleDateString('de-DE', { month: 'long' }) + (d.getFullYear() !== thisYear ? ' ' + d.getFullYear() : '');
-      const tiles = g.items.map((f) => {
-        const pic = f.kind === 'river'
-          ? '<path class="bank" d="M0 12Q10 6 20 12T40 12V21Q30 27 20 21T0 21Z"/><path class="water-fill" d="M0 13.6Q10 7.6 20 13.6T40 13.6V19.6Q30 25.6 20 19.6T0 19.6Z"/><path class="ripple" d="M8 15.4q3 -1.4 6 0M24 17.6q3 -1.4 6 0"/>'
-          : SPRITES[f.kind];
-        return `<li class="find-tile"><svg class="find-icon" viewBox="0 0 40 30" aria-hidden="true">${pic}</svg>` +
-          `<strong>${KIND_INFO[f.kind][1]}</strong><span>${dayText(f.key)}</span></li>`;
-      }).join('');
-      return `<li class="finds-group"><h4 class="finds-month">${title}</h4><ul class="finds-grid">${tiles}</ul></li>`;
-    }).join('');
-    const hiddenCount = groups.slice(2).reduce((n, g) => n + g.items.length, 0);
-    const more = $('findsMore');
-    more.hidden = groups.length <= 2;
-    more.textContent = findsAll ? 'Weniger anzeigen' : `Ältere Entdeckungen anzeigen (${hiddenCount})`;
-    more.setAttribute('aria-expanded', String(findsAll));
+      : parseKey(k).toLocaleDateString('de-DE', parseKey(k).getFullYear() === thisYear ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: '2-digit' });
+    const pic = (kind) => `<svg class="find-icon" viewBox="0 0 40 30" aria-hidden="true">${kind === 'river'
+      ? '<path class="bank" d="M0 12Q10 6 20 12T40 12V21Q30 27 20 21T0 21Z"/><path class="water-fill" d="M0 13.6Q10 7.6 20 13.6T40 13.6V19.6Q30 25.6 20 19.6T0 19.6Z"/><path class="water-sky" d="M0 17.4Q10 11.6 20 17.4T40 17.4V19.6Q30 25.6 20 19.6T0 19.6Z"/><path class="ripple" d="M8 15.4q3 -1.4 6 0M24 17.6q3 -1.4 6 0"/>'
+      : SPRITES[kind] || ''}</svg>`;
+    $('findsCount').textContent = `${got.length} von ${FIND_ORDER.length}`;
+    findsList.innerHTML = got.map((k) => {
+      const n = by[k].length;
+      const last = by[k][n - 1];
+      return `<li><button type="button" class="find-tile" data-kind="${k}" data-key="${last}" aria-label="${KIND_INFO[k][1]}, ${n} Mal entdeckt, zuletzt ${dayText(last).replace(/\.$/, '')}, im Wald zeigen">` +
+        `<span class="find-scene">${pic(k)}</span>${n > 1 ? `<span class="find-n">${n}×</span>` : ''}<strong>${KIND_INFO[k][1]}</strong><span class="find-when">${dayText(last)}</span></button></li>`;
+    }).join('') + missing.map((k) => `<li><div class="find-tile unknown"><span class="find-scene">${pic(k)}</span><strong>Noch versteckt</strong><span class="find-when">${FIND_WHERE[k] || 'Irgendwo im Wald'}</span></div></li>`).join('');
   }
-  $('findsMore').addEventListener('click', () => { findsAll = !findsAll; renderFinds(lastFinds); });
+  findsList.addEventListener('click', (e) => {
+    const tile = e.target.closest('button.find-tile');
+    if (!tile) return;
+    const { kind, key } = tile.dataset;
+    const id = kind === 'river' ? 'r|' + key : kind === 'family' ? 'f|' + key : COMPANIONS.includes(kind) ? 't|' + key : `a|${key}|${kind}`;
+    const m = forestMarks.find((x) => x.id === id);
+    if (m) pointTo(m, [Object.assign({}, m, { label: KIND_INFO[kind][1] })], 'Hier entdeckt');
+  });
 
   // A wooden signpost at the start of each month; the year is added for January
   // and for months of an earlier year.
@@ -9674,7 +10300,6 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     const sun = p ? [p[0], 30 + (p[1] - 12) / 30 * 84] : null;
     // Layer 1, furthest away: the sky, northern lights, birds, the far range and clouds.
     let sky = skyMarkup(tod, sun, 146, 104, [334, 30], [286, 150, 112]);
-    if (season === 'winter' && tod === 'night' && clear) sky += auroraMarkup();
     if (clear && tod !== 'night') sky += flockMarkup(season);
     let far = `<g transform="translate(0 ${VISTA_SKY})">`;
     far += `<defs>` + ['far-range', 'near-range'].map((c) =>
@@ -9739,26 +10364,120 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     const meadow = `<g transform="translate(0 ${VISTA_SKY})"><g class="land vista">` +
       `<path class="vista-meadow" d="${vBand(vMeadow, 640)}"/>` +
       `<g class="kg"><path class="tuft" d="${tufts}"/>${blooms}</g></g></g>` + airMarkup('aussicht', 140, 196, 4);
-    return { layers: [[sky + far, 0.55], [near, 0.4], [hills, 0.2]], meadow };
+    // On an aurora night the sky and the far peaks are two pictures, so the curtains can hang between them.
+    return { layers: auroraNow() ? [[sky, 0.55], [far, 0.55], [near, 0.4], [hills, 0.2]] : [[sky + far, 0.55], [near, 0.4], [hills, 0.2]], meadow };
   }
-  // Northern lights on a clear winter night: soft green curtains that ripple slowly.
-  function auroraMarkup() {
-    const rnd = mulberry32(hashStr('aurora'));
-    let out = '';
-    for (let b = 0; b < 3; b++) {
-      const y = 22 + b * 12 + rnd() * 6;
-      const h = 34 + rnd() * 18;
-      let top = `M-20 ${r1(y)}`;
-      let bot = '';
-      for (let x = -20; x <= 420; x += 20) {
-        const yy = y + Math.sin(x / 47 + b * 1.7) * 9 + Math.sin(x / 19 + b) * 3;
-        top += `L${x} ${r1(yy)}`;
-        bot = `L${x} ${r1(yy + h * (0.7 + 0.3 * Math.sin(x / 31 + b)))}` + bot;
+  // ---------- northern lights ----------
+  // On a few clear winter nights curtains of green light hang over the forest. Which
+  // nights they are depends on the date alone; a night counts for the evening it began on.
+  function isAuroraKey(key) {
+    const clear = (k) => hashStr(k + '#weather') % 100 >= 30;
+    return /-(12|01|02)-/.test(key) && !/-12-31$/.test(key) && clear(key) && clear(dayBefore(key, -1)) && hashStr(key + '#polar154') % 100 < 18;
+  }
+  function auroraNow() {
+    if (timeOfDay() !== 'night') return '';
+    const d = new Date();
+    const key = d.getHours() < 12 ? dayBefore(dayKey(d), 1) : dayKey(d);
+    return isAuroraKey(key) ? key : '';
+  }
+  // The curtains are painted once a night, light added to light: a folded ribbon is
+  // followed from end to end, and at every step a ray rises from it, bright green at its
+  // foot, violet where it fades out high up. Where the ribbon folds, the rays lie over
+  // each other and glow stronger, as they do in the sky.
+  const auroraPics = new Map();
+  function auroraPic(key, no) {
+    const id = key + '#' + no;
+    if (auroraPics.has(id)) return auroraPics.get(id);
+    const W = 440;
+    const H = 240;
+    const rnd = mulberry32(hashStr(id + '#vorhang'));
+    const noise = () => {
+      const a = Array.from({ length: 256 }, rnd);
+      return (x) => { const k = Math.floor(x); const f = x - k; const u = f * f * (3 - 2 * f); return a[k & 255] * (1 - u) + a[(k + 1) & 255] * u; };
+    };
+    const green = new Float32Array(W * H);
+    const violet = new Float32Array(W * H);
+    const rose = new Float32Array(W * H);
+    const curtains = no === 0
+      ? [{ y: 0.78, amp: 22, fold: 40, h: 176, k: 1, slope: -30 }]
+      : [{ y: 0.52, amp: 16, fold: 30, h: 118, k: 0.6, slope: 34 }, { y: 0.85, amp: 9, fold: 26, h: 104, k: 0.55, slope: -10 }];
+    for (const c of curtains) {
+      const rays = noise();
+      const fine = noise();
+      const patch = noise();
+      const tall = noise();
+      const [p1, p2, p3, p4] = [rnd() * 6, rnd() * 6, rnd() * 6, rnd() * 6];
+      const N = 2200;
+      for (let i = 0; i < N; i++) {
+        const t = i / N;
+        const x = -30 + t * (W + 60) + Math.sin(t * 7.5 + p1) * c.fold + Math.sin(t * 19 + p2) * c.fold * 0.42;
+        const y = c.y * H + (t - 0.5) * c.slope + Math.sin(t * 6 + p3) * c.amp + Math.sin(t * 16 + p4) * c.amp * 0.36;
+        const x0 = Math.floor(x);
+        if (x0 < 0 || x0 >= W - 1) continue;
+        const fx = x - x0;
+        const ends = Math.min(1, Math.min(t, 1 - t) * 7);
+        const I = c.k * ends * (0.3 + 0.7 * patch(t * 6)) * (0.42 + 0.58 * rays(t * 74)) * (0.66 + 0.34 * fine(t * 230)) * 0.27;
+        const h = c.h * (0.5 + 0.5 * tall(t * 21)) * (0.8 + 0.2 * rays(t * 74));
+        for (let yy = Math.min(H - 1, Math.ceil(y + 5)); yy > y - h && yy >= 0; yy--) {
+          const v = (y - yy) / h;
+          const up = v < 0 ? Math.exp((v * h) / 1.7) : Math.exp(-v * 2.5) * (1 - v);
+          const hue = Math.max(0, Math.min(1, (v - 0.2) / 0.42));
+          const at = yy * W + x0;
+          const g = I * up * (1 - hue * 0.86);
+          const m = I * up * hue * 1.9;
+          const r = v < 0.07 ? I * up * 0.3 : 0;
+          green[at] += g * (1 - fx); green[at + 1] += g * fx;
+          violet[at] += m * (1 - fx); violet[at + 1] += m * fx;
+          rose[at] += r * (1 - fx); rose[at + 1] += r * fx;
+        }
       }
-      out += `<path class="aurora a${b}" style="animation-delay:-${r1(b * 3.3)}s" d="${top}${bot.replace(/^L/, 'L')}Z"/>`;
     }
-    return `<g class="auroras">${out}</g>`;
+    const cv = document.createElement('canvas');
+    cv.width = W;
+    cv.height = H;
+    const ctx = cv.getContext('2d');
+    if (!ctx) return null;
+    const img = ctx.createImageData(W, H);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      // A little softness sideways, so the rays melt into each other.
+      const at = y * W + x;
+      const l = at - (x > 0 ? 1 : 0);
+      const q = at + (x < W - 1 ? 1 : 0);
+      const g = green[at] * 0.5 + (green[l] + green[q]) * 0.25;
+      const m = violet[at] * 0.5 + (violet[l] + violet[q]) * 0.25;
+      const r = rose[at] * 0.5 + (rose[l] + rose[q]) * 0.25;
+      const sum = g + m + r;
+      if (sum < 0.002) continue;
+      const o = at * 4;
+      const hot = Math.min(1, g * 0.4); // the brightest folds turn nearly white
+      img.data[o] = Math.min(255, (g * (72 + hot * 110) + m * 146 + r * 255) / sum);
+      img.data[o + 1] = Math.min(255, (g * 246 + m * 96 + r * 132) / sum);
+      img.data[o + 2] = Math.min(255, (g * (158 + hot * 60) + m * 232 + r * 176) / sum);
+      img.data[o + 3] = Math.round(255 * (1 - Math.exp(-sum * 1.2)));
+    }
+    ctx.putImageData(img, 0, 0);
+    if (auroraPics.size > 5) auroraPics.clear();
+    auroraPics.set(id, cv);
+    return cv;
   }
+  // Two layers of curtains in `host`; they drift slowly against each other.
+  function hangAurora(host, key = auroraNow()) {
+    if (!host || (host.dataset.key || '') === key) return;
+    host.dataset.key = key;
+    host.textContent = '';
+    if (!key) return;
+    for (const no of [1, 0]) {
+      const pic = auroraPic(key, no);
+      if (!pic) return;
+      const cv = document.createElement('canvas');
+      cv.width = pic.width;
+      cv.height = pic.height;
+      cv.className = 'au-' + no;
+      cv.getContext('2d').drawImage(pic, 0, 0);
+      host.appendChild(cv);
+    }
+  }
+
   // A flock of birds crossing the sky now and then; in autumn, geese in a V heading south.
   function flockMarkup(season) {
     let d = '';
@@ -10469,9 +11188,10 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     app.dataset.light = lightDir() < 0 ? 'l' : 'r';
     app.dataset.weather = weatherNow();
     app.dataset.special = specialNow();
+    app.toggleAttribute('data-aurora', !!auroraNow());
     updateLightTrees();
     dateEl.textContent = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) +
-      (isAnniversary() ? ' · Euer Jahrestag' : '');
+      (isAnniversary() ? ' · Euer Jahrestag' : '') + (auroraNow() ? ' · Polarlicht' : '');
     // On your anniversary a heart tree stands in the clearing too. (An svg has no
     // .hidden of its own, so the attribute is set directly.)
     const heartHero = $('heartHero');
@@ -10512,7 +11232,8 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
       touch();
       lastMinute = -1;
     }
-    const m = dayKey() + '|' + hk + '|' + Math.floor(tsec / 60);
+    // The hour is in it too, so the sky changes even when the app just lies open.
+    const m = dayKey() + '|' + hk + '|' + Math.floor(tsec / 60) + '|' + timeOfDay();
     if (m !== lastMinute) {
       lastMinute = m;
       // A sign of life about once a minute while the timer runs, so after a sudden end
@@ -10560,8 +11281,8 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     const before = Math.max(0, total - sec);
     const lvlBefore = levelFor(before);
     const lvlAfter = levelFor(total);
-    sheetLevel.textContent = lvlAfter > lvlBefore
-      ? `Vom ${LEVEL_TO[lvlBefore]} zum ${LEVEL_TO[lvlAfter]} gewachsen · Level ${lvlAfter} von ${MAX_LEVEL}`
+    sheetLevel.innerHTML = lvlAfter > lvlBefore
+      ? `<strong>Vom ${LEVEL_TO[lvlBefore]} zum ${LEVEL_TO[lvlAfter]} gewachsen</strong><span>Level ${lvlAfter} von ${MAX_LEVEL}</span>`
       : levelText(total);
     // The harvest tag: the day's time and the kind of tree it grew.
     sheetDay.textContent = `${isToday ? 'Heute' : dateLabel(key)} ${fmtShort(total)} · ${SPECIES_NAME[speciesFor(key)] || 'Baum'}`;
@@ -10569,7 +11290,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     const after = markupFor(total, key);
     const was = markupFor(before, key);
     sheetTree.innerHTML = `<g class="sheet-after">${after}</g><g class="sheet-before">${was}</g>`;
-    fitTree(sheetTree, 140);
+    fitTree(sheetTree, 60);
     growOnSheet(after, was);
     const studyDays = Object.keys(state.days).filter((k) => storedSec(k) > 0).sort();
     const found = discoveriesFor(key, studyDays.indexOf(key));
@@ -10582,11 +11303,24 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     }
     sheetGold.hidden = !newGold;
     sheet.hidden = false;
+    finishScene();
     setBackdrop(sheet, true);
-    sheetClose.focus();
+    sheetClose.focus({ preventScroll: true });
   }
 
   // Cross-fade from the tree before the session to the tree after it, while it grows.
+  // The tree stands in the same clearing as on the first page, under the sky of this hour.
+  function finishScene() {
+    const box = $('finishScene');
+    box.dataset.tod = timeOfDay();
+    const w = box.clientWidth || 360;
+    const px = w / 400;
+    const units = Math.round((box.clientHeight || 290) / px);
+    $('finishSky').setAttribute('viewBox', `0 0 400 ${units}`);
+    $('finishSky').innerHTML = heroSkyMarkup(units, px, 14);
+    hangAurora($('finishAurora'));
+    $('finishLand').innerHTML = landMarkup();
+  }
   function growOnSheet(after, was) {
     const a = sheetTree.querySelector('.sheet-after');
     const b = sheetTree.querySelector('.sheet-before');
@@ -11009,11 +11743,10 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
   // the bar really ends up and how far down the screen really goes (the visible area, and
   // in a home-screen app never more than the screen itself), and lifts the bar by the
   // difference. The lowest bottom seen counts, so a view squeezed for a moment by the
-  // keyboard cannot push the bar up. The numbers are shown in the settings, for checking.
+  // keyboard cannot push the bar up.
   const tabbarEl = document.querySelector('.tabbar');
   let visBottom = 0;
   let visW = 0;
-  let lvhInfo = '';
   function fitLvh() {
     if (!document.documentElement.classList.contains('standalone') || !tabbarEl) return;
     try { if (!CSS.supports('height', '100lvh')) return; } catch (e) { return; }
@@ -11032,11 +11765,6 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     const barBottom = rect.bottom + was; // where it sits without the lift
     const lift = Math.max(0, Math.min(140, Math.round(barBottom - (visBottom - gap))));
     root.style.setProperty('--lvh-over', lift + 'px');
-    const cs = getComputedStyle(root);
-    const safe = (v) => Math.round(parseFloat(cs.getPropertyValue(v)) || 0);
-    lvhInfo = `Anzeige ${Math.round(window.innerWidth)}×${Math.round(window.innerHeight)} · Fenster ${root.clientHeight} · sichtbar ${vv ? Math.round(vv.height) + '+' + Math.round(vv.offsetTop) : '–'} · Bildschirm ${screen.width}×${screen.height} · Rand ${safe('--safe-top')}/${safe('--safe-bottom')} · Leiste ${Math.round(barBottom)} · angehoben ${lift}`;
-    const el = document.getElementById('lvhInfo');
-    if (el) el.textContent = lvhInfo;
   }
   fitLvh();
   requestAnimationFrame(() => fitLvh());
@@ -11218,7 +11946,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
   let toTodayFrame = 0;
   function updateToToday() {
     toTodayFrame = 0;
-    const last = fieldSvg.lastElementChild;
+    const last = fieldSvg.querySelector(':scope > svg:last-of-type');
     const show = !views.forest.hidden && !!last && last.getBoundingClientRect().bottom > window.innerHeight + 60;
     if (show) $('toTodayLabel').textContent = liveSec(dayKey()) > 0 ? 'Zum heutigen Baum' : 'Zu den neuesten Bäumen';
     if (toToday.hidden === show) toToday.hidden = !show;
@@ -11239,7 +11967,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
   });
 
   function scrollToNewest() {
-    const last = fieldSvg.lastElementChild;
+    const last = fieldSvg.querySelector(':scope > svg:last-of-type');
     if (!last) return;
     const r = last.getBoundingClientRect();
     if (r.bottom <= window.innerHeight - 90) return; // already in view
@@ -11858,7 +12586,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     const key = ym + ':' + days.length + ':' + days.reduce((n, k) => n + storedSec(k), 0);
     if (card.dataset.k !== key) {
       card.dataset.k = key;
-      $('recapCardArt').innerHTML = recapForest(days, { base: 196, scale: 0.9 });
+      $('recapCardArt').innerHTML = recapForest(days, { base: 186, scale: 0.76 });
     }
   }
   // Shown by itself once, on the first visit of a new month.
