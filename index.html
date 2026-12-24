@@ -866,15 +866,18 @@ button, .tab, .gear { -webkit-tap-highlight-color: transparent; touch-action: ma
 .to-today[hidden] { display: none; }
 /* iOS home-screen apps: since iOS 26 Safari can shrink the area that fixed things hang
    from (after the keyboard was up, or after a while in the background), so a bar pinned
-   to the bottom floats up into the middle of the screen while scrolling. As a home-screen
-   app has no browser bars, the bottom of the screen is always 100lvh down from the top:
-   hang the bottom things from there instead. */
-/* Some home-screen apps count the status bar into 100lvh, so it reaches below the
-   screen; --lvh-over (measured at start) lifts everything hung from there back up. */
-@supports (height: 100lvh) {
-  html.standalone .tabbar { bottom: auto; top: 100lvh; transform: translateY(calc(-100% - var(--lvh-over, 0px))); }
-  html.standalone .to-today { bottom: auto; top: calc(100lvh - 140px - env(safe-area-inset-bottom, 0px) - var(--lvh-over, 0px)); }
-  html.standalone .sheet { bottom: auto; height: calc(100lvh - var(--lvh-over, 0px)); box-sizing: border-box; }
+   to the bottom floats up into the middle of the screen while scrolling. So the bottom
+   things hang from the top instead, --view-h down. iOS starts the page below the status
+   bar, but counts that strip in some sizes and not in others: 100lvh always has it in,
+   100svh only when the safe area has it too. So 100svh without the safe area at the top
+   is the part one can see, either way. Nothing is measured, so nothing can go wrong while
+   the app starts. */
+html { --view-h: 100vh; }
+@supports (height: 100svh) {
+  html.standalone { --view-h: calc(100svh - env(safe-area-inset-top, 0px)); }
+  html.standalone .tabbar { bottom: auto; top: var(--view-h); transform: translateY(-100%); }
+  html.standalone .to-today { bottom: auto; top: calc(var(--view-h) - 140px - env(safe-area-inset-bottom, 0px)); }
+  html.standalone .sheet { bottom: auto; height: var(--view-h); box-sizing: border-box; }
 }
 .to-today svg { width: 16px; height: 16px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .to-today:active { transform: translateX(-50%) scale(0.97); }
@@ -3073,7 +3076,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
   box-shadow: inset 0 1px 0 var(--glass-line), 0 10px 30px -12px rgb(0 0 0 / 0.35); }
 .tab { border-radius: 24px; padding: 7px 4px 6px; transition: background-color 200ms ease; }
 .tab[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 13%, transparent); }
-@supports (height: 100lvh) { html.standalone .tabbar { transform: translateY(calc(-100% - var(--tab-gap) - var(--lvh-over, 0px))); } }
+@supports (height: 100svh) { html.standalone .tabbar { transform: translateY(calc(-100% - var(--tab-gap))); } }
 .to-today { border: 0; background: color-mix(in srgb, var(--ui-tint) 10%, var(--glass)); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
   box-shadow: inset 0 1px 0 var(--glass-line), 0 8px 24px -10px rgb(0 0 0 / 0.35); }
 
@@ -11738,48 +11741,11 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     scrollToNewest();
   });
 
-  // The home-screen app hangs its tab bar from 100lvh. On some iPhones that lies below
-  // the visible screen, which cut the bar off at the bottom. So the app looks at where
-  // the bar really ends up and how far down the screen really goes (the visible area, and
-  // in a home-screen app never more than the screen itself), and lifts the bar by the
-  // difference. The lowest bottom seen counts, so a view squeezed for a moment by the
-  // keyboard cannot push the bar up.
-  const tabbarEl = document.querySelector('.tabbar');
-  let visBottom = 0;
-  let visW = 0;
-  function fitLvh() {
-    if (!document.documentElement.classList.contains('standalone') || !tabbarEl) return;
-    try { if (!CSS.supports('height', '100lvh')) return; } catch (e) { return; }
-    const root = document.documentElement;
-    const was = parseFloat(getComputedStyle(root).getPropertyValue('--lvh-over')) || 0;
-    const vv = window.visualViewport;
-    const portrait = window.innerHeight >= window.innerWidth;
-    const screenH = portrait ? Math.max(screen.height, screen.width) : Math.min(screen.height, screen.width);
-    let bottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
-    if (screenH) bottom = Math.min(bottom, screenH);
-    if (window.innerWidth !== visW) { visW = window.innerWidth; visBottom = 0; }
-    visBottom = Math.max(visBottom, bottom);
-    const gap = parseFloat(getComputedStyle(tabbarEl).getPropertyValue('--tab-gap')) || 12;
-    const rect = tabbarEl.getBoundingClientRect();
-    if (!rect.height) return; // bar not laid out yet: keep the last lift
-    const barBottom = rect.bottom + was; // where it sits without the lift
-    const lift = Math.max(0, Math.min(140, Math.round(barBottom - (visBottom - gap))));
-    root.style.setProperty('--lvh-over', lift + 'px');
-  }
-  fitLvh();
-  requestAnimationFrame(() => fitLvh());
-  setTimeout(fitLvh, 600);
-  window.addEventListener('pageshow', fitLvh);
-  if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { clearTimeout(fitLvh.t); fitLvh.t = setTimeout(fitLvh, 200); });
-  window.addEventListener('orientationchange', () => setTimeout(fitLvh, 300));
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(fitLvh, 200); });
-
   // A turned phone or a resized window gives the clearing a new shape.
   let resizeTimer = 0;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
-      fitLvh();
       if (!views.timer.hidden) renderHero();
       if (!views.weeks.hidden) renderCurve();
       syncForestHead();
