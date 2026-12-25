@@ -6741,7 +6741,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
   // distance. Trees keep their trunks off it; signposts stand beside it.
   const PATH_W = 17;
   // The path's course on flat ground, before it bends to meet the bridges.
-  function pathBase(y) {
+  function pathWay(y) {
     return 200 + 54 * Math.sin(y / 240 + 0.7) + 19 * Math.sin(y / 87 + 2.1) + 6 * Math.sin(y / 37 + 0.4);
   }
   // Near the top it runs off into the distance: towards the horizon its bends get
@@ -6751,6 +6751,21 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
   const pathU = (y) => Math.max(0.02, (y - PATH_HORIZON) / (PATH_FAR - PATH_HORIZON));
   // Each river's bridge bends the path a little, so it runs straight onto the bridge.
   let pathBends = [];
+  // Where a meadow was put in: the path runs on through it and then goes its old way.
+  let pathGaps = [];
+  function pathBase(y) {
+    let back = 0;
+    for (const g of pathGaps) {
+      if (y >= g.y + g.h) { back += g.h; continue; }
+      if (y > g.y) {
+        const y0 = g.y - back;
+        const t = (y - g.y) / g.h;
+        return pathWay(y0) + (pathWay(y0 + 2) - pathWay(y0 - 2)) / 4 * g.h * t * (1 - t) * (1 - 2 * t);
+      }
+      break;
+    }
+    return pathWay(y - back);
+  }
   function pathX(y) {
     if (y < PATH_FAR) {
       const u = pathU(y);
@@ -10139,6 +10154,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     const riverOtters = {};
     const riverBands = [];
     pathBends = [];
+    pathGaps = [];
     // The path comes into the forest over the crest of the meadow below the hills.
     const crestY = vMeadow(pathX(190)) + VISTA_SKY + 1.5;
     forestCrestY = crestY;
@@ -10246,8 +10262,14 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
         for (let k = 0; k < 24 && got < want; k++) {
           const fx = 10 + rs() * 380;
           const fy = top + 8 + rs() * (bottom - top - 8);
-          if (g.items.some((m) => Math.abs(m.x - fx) < m.hw * 0.7 + 10 && fy < m.y + 8 && fy > m.y - Math.min(m.h, 40))) continue;
+          if (g.items.some((m) => {
+            if (['tree', 'golden', 'heart', 'milestone'].includes(m.it.type)) return Math.abs(m.x - fx) < m.hw * 0.7 + 10 && fy < m.y + 8 && fy > m.y - Math.min(m.h, 40);
+            const [rl, rr, ru, rd] = reachOf(m);
+            return fx > m.x - rl - 23 && fx < m.x + rr + 23 && fy > m.y - ru - 3 && fy < m.y + rd + 29;
+          })) continue;
           if (Math.abs(fx - pathX(fy)) < PATH_W / 2 + 14) continue;
+          // Nor behind the roofs of the huts and mills along the river.
+          if ((fx < 128 || fx > 272) && ((last && fy > bottom - 58) || (!strip && g.afterRiver && fy < top + 30))) continue;
           body += floorThing(rs(), fx, fy, 0.8 + rs() * 0.4, rs);
           got++;
         }
@@ -10332,6 +10354,22 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     for (const kind of decoKinds()) items.push({ type: 'deco', key: dayKey() + '#' + kind, kind });
     // Rivers wait until their glade has a few trees, so two never run side by side.
     const waiting = [];
+    const housed = new Set();
+    const meadows = state.shop.buys.length ? meadowPlan(items) : new Map();
+    const meadow = (key) => {
+      const list = meadows.get(key) || [];
+      while (list.length) {
+        const [, probe] = meadowRow([...list], y, false);
+        const rest = list.length > probe.length;
+        const [h, things] = meadowRow(list, y, !rest);
+        const g = { y0: y, cursor: y, items: things, trees: 0, no: gladeNo++, afterRiver: false, pathFrom: null };
+        pathGaps.push({ y, h });
+        placed.push(stripMaker(y, y + h, things, g, 0, true));
+        strips.push({ top: y, bottom: y + h, members: things, g, meadow: true });
+        for (const m of things) housed.add(m.it.key);
+        y += h;
+      }
+    };
     let lastWasRiver = false;
     for (const it of items) {
       if (it.type === 'river') { waiting.push(it.key); continue; }
@@ -10345,6 +10383,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
       }
       if (waiting.length && glade && glade.trees >= 3) {
         closeGlade();
+        meadow(waiting[0]);
         riverRow(waiting.shift());
         lastWasRiver = true;
       }
@@ -10352,7 +10391,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     closeGlade();
     if (waiting.length && !lastWasRiver && placed.length) riverRow(waiting[0]);
     // What was bought at the forest market finds its place between the trees.
-    spreadWares(strips, riverBands, crestY);
+    spreadWares(strips, riverBands, crestY, housed);
     // Mathilda and Philipp walk up the path towards the mountains: from the bottom of the
     // forest at the last Mammutbaum to the meadow below the hills at the next one.
     if (strips.length) {
@@ -13562,20 +13601,93 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
   // How large each thing is there, next to the trees.
   const WARE_K = { sonne: 0.7, klee: 0.6, mohn: 0.66, lilie: 0.68, tulpen: 0.66, puste: 0.66, eis: 0.66, herz: 0.6, mond: 0.66, pilze: 0.72, glas: 0.6, laternen: 0.68, falter: 0.84, kristalle: 0.6, fontaene: 0.8, wasserfall: 0.88, koi: 0.82,
     leuchtturm: 0.9, teehaus: 0.84, windmuehle: 0.86, karussell: 0.92, schiff: 0.84, kino: 0.9, riesenrad: 0.94, einhorn: 0.86, rakete: 0.84, drache: 0.88, schloss: 0.9, wal: 0.74, sternenbaum: 0.96 };
+  // What stands in water spreads a little towards the front as well.
+  const WARE_FRONT = { koi: 11, schiff: 9, leuchtturm: 8, drache: 7, wasserfall: 7, kristalle: 5 };
+  // How far things really reach on the screen from the point they stand on: left, right, up
+  // and towards the front. (The layout of the trees counts with smaller sizes.)
+  const LANDMARK_REACH = { baumhaus: [68, 61, 139], bienen: [35, 34, 29], brunnen: [18, 18, 47], feenring: [28, 29, 22], garten: [35, 37, 31], haengematte: [46, 47, 63], hexenhaus: [31, 30, 43], hochsitz: [14, 13, 64], hoehle: [50, 50, 57], holz: [25, 39, 28], kapelle: [19, 19, 65], pavillon: [32, 32, 58], quelle: [31, 28, 34],
+    rast: [58, 48, 43], ruine: [48, 30, 64], schatz: [17, 19, 25], schaukel: [60, 54, 132], steinkreis: [36, 34, 32], sternwarte: [19, 19, 46], teich: [73, 62, 29, 7], turm: [20, 20, 131], vogelhaus: [11, 11, 44], wagen: [27, 32, 42], zelt: [33, 39, 31] };
+  function reachOf(m) {
+    const it = m.it, hw = m.hw || 10, h = m.h || 20;
+    if (it.type === 'tree') { const w = hw * (speciesFor(it.key) === 'weide' ? 1.75 : 1.28); return [w, w, Math.min(108, h + 27), 1]; }
+    if (it.type === 'ware') return [hw, hw, h, (WARE_FRONT[it.w.id] || 3) * it.k];
+    if (it.type === 'landmark') { const r = LANDMARK_REACH[it.kind] || [hw * 1.2, hw * 1.2, h * 1.1]; return [r[0], r[1], r[2], r[3] || 3]; }
+    if (it.type === 'milestone') return [56, 74, 226, 8];
+    if (it.type === 'golden') return [60, 60, 136, 2];
+    if (it.type === 'month') return [42, 42, 40, 2];
+    if (it.type === 'animal') return BIG_ANIMAL[it.kind] ? [hw * 1.3, hw * 1.3, h, 3] : [18, 20, 26, 2];
+    return [hw * 1.15, hw * 1.15, h * 1.05, 3];
+  }
   const wareId = (b) => `k|${b[0]}|${b[3]}`;
   // Each thing gets a place at random when it is bought, drawn from its own moment of
-  // purchase: beside one of the trees that stood there that day. The forest itself does
-  // not move for it. It is the first place drawn that is free, off the path, out of the
-  // rivers and not hidden, so it stays the same on every visit, whatever grows later.
+  // purchase: beside one of the trees that stood there that day. It is the first place
+  // drawn that is free, off the path, out of the rivers and touching nothing, so it stays
+  // the same on every visit, whatever grows later. (The large things have their meadows.)
+  // The large things would never find a gap between the trees. Each gets a small meadow of
+  // its own on the bank of a river, drawn at random among those that ran through the forest
+  // on the day it was bought; the forest grows longer there, and no tree moves.
+  const roomy = (w) => w.shelf === 'build' || w.shelf === 'dream';
+  function meadowPlan(items) {
+    // The rivers that will be laid, each with the last day before it (see the layout below).
+    const laid = [], waiting = [];
+    let trees = 0, day = '';
+    for (const it of items) {
+      if (it.type === 'river') { waiting.push(it.key); continue; }
+      if (it.type === 'tree') day = it.key;
+      if (['tree', 'golden', 'milestone'].includes(it.type)) trees++;
+      if (waiting.length && trees >= 3) { laid.push([waiting.shift(), day]); trees = 0; }
+    }
+    const plan = new Map(), seen = {};
+    for (const b of state.shop.buys) {
+      const w = WARE[b[0]];
+      if (!w || !roomy(w) || seen[w.id]) continue;
+      seen[w.id] = true;
+      const there = laid.filter((q) => q[1] < b[1]);
+      if (!there.length) continue;
+      const rnd = mulberry32(hashStr(b[0] + '#wiese' + b[3]));
+      // Not everything at one river: a crowded bank is drawn again a few times.
+      let key = '';
+      for (let i = 0; i < 8; i++) { key = there[Math.floor(rnd() * there.length)][0]; if ((plan.get(key) || []).length < (i < 5 ? 1 : 2)) break; }
+      if (!plan.has(key)) plan.set(key, []);
+      plan.get(key).push({ b, w, left: rnd() < 0.5, at: rnd() });
+    }
+    return plan;
+  }
+  // One row of a meadow: a thing on one side of the path, perhaps a second on the other.
+  // Gives back [height, items].
+  function meadowRow(list, y, atRiver) {
+    const out = [];
+    let high = 0;
+    let lo = 400, hi = 0;
+    for (let q = y; q < y + 170; q += 10) { const x = pathX(q); lo = Math.min(lo, x); hi = Math.max(hi, x); }
+    const sides = { true: [7, lo - PATH_W / 2 - 11], false: [hi + PATH_W / 2 + 11, 393] };
+    while (list.length && out.length < 2) {
+      const { b, w, left, at } = list[0];
+      const full = w.w * WARE_K[w.id], room = (s) => (sides[s] ? sides[s][1] - sides[s][0] : 0);
+      const side = room(left) >= full ? left : room(!left) >= full ? !left : room(left) > room(!left) ? left : !left;
+      if (out.length && room(side) < full) break;
+      const k = WARE_K[w.id] * Math.min(1, Math.max(0.6, room(side) / full)), hw = w.w * k / 2, h = w.h * k, [x0, x1] = sides[side];
+      out.push({ it: { type: 'ware', key: wareId(b), w, k, day: b[1] }, x: x0 + hw + at * Math.max(0, x1 - x0 - hw * 2), y: 0, hw, h, area: hw * 2 * h });
+      high = Math.max(high, h);
+      sides[side] = null;
+      list.shift();
+    }
+    const base = y + 12 + high;
+    out.forEach((m, i) => { m.y = base - (i ? 5 : 0); });
+    return [12 + high + (atRiver ? 50 : 20), out];
+  }
   let spreadKey = '';
   let spreadAt = [];
-  function spreadWares(strips, rivers, crestY) {
-    const buys = state.shop.buys.filter((b) => WARE[b[0]]);
+  function spreadWares(strips, rivers, crestY, housed) {
+    const buys = state.shop.buys.filter((b) => WARE[b[0]] && !housed.has(wareId(b)));
     if (!buys.length || !strips.length) return;
     const stand = (i, m) => { strips[i].members.push(m); strips[i].g.items.push(m); };
     // Nothing moved since the last time: every place is known already.
     const key = buys.map((b) => b[0] + b[3]).join() + '|' + strips.map((q) => q.members.map((m) => Math.round(m.x) + ':' + Math.round(m.y)).join()).join('|');
-    if (key === spreadKey) { for (const [i, m] of spreadAt) stand(i, { ...m }); return; }
+    if (key === spreadKey) {
+      for (const [i, m] of spreadAt) stand(i, { ...m });
+      return;
+    }
     const found = [];
     const cells = new Map();
     const cell = (y) => Math.floor(y / 120);
@@ -13595,26 +13707,32 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
       const then = trees.filter((m) => m.it.key <= b[1]);
       const pool = then.length > 9 ? then.slice(0, -4) : then.length ? then : trees;
       let best = null;
-      for (const shrink of [1, 0.86, 0.74]) {
-        const k = WARE_K[w.id] * shrink, hw = w.w * k / 2, h = w.h * k, edge = Math.min(190, hw + 3);
-        const big = hw * h > 1400, fine = big ? 0.17 : 0.1;
-        for (let i = 0; i < 260; i++) {
+      const front = WARE_FRONT[w.id] || 3;
+      for (const shrink of [1, 0.88, 0.76, 0.66]) {
+        const k = WARE_K[w.id] * shrink, hw = w.w * k / 2, h = w.h * k, f = front * k, edge = Math.min(190, hw + 5), fine = (1 - shrink) * 0.5 + 0.04;
+        for (let i = 0; i < 300; i++) {
           const y = pool[Math.floor(rnd() * pool.length)].y + (rnd() - 0.5) * 110, x = edge + rnd() * (400 - edge * 2);
           // The quick questions first: inside a glade, below the crest, not in a river …
           let lo = 0, hi = strips.length - 1; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (strips[mid].top + 4 <= y) lo = mid; else hi = mid - 1; }
-          const st = y >= strips[lo].top + 4 && y < strips[lo].bottom ? strips[lo] : null;
+          const st = y >= strips[lo].top + 4 && y < strips[lo].bottom && !strips[lo].meadow ? strips[lo] : null;
           let cost = (1 - shrink) * 0.5 + (st ? 0 : 9) + (y < crestY + 24 + h * 0.3 ? 9 : 0);
-          if (cost < 5) for (const [r0, r1b] of rivers) { if (y > r0 - 3 && y < r1b + 3) cost += 9; else if (y > r0 - 30 && y <= r0 - 3) cost += 0.25; else if (y >= r1b && y - h * 0.9 < r1b - 14) cost += 0.14 + 1.4 * (r1b - 14 - y + h * 0.9) / h; }
-          // … not on the path, and then whether it has room among its neighbours.
-          if (cost < 5 && Math.abs(x - pathX(y - 2)) < PATH_W / 2 + hw * 0.94 + 3) cost += 9;
-          if (cost < 5) for (let c = cell(y - 130); c <= cell(y + 250); c++) for (const o of cells.get(c) || []) {
-            const wood = ['tree', 'golden', 'milestone', 'heart'].includes(o.it.type), oh = (o.h || 24) * (o.it.type === 'tree' ? 1.32 : 1), ow = o.hw || 10;
-            const crown = box(x - hw, x + hw, y - h, y, o.x - ow, o.x + ow, o.y - oh, wood ? o.y - oh * 0.26 : o.y), trunk = wood ? box(x - hw, x + hw, y - h, y, o.x - ow * 0.24 - 2, o.x + ow * 0.24 + 2, o.y - oh * 0.26, o.y) : 0;
-            // The heart on the giant tree and its sign stay in view.
-            if (o.it.type === 'milestone' && box(x - hw, x + hw, y - h, y, o.x - 48, o.x + 48, o.y - 84, o.y + 8)) cost += 6;
-            const f = (crown + trunk) / Math.min(hw * 2 * h, ow * 2 * oh);
-            // It covers something small, or something stands before it.
-            if (f > 0) cost += f * (wood && o.it.type !== 'heart' ? (o.y > y ? 2.4 : big ? 0.9 : 1.6) : 5);
+          // Huts and mills stand along the far bank, on the outer thirds.
+          const side = x - hw < 122 || x + hw > 278;
+          if (cost < 5) for (const [r0, r1b] of rivers) { if (y + f > r0 - 4 && y < r1b + 3) cost += 9; else if (y <= r0 && y + f > r0 - (side ? 46 : 12)) cost += 0.3; else if (y >= r1b && y - h < r1b - 4) cost += 0.14 + 1.4 * (r1b - 4 - y + h) / h; }
+          // … not on the path, and then whether it has room of its own, with some air around it.
+          if (cost < 5 && Math.abs(x - pathX(y - 2)) < PATH_W / 2 + hw + 8) cost += 9;
+          if (cost < 5) for (let c = cell(y - 150); c <= cell(y + 260); c++) for (const o of cells.get(c) || []) {
+            const [ol, or, ou, od] = o.reach || (o.reach = reachOf(o)); const wood = ['tree', 'golden', 'heart'].includes(o.it.type);
+            const x0 = x - hw - 5, x1 = x + hw + 5, y0 = y - h - 3, y1 = y + f + 4;
+            let hit = 0;
+            if (wood) {
+              // A crown is round and leaves its corners free; below it only the trunk counts.
+              const fir = ou * (o.it.type === 'tree' && ['tanne', 'kiefer'].includes(speciesFor(o.it.key)) ? 0.12 : 0.28);
+              hit = box(x0, x1, y0, y1, o.x - ol * 0.94, o.x + or * 0.94, o.y - ou, o.y - fir) + box(x0, x1, y0, y1, o.x - 5, o.x + 5, o.y - fir, o.y + od);
+            } else hit = box(x0, x1, y0, y1, o.x - ol, o.x + or, o.y - ou, o.y + od);
+            // The worst is to stand before something small, or to be hidden by something.
+            if (hit > 0) cost += 0.12 + hit / Math.min((x1 - x0) * (y1 - y0), (ol + or) * (ou + od)) * (wood ? (o.y > y ? 2.4 : 1.4) : 5);
+            if (hit > 0 && o.it.type === 'milestone') cost += 4;
           }
           if (!best || cost < best.cost) best = { cost, x, y, k, hw, h, st };
           if (cost < fine) break;
