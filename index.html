@@ -2116,6 +2116,131 @@ button.find-tile:focus-visible { outline: 3px solid var(--sun); outline-offset: 
 .badger-leg { fill: none; stroke: #2c2926; stroke-width: 2.4; stroke-linecap: round; }
 .badger-face { fill: #f2efe8; }
 .fawn-spot { fill: none; stroke: var(--animal-light); stroke-width: 1.5; stroke-linecap: round; }
+/* The wild ones: otter, swans, boars, bear; raccoon, wolf and lynx by night. */
+.ot { fill: #7a573f; }
+.ot-hi { fill: #a07a5c; }
+.ot-shade { fill: #573b2a; }
+.ot-light { fill: #e2ccae; }
+.ot-toe { fill: none; stroke: #2f1f16; stroke-width: 0.35; stroke-linecap: round; }
+.ot-arm { fill: none; stroke: #654632; stroke-width: 2.1; stroke-linecap: round; }
+.ot-line { fill: none; stroke: #3a281d; stroke-width: 0.32; stroke-linecap: round; }
+.ot-shell { fill: #f3c9b0; }
+.ot-shell-line { fill: none; stroke: #c98d70; stroke-width: 0.35; }
+.ot-wake { fill: color-mix(in srgb, var(--water) 40%, #ffffff); opacity: 0.7; }
+.ot-track { fill: color-mix(in srgb, var(--ground) 82%, #5f7fa8); opacity: 0.75; }
+.sw { fill: #fbfcfe; }
+.sw-shade { fill: #bccada; }
+.sw-feather { fill: none; stroke: #c6d2df; stroke-width: 0.55; stroke-linecap: round; }
+.sw-neck-line { fill: none; stroke: #fbfcfe; stroke-width: 2.5; stroke-linecap: round; }
+.sw-neck-shade { fill: none; stroke: #b3c2d3; stroke-width: 3.1; stroke-linecap: round; }
+.sw-bill { fill: #ee8433; }
+.sw-heart { fill: #e4566b; opacity: 0; }
+.pig { fill: #b57f52; }
+.pig-dark { fill: #7d5435; }
+.pig-stripe { fill: none; stroke: #f4dcb4; stroke-width: 0.52; stroke-linecap: round; }
+.pig-foot { fill: none; stroke: #5b3c26; stroke-width: 0.8; stroke-linecap: round; }
+.pig-tail { fill: none; stroke: #7d5435; stroke-width: 0.4; stroke-linecap: round; }
+.boar { fill: #6b574b; }
+.boar-shade { fill: #493a31; }
+.boar-hi { fill: #8b7567; }
+.boar-ridge { fill: #3b2f28; }
+.boar-in { fill: #a5836f; }
+.boar-snout { fill: #a5836f; }
+.boar-tusk { fill: #f8f0dc; }
+.boar-leg { fill: none; stroke: #43352c; stroke-width: 2.3; stroke-linecap: round; }
+.boar-leg.back { stroke: #35291f; }
+.boar-tail { fill: none; stroke: #493a31; stroke-width: 0.9; stroke-linecap: round; }
+.bear { fill: #7b5239; }
+.bear-hi { fill: #9a6d4e; }
+.bear-shade { fill: #573726; }
+.bear-in { fill: #c39a7a; }
+.bear-light { fill: #d3ad88; }
+.bear-line { fill: none; stroke: #2e1c12; stroke-width: 0.45; stroke-linecap: round; }
+.bear-arm { fill: none; stroke: #6c4731; stroke-width: 3.7; stroke-linecap: round; }
+.zzz { fill: none; stroke: #ffffff; stroke-width: 0.75; stroke-linecap: round; stroke-linejoin: round; opacity: 0; paint-order: stroke; }
+.ra { fill: #8d9298; }
+.ra-light { fill: #eceef0; }
+.ra-dark { fill: #2e3136; }
+.ra-tail { fill: none; stroke: #8d9298; stroke-width: 5; stroke-linecap: round; }
+.ra-ring { fill: none; stroke: #2e3136; stroke-width: 5; stroke-dasharray: 2 2.7; stroke-dashoffset: -2; }
+.ra-foot { fill: none; stroke: #2e3136; stroke-width: 1.7; stroke-linecap: round; }
+.ra-arm { fill: none; stroke: #5d6268; stroke-width: 1.8; stroke-linecap: round; }
+.ra-apple { fill: #d2453c; }
+.ra-stalk { fill: none; stroke: #5a3a22; stroke-width: 0.5; }
+.leaf-g { fill: #6fa65b; }
+.ra-eye { fill: #fdf6df; }
+.wolf { fill: #838d98; }
+.wolf-hi { fill: #b4bdc6; }
+.wolf-shade { fill: #59626c; }
+.wolf-light { fill: #dfe4e8; }
+.wolf-line { fill: none; stroke: #22272d; stroke-width: 0.5; stroke-linecap: round; }
+.wolf-line.thin { stroke: #59626c; stroke-width: 0.45; }
+.wolf-mouth { fill: #5b2f35; }
+.wolf-leg { fill: none; stroke: #737d88; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wolf-leg.back { stroke: #4f5862; }
+.wolf-snow { fill: transparent; }
+.app[data-season="winter"] .wolf-snow { fill: var(--win-snow); }
+.howl-ring { fill: none; stroke: #eef3ff; stroke-width: 0.7; stroke-linecap: round; opacity: 0; }
+.ly { fill: #c99f6f; }
+.ly-shade { fill: #a87f54; }
+.ly-light { fill: #f5ead7; }
+.ly-dark { fill: #2f241b; }
+.ly-dark.thin { fill: none; stroke: #4a392b; stroke-width: 0.4; stroke-linecap: round; }
+.ly-spot { fill: none; stroke: #6d4d31; stroke-width: 1.1; stroke-linecap: round; }
+.ly-eye { fill: #f2b632; }
+.ly-nose { fill: #b5615a; }
+/* How they move. */
+.ot-bob, .sw-l { animation: wild-bob 4.2s ease-in-out infinite; }
+.sw-l.late { animation-delay: -1.6s; }
+@keyframes wild-bob { 0%, 100% { transform: translateY(0.35px) rotate(-0.6deg); } 50% { transform: translateY(-0.35px) rotate(0.6deg); } }
+.ot-bob, .sw-l { transform-box: fill-box; transform-origin: 50% 100%; }
+.ot-slide { animation: ot-slide 11s cubic-bezier(.3, .1, .3, 1) infinite; animation-delay: var(--d, 0s); transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes ot-slide { 0% { transform: translate(-13px, -3.6px) rotate(6deg); } 16% { transform: translate(12px, 0.4px) rotate(1deg); } 40% { transform: translate(13px, 0.4px); }
+  42% { transform: translate(13px, 0.4px) scaleX(-1); } 70% { transform: translate(-13px, -3.6px) scaleX(-1); } 88% { transform: translate(-13px, -3.6px) scaleX(-1); } 90%, 100% { transform: translate(-13px, -3.6px); } }
+.ot-spray { opacity: 0; animation: ot-spray 11s linear infinite; animation-delay: var(--d, 0s); }
+@keyframes ot-spray { 0%, 17%, 100% { opacity: 0; } 2%, 13% { opacity: 0.95; } }
+.sw-neck { animation: sw-neck 15s ease-in-out infinite; animation-delay: var(--d, 0s); transform-origin: 17.8px 22.2px; }
+@keyframes sw-neck { 0%, 30%, 88%, 100% { transform: rotate(-13deg); } 46%, 74% { transform: rotate(0deg); } }
+.sw-heart { animation: sw-heart 15s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes sw-heart { 0%, 46%, 78%, 100% { opacity: 0; transform: translateY(3px) scale(0.4); } 54% { opacity: 1; transform: translateY(0) scale(1); } 72% { opacity: 0; transform: translateY(-6px) scale(1.1); } }
+.love .sw-neck { animation: none; }
+.love .sw-heart { animation: sw-love 3.6s ease-out infinite; }
+.love .h2 { animation-delay: -1.2s; } .love .h3 { animation-delay: -2.4s; }
+@keyframes sw-love { 0% { opacity: 0; transform: translateY(3px) scale(0.4); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-11px) scale(1.1); } }
+.on-move .piglet { animation: scamper 0.42s ease-in-out infinite; }
+.piglet.p2 { animation-delay: -0.14s !important; } .piglet.p3 { animation-delay: -0.28s !important; }
+@keyframes scamper { 0%, 100% { transform: translateY(0) rotate(3deg); } 50% { transform: translateY(-1.5px) rotate(-5deg); } }
+.bear-sleep { animation: bear-breath 4.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes bear-breath { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.045); } }
+.zzz { animation: zzz 4.8s ease-out infinite; } .z2 { animation-delay: 1.6s; } .z3 { animation-delay: 3.2s; }
+@keyframes zzz { 0% { opacity: 0; transform: translate(0, 0) scale(0.55); } 18% { opacity: 1; } 100% { opacity: 0; transform: translate(9px, -19px) scale(1.7); } }
+.bear-paw { animation: bear-paw 7s ease-in-out infinite; transform-origin: 35px 20.4px; }
+@keyframes bear-paw { 0%, 72%, 100% { transform: none; } 78%, 88% { transform: rotate(-16deg); } 83%, 93% { transform: rotate(10deg); } }
+.wolf-head { animation: wolf-howl 9s ease-in-out infinite; transform-origin: 26px 14px; }
+@keyframes wolf-howl { 0%, 14% { transform: rotate(34deg); } 26%, 62% { transform: rotate(0deg); } 74%, 100% { transform: rotate(34deg); } }
+.howl-ring { animation: howl 9s ease-out infinite; }
+@keyframes howl { 0%, 27%, 64%, 100% { opacity: 0; } 32%, 56% { opacity: 0.9; } 44% { opacity: 0.35; } }
+.howl-ring.w2 { animation-delay: 0.25s; } .howl-ring.w3 { animation-delay: 0.5s; }
+.field-sections > svg:not(.live) :is(.ot-bob, .sw-l, .sw-neck, .sw-heart, .ot-slide, .ot-spray, .piglet, .bear-sleep, .zzz, .bear-paw, .wolf-head, .howl-ring, .ot-drift, .lx-body, .ly-eyes) { animation-play-state: paused; }
+/* The otter drifting down the river: x and y of nine places along it. */
+.ot-drift { animation: ot-drift 74s linear infinite; animation-delay: var(--d, 0s); }
+@keyframes ot-drift { 0% { transform: translate(var(--x0), var(--y0)); } 12.5% { transform: translate(var(--x1), var(--y1)); } 25% { transform: translate(var(--x2), var(--y2)); } 37.5% { transform: translate(var(--x3), var(--y3)); } 50% { transform: translate(var(--x4), var(--y4)); } 62.5% { transform: translate(var(--x5), var(--y5)); } 75% { transform: translate(var(--x6), var(--y6)); } 87.5% { transform: translate(var(--x7), var(--y7)); } 100% { transform: translate(var(--x8), var(--y8)); } }
+/* The lynx: first only two eyes in the dark, then slowly the whole animal. */
+.lx-body { opacity: 0; animation: lx-in 5s ease-out 7s forwards; }
+@keyframes lx-in { to { opacity: 1; } }
+:is(.picked, [data-counted]) .lx-body { opacity: 1; animation: none; }
+.night-eye { fill: #ffd34d; }
+.night-eye.small { fill: #fff2c9; }
+.night-eyes { animation: night-eyes 6.5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes night-eyes { 0%, 60%, 66%, 92%, 98%, 100% { transform: none; } 63%, 95% { transform: scaleY(0.06); } }
+.fl:not(.live) .night-eyes { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.ot-bob, .sw-l, .sw-neck, .ot-slide, .ot-spray, .piglet, .bear-sleep, .bear-paw, .wolf-head, .ot-drift, .night-eyes, .ly-eyes) { animation: none !important; }
+  .ot-drift { transform: translate(var(--x3), var(--y3)); }
+  .sw-heart, .howl-ring { animation: none; opacity: 0.9; }
+  .zzz { animation: none; opacity: 0.9; } .z1 { transform: translate(1px, -2px) scale(0.8); } .z2 { transform: translate(4px, -8px) scale(1.1); } .z3 { transform: translate(8px, -15px) scale(1.4); }
+  .lx-body { animation: none; opacity: 1; }
+}
 .beaver { fill: var(--beaver); }
 .beaver-hi { fill: color-mix(in srgb, var(--beaver) 76%, #f2d9bb); }
 .beaver-shade { fill: color-mix(in srgb, var(--beaver) 70%, #140a04); }
@@ -2428,6 +2553,21 @@ button.find-tile:focus-visible { outline: 3px solid var(--sun); outline-offset: 
 .finish .finish-level { margin-top: 12px; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 11%, transparent); }
 .finish-level strong { display: block; color: var(--ink); font-size: 15px; }
 .finish #sheetClose { width: calc(100% - 44px); }
+/* The note about finds and guests, shown once: a picture by day, a picture by night. */
+.note-card { padding: 20px; outline: none; }
+.note-card h2 { font-size: 25px; margin: 0 0 14px; }
+.note-part + .note-part { margin-top: 18px; }
+.note-part h3 { margin: 11px 0 0; font-size: 17px; font-weight: 700; }
+.note-part p { margin: 3px 0 0; font-size: 15px; line-height: 1.42; color: var(--muted); text-wrap: pretty; }
+.note-scene { position: relative; overflow: hidden; border-radius: 18px; background: linear-gradient(to bottom, var(--sky-a), var(--field-sky) 74%); }
+.note-scene svg { display: block; width: 100%; height: auto; }
+.note-far { fill: color-mix(in srgb, var(--ground) 52%, var(--field-sky)); }
+.note-fir { fill: color-mix(in srgb, var(--ground) 34%, #47695f); }
+.note-near { fill: var(--ground); }
+.note-scene[data-tod="night"] .note-fir { fill: color-mix(in srgb, var(--field-sky) 62%, #16233f); }
+.note-tint { fill: #16235c; opacity: 0.2; }
+.note-eye { fill: #ffd452; }
+.note-card #noteClose { width: 100%; margin-top: 20px; }
 
 /* Atmosphere: the sky follows the time of day */
 :is(.field, .stage, .scene)[data-tod="morning"] { --sky-a: #92b2dc; --sky-b: #dccfe2; --field-sky: #fbdcc2; }
@@ -3304,7 +3444,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     </div>
     <div id="rareBlock" hidden>
       <h3 class="finds-title">Seltene Sichtungen <span class="rare-count" id="rareCount"></span></h3>
-      <p class="rare-hint">Ganz selten zeigt sich vorne auf der Wiese etwas Besonderes. Tippe es an, dann kommt es ins Album.</p>
+      <p class="rare-hint">Ganz selten zeigt sich etwas Besonderes, manches nur nachts. Tippe es an, dann kommt es ins Album.</p>
       <ul class="finds-grid finds-album rare-grid" id="rareAlbum"></ul>
     </div>
     <p class="fine" id="syncNote" hidden></p>
@@ -3428,6 +3568,22 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
       <p class="find" id="sheetFind" hidden></p>
       <p class="gold-note" id="sheetGold" hidden>Goldener Baum! Du hast diese Woche 40 Stunden geschafft.</p>
       <button class="btn primary" id="sheetClose" type="button">Zum Wald</button>
+    </div>
+  </div>
+  <div class="sheet" id="note" hidden role="dialog" aria-modal="true" aria-labelledby="noteTitle">
+    <div class="sheet-card note-card" id="noteCard" tabindex="-1">
+      <h2 id="noteTitle">Neue Tiere im Wald</h2>
+      <section class="note-part">
+        <div class="note-scene scene" id="noteStay" data-tod="day" aria-hidden="true"></div>
+        <h3>Entdeckungen bleiben</h3>
+        <p>Du findest sie beim Lernen. Danach wohnen sie für immer in deinem Wald.</p>
+      </section>
+      <section class="note-part">
+        <div class="note-scene scene" id="noteVisit" data-tod="night" aria-hidden="true"></div>
+        <h3>Besucher ziehen weiter</h3>
+        <p>Sie kommen von selbst, manche nur nachts, und sind bald wieder weg. Tippe sie an, dann stehen sie im Album unter „Seltene Sichtungen“.</p>
+      </section>
+      <button class="btn primary" id="noteClose" type="button">Verstanden</button>
     </div>
   </div>
   <div class="recap" id="recap" hidden role="dialog" aria-modal="true" aria-labelledby="recapTitle">
@@ -3891,6 +4047,10 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     ducks: ['ein', 'Entenpaar'],
     frog: ['ein', 'Frosch'],
     butterflies: ['zwei', 'Schmetterlinge'],
+    otter: ['ein', 'Fischotter'],
+    swans: ['ein', 'Schwanenpaar'],
+    boars: ['eine Familie', 'Wildschweine'],
+    bear: ['ein', 'Bär'],
   };
   // From this day on, an animal day may bring an animal that belongs to that day's tree:
   // a squirrel under a broadleaf tree, a woodpecker on a birch, a badger by a fir,
@@ -3912,6 +4072,22 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     return (index + 1) % 10 === 5;
   }
 
+  // From this day on the wild ones move in as well: an otter on the very first day of
+  // learning, then swans, a family of boars and a bear, each two days of learning later.
+  // After that one of them comes with every sixth day. They come on top of everything
+  // else, so no day before loses or changes anything.
+  const WILD_FROM = '2026-12-25';
+  const WILD = ['otter', 'swans', 'boars', 'bear'];
+  function wildFindFor(key, index) {
+    if (key < WILD_FROM || index < 0) return null;
+    let before = 0;
+    for (const k in state.days) if (k < WILD_FROM && storedSec(k) > 0) before++;
+    const n = index - before;
+    if (n < 0 || n % 2) return null;
+    if (n < 8) return WILD[n / 2];
+    return (n - 6) % 6 === 0 ? WILD[((n - 6) / 6 - 1) % 4] : null;
+  }
+
   // All discoveries of one day: a river first, then an animal or other find.
   function discoveriesFor(key, index) {
     const disc = discoveryFor(key);
@@ -3920,6 +4096,10 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     if (disc && disc !== 'river') out.push(disc);
     // A rare find: a family of deer comes to every golden tree.
     for (const wk in state.golden) if (state.golden[wk].day === key) { out.push('family'); break; }
+    const wild = wildFindFor(key, index);
+    if (wild) out.push(wild);
+    // On your anniversary the swans are always there.
+    if (wild !== 'swans' && key >= WILD_FROM && key.slice(5) === ANNIV_MD) out.push('swans');
     return out;
   }
 
@@ -3932,6 +4112,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
   // March to October; the rest of the year a beaver or ducks come in their place.
   // Earlier days keep exactly what they had.
   const NEW_FINDS_FROM = '2026-11-08';
+  const ANNIV_MD = '05-01';
   const ANIMALS2 = ['fox', 'deer', 'rabbit', 'owl', 'bird', 'hedgehog', 'beaver', 'ducks', 'frog', 'butterflies'];
   function seasonalFind(key, kind) {
     const m = parseKey(key).getMonth() + 1;
@@ -6075,6 +6256,160 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
       `<g transform="translate(19.6 12.2) scale(0.6)"><g class="a-hop slow">${doe}${spots}</g></g>`;
   })();
 
+  // ---------- the wild ones ----------
+  // Drawn like the others, in a box of 40 by 30 with the ground at the bottom. Some look
+  // different with the season: the otter drifts on its back or slides through the snow,
+  // the bear sleeps in his den or sits in front of it.
+  const OTTER_FLOAT = `
+      <path class="ot-wake" d="M1 26.4Q20 31.4 39 26.4Q20 29 1 26.4Z"/>
+      <path class="ot-shade" d="M29.6 24.4Q35.4 23.4 39.4 25.8Q35.2 27.2 29.8 26.8Z"/>
+      <path class="ot" d="M8.6 25.4Q8.8 20.8 14.6 20.2Q24 19.4 31 22.2Q34.2 23.8 32.6 25.9Q22 28.6 12 27.6Q8.8 27.2 8.6 25.4Z"/>
+      <path class="ot-light" d="M12.8 23.6Q15 21 20 21Q27 21.1 30.2 23.6Q24 25.6 17 25.2Q13.4 25 12.8 23.6Z"/>
+      <path class="ot-shade" d="M29.6 22.8Q28.8 18.6 30.8 17.4Q33.2 18 32.4 23.2ZM26.4 22Q25.6 18 27.4 16.9Q29.6 17.4 29 22.2Z"/>
+      <path class="ot-toe" d="M30.4 18.2l.2 1.6M31.4 18.2v1.6M27 17.7l.2 1.6M28 17.7v1.6"/>
+      <path class="ot-shell" d="M17 20.6Q17 17.8 19.6 17.4Q22.2 17.8 22.2 20.6Q19.6 21.6 17 20.6Z"/><path class="ot-shell-line" d="M19.6 17.6V21M18.2 18.2L18.6 20.8M21 18.2L20.6 20.8"/>
+      <path class="ot-arm" d="M14 22.4Q15.6 19.6 17.8 19.8M24.6 22.2Q23.4 19.6 21.6 19.8"/>
+      <circle class="ot" cx="6.4" cy="17.2" r="1.3"/><circle class="ot" cx="13.2" cy="17" r="1.3"/>
+      <circle class="ot" cx="9.8" cy="20" r="4.7"/>
+      <path class="ot-hi" d="M6.4 17.6Q9.6 14.6 13 17.4Q9.8 16.6 6.4 17.6Z"/>
+      <ellipse class="ot-light" cx="9.8" cy="21.8" rx="3.1" ry="2.2"/>
+      <g class="a-blink"><circle class="animal-dark" cx="7.7" cy="19.2" r="0.75"/><circle class="animal-dark" cx="11.9" cy="19.2" r="0.75"/><circle class="eye-hi" cx="7.95" cy="18.95" r="0.25"/><circle class="eye-hi" cx="12.15" cy="18.95" r="0.25"/></g>
+      <ellipse class="animal-dark" cx="9.8" cy="20.7" rx="1" ry="0.72"/>
+      <path class="ot-line" d="M9.8 21.4V22.2M8.6 22.6Q9.8 23.4 11 22.6M7 21.8L4.4 21.4M7 22.4L4.6 22.8M12.6 21.8L15.2 21.4M12.6 22.4L15 22.8"/>`;
+  const OTTER_SLIDE = `
+      <path class="ot-track" d="M-9 24.8Q8 25.4 26 28.4Q36 29.8 48 29.6Q36 31 24 30.2Q6 27.6 -9 26.8Z"/>
+      <g class="ot-slide"><rect x="-2" y="8" width="44" height="24" fill="transparent"/>
+      <path class="ot-shade" d="M9.4 24.2Q3 23.8 .4 26.4Q5 28 10.6 27.4Z"/>
+      <path class="ot" d="M5.8 25.6Q6 22.8 12 21.8Q20 20.2 26 21Q28.6 19.4 30 17.4Q33 14.4 36.2 16.8Q38.6 19.2 36 22Q32.4 25.8 28 27Q16 29 9 27.9Q5.6 27.4 5.8 25.6Z"/>
+      <path class="ot-hi" d="M10 22.8Q18 20.4 26 21.2Q18 21.8 10 22.8Z"/>
+      <path class="ot-light" d="M27.6 23Q31 21 35.6 22.4Q32.4 25.8 28 27Q25.8 25.4 27.6 23Z"/>
+      <path class="ot-arm" d="M25.6 26Q23 28.4 20.6 28.2M12 26.8Q9.8 29 7.6 28.6"/>
+      <circle class="ot" cx="31" cy="16.2" r="1.2"/>
+      <ellipse class="ot-light" cx="36" cy="19.8" rx="1.9" ry="1.5"/>
+      <circle class="animal-dark" cx="33.8" cy="18" r="0.75"/><circle class="eye-hi" cx="34.05" cy="17.75" r="0.25"/>
+      <circle class="animal-dark" cx="37.6" cy="18.9" r="0.8"/>
+      <path class="ot-line" d="M35 21.2Q36.2 21.6 37 20.8M35 20L32.8 20.6M35.2 20.6L33.4 21.6"/>
+      <g class="ot-spray"><circle class="snow" cx="38" cy="26" r="1"/><circle class="snow" cx="40.4" cy="24.6" r="0.7"/><circle class="snow" cx="36.4" cy="27.6" r="1.2"/><circle class="snow" cx="41" cy="27.2" r="0.8"/></g>
+      </g>`;
+  const SWAN_HALF = `
+      <path class="sw-shade" d="M19 22.4Q18.4 26.4 11 26.6Q4.2 26.6 1 21.2Q4.4 21.8 7 20Q12 17.6 16 19.4Q18.8 20.6 19 22.4Z"/>
+      <path class="sw" d="M18.8 22Q18 25.2 11 25.4Q4.6 25.2 1 20.4Q4.6 21 6.8 19.2Q12 16.8 16 18.8Q18.6 20 18.8 22Z"/>
+      <path class="sw-feather" d="M4.8 21.6Q9 23.4 14.6 21.8M6.6 20.2Q10.4 21.6 15 20.2"/>
+      <g class="sw-neck">
+      <path class="sw-neck-shade" d="M18 22.4C15.2 19.4 10.8 16.8 11.2 12.4C11.6 8.6 17.2 8 18.6 11.4"/>
+      <path class="sw-neck-line" d="M17.8 22.2C15 19 10.8 16.6 11.2 12.4C11.6 8.8 16.8 8.2 18.2 11.2"/>
+      <circle class="sw" cx="18" cy="11.3" r="1.75"/>
+      <path class="sw-bill" d="M18.4 12.4Q19.2 11.4 19.5 13.2L19.6 15Q18.6 14.6 18.2 13.4Z"/>
+      <circle class="animal-dark" cx="18.9" cy="12" r="0.55"/><circle class="animal-dark" cx="17.6" cy="11" r="0.42"/>
+      </g>`;
+  const HEART_D = 'M0 1.9C-2.6 0 -2.3 -2 -1.1 -2C-.4 -2 0 -1.4 0 -1C0 -1.4 .4 -2 1.1 -2C2.3 -2 2.6 0 0 1.9Z';
+  function swansArt() {
+    const love = isAnniversary();
+    return `
+      <ellipse class="mp-rim" cx="20" cy="26" rx="21.6" ry="5"/><ellipse class="mp-water" cx="20" cy="25.6" rx="21" ry="4.5"/>
+      <path class="mp-hi" d="M2.6 27.2q3 1 6 0M30 28q3 1 6.4 0M17 29.2q2.4 .7 5 0"/>
+      <g class="swans${love ? ' love' : ''}"><g class="sw-l">${SWAN_HALF}</g><g transform="translate(40 0) scale(-1 1)"><g class="sw-l late">${SWAN_HALF}</g></g>
+      <g transform="translate(20 6.4)"><path class="sw-heart h1" d="${HEART_D}"/></g>${love ? `<g transform="translate(16.6 7.4) scale(.8)"><path class="sw-heart h2" d="${HEART_D}"/></g><g transform="translate(23.4 7) scale(.9)"><path class="sw-heart h3" d="${HEART_D}"/></g>` : ''}</g>`;
+  }
+  const PIGLET = `
+      <path class="pig-foot" d="M-2 -1.8V0M-.6 -1.6V0M1.4 -1.6V0M2.6 -1.8V0"/>
+      <ellipse class="pig" cx="0" cy="-3.2" rx="3.7" ry="2.2"/>
+      <path class="pig-stripe" d="M-3 -4Q0 -5.2 2.8 -4.2M-3.4 -3.1Q0 -4.1 3 -3.2M-3 -2.2Q0 -3 2.6 -2.3"/>
+      <circle class="pig" cx="3.6" cy="-3.9" r="1.75"/><path class="pig" d="M4.6 -4.6L6.3 -3.5L4.8 -2.7Z"/><path class="pig-dark" d="M2.6 -5.2L2.5 -6.7L3.8 -5.6Z"/>
+      <circle class="animal-dark" cx="4.2" cy="-4.2" r="0.36"/><circle class="animal-dark" cx="6.2" cy="-3.5" r="0.4"/>
+      <path class="pig-tail" d="M-3.6 -3.6q-1 -.6 -1 -1.6"/>`;
+  const BOARS = `
+      <ellipse class="a-shadow" cx="18" cy="29.9" rx="26" ry="1.4"/>
+      <rect x="-12" y="6" width="56" height="26" fill="transparent"/>
+      <g transform="translate(-6.6 29.7)"><g class="piglet p3">${PIGLET}</g></g>
+      <g transform="translate(2.6 29.9) scale(1.06)"><g class="piglet p2">${PIGLET}</g></g>
+      <g transform="translate(11.6 29.7)"><g class="piglet p1">${PIGLET}</g></g>
+      <path class="boar-leg back" d="M21.6 23.6L21 29.6M32.4 23.6L32 29.6"/>
+      <path class="boar-leg" d="M19.4 23.6L18.8 29.6M34.6 23L34.8 29.6"/>
+      <path class="boar-tail" d="M16.4 16.6Q14 17.4 14.4 21"/>
+      <path class="boar" d="M16 21.4C15 14.4 20.4 10 27.4 10.4C32.6 10.8 36 13.4 38 17L42 20.6Q42.4 22.6 40.2 23L35 23.8Q31.6 25.8 25.6 25.6Q18 25.4 16 21.4Z"/>
+      <path class="boar-shade" d="M16 21.2Q19 24 26 23.8Q33 23.8 36.6 21.8L35 23.8Q31.6 25.8 25.6 25.6Q18 25.4 16 21.2Z"/>
+      <path class="boar-ridge" d="M17.6 14.6L17.4 12.4L19.4 13L19.8 10.8L21.8 11.8L22.8 9.6L24.6 11L26 8.9L27.6 10.8L29.6 9.2L30.6 11.2L32.6 10.4L33 12.4Q25 9.6 17.6 14.6Z"/>
+      <path class="boar-hi" d="M19.4 14.8Q25 11.6 31.6 12.8Q25 13.4 19.4 14.8Z"/>
+      <path class="boar-shade" d="M33 14L33.6 9.6L36.6 13.8Z"/><path class="boar-in" d="M33.8 13L34.1 11L35.5 13.2Z"/>
+      <circle class="animal-dark" cx="37" cy="16.8" r="0.8"/><circle class="eye-hi" cx="37.25" cy="16.55" r="0.26"/>
+      <ellipse class="boar-snout" cx="41.4" cy="21.7" rx="1.1" ry="1.5"/><path class="boar-tusk" d="M38.8 22.6Q38.8 20.6 40 20Q40 21.8 39.6 22.8Z"/>`;
+  function bearArt(winter = seasonNow() === 'winter') {
+    const den = (dx, k) => `<g transform="translate(${dx} ${r1(30 - 30 * k)}) scale(${k})"><path class="boulder" d="M0 29.8Q-1.4 17 7 10Q15 3.6 25 5.4Q35.6 7.6 39 18Q41 24 40 29.8Z"/>
+      <path class="boulder-shade" d="M40 29.8Q41 24 39 18Q36.4 10.4 30.4 7.2Q35 17 32.6 29.8Z"/>
+      <path class="boulder-hi" d="M8.4 10.6Q16 4.8 25.6 7Q15.6 7 8.4 10.6Z"/><path class="boulder-line" d="M4 18Q7.6 21 6.6 26M29 9.6Q33.6 13 33 17.6"/>
+      <path class="cave" d="M8.6 29.8Q7.4 17.8 19 16.4Q31 16.8 31.4 29.8Z"/>
+      ${winter ? '<path class="snow" d="M2.4 15.6Q7.6 6.4 17 4Q30 2.8 37 13.6Q31.4 9 24 8.6Q12 8 2.4 15.6Z"/><path class="snow" d="M-1.4 30Q3 27.4 8.8 29.8ZM31 29.8Q36 27.2 41.4 30Z"/>' : '<path class="moss" d="M3.4 14.6Q9 6 18 4.6Q29 3.6 35.6 11.8Q28 8 20 8.2Q10 8.6 3.4 14.6Z"/>'}</g>`;
+    if (winter) {
+      return `<ellipse class="a-shadow" cx="20" cy="29.8" rx="21" ry="1.4"/>${den(0, 1)}
+      <g class="bear-sleep">
+      <path class="bear" d="M12.4 29.4Q11.4 21.4 20 20.6Q29 20.4 29.8 29.4Z"/><path class="bear-hi" d="M16 22.6Q21 20.6 26.4 23Q21 22 16 22.6Z"/>
+      <circle class="bear" cx="11.9" cy="22.7" r="1.75"/><circle class="bear" cx="18.7" cy="22.4" r="1.75"/><circle class="bear-in" cx="11.9" cy="22.8" r="0.85"/><circle class="bear-in" cx="18.7" cy="22.5" r="0.85"/>
+      <ellipse class="bear" cx="15.2" cy="26.1" rx="4.8" ry="4"/><ellipse class="bear-light" cx="14.6" cy="27.8" rx="2.7" ry="1.9"/>
+      <ellipse class="animal-dark" cx="14.4" cy="26.9" rx="0.95" ry="0.66"/><path class="bear-line" d="M11.4 25.2q.9 .8 1.8 0M16.6 25q.9 .8 1.8 0M14.4 27.6v.7"/>
+      <path class="bear-shade" d="M18.6 29.4Q19.6 26.8 23 27Q25.4 27.4 25 29.4Z"/></g>
+      <g transform="translate(18 17)"><path class="zzz z1" d="M0 0H2.6L0 3H2.6"/><path class="zzz z2" d="M0 0H2.6L0 3H2.6"/><path class="zzz z3" d="M0 0H2.6L0 3H2.6"/></g>`;
+    }
+    return `<ellipse class="a-shadow" cx="20" cy="29.8" rx="21" ry="1.4"/>${den(-1.6, 0.86)}
+      <g class="bear-sit">
+      <path class="bear" d="M22.6 29.6Q20.6 19 28.4 17.2Q37 17.2 37.2 29.6Z"/><ellipse class="bear-hi" cx="29.6" cy="24.6" rx="4.4" ry="4.6"/>
+      <ellipse class="bear-shade" cx="25" cy="29" rx="2.9" ry="1.5"/><ellipse class="bear-shade" cx="34.6" cy="29" rx="2.9" ry="1.5"/>
+      <path class="bear-arm" d="M24.6 20.6Q22.4 23 23.6 26"/>
+      <g class="bear-paw"><path class="bear-arm" d="M35 20.4Q38.4 19 38 15.4"/></g>
+      <circle class="bear" cx="25.3" cy="9.4" r="1.9"/><circle class="bear" cx="33.9" cy="9.4" r="1.9"/><circle class="bear-in" cx="25.4" cy="9.6" r="0.95"/><circle class="bear-in" cx="33.8" cy="9.6" r="0.95"/>
+      <ellipse class="bear" cx="29.6" cy="13.2" rx="5.5" ry="5"/><ellipse class="bear-light" cx="29.6" cy="15.4" rx="2.9" ry="2.2"/>
+      <ellipse class="animal-dark" cx="29.6" cy="14.3" rx="1.05" ry="0.75"/><path class="bear-line" d="M29.6 15V15.9M28.4 16.3Q29.6 17 30.8 16.3"/>
+      <g class="a-blink"><circle class="animal-dark" cx="27.2" cy="12.2" r="0.72"/><circle class="animal-dark" cx="32" cy="12.2" r="0.72"/><circle class="eye-hi" cx="27.45" cy="11.95" r="0.24"/><circle class="eye-hi" cx="32.25" cy="11.95" r="0.24"/></g></g>`;
+  }
+  // The guests of the night: they are met, not found, and go into the album with a tap.
+  const RACCOON = `
+      <path class="ra-tail" d="M15.4 27.6Q7.6 29.8 5 25Q3 20.8 6 17.2"/><path class="ra-ring" d="M15.4 27.6Q7.6 29.8 5 25Q3 20.8 6 17.2"/>
+      <path class="ra" d="M13.8 29Q11.4 19.6 18 16.4Q24.6 15 26.6 21Q27.8 26.6 25 29Z"/><path class="ra-light" d="M20.6 19.4Q25.6 20.6 24.8 28.4Q20.8 28.8 19.8 25Z"/>
+      <path class="ra-foot" d="M18.6 28.8H22.4M23.4 28.8H26.6"/>
+      <circle class="ra-apple" cx="29.4" cy="20.6" r="2.4"/><path class="ra-stalk" d="M29.4 18.4Q29.6 17.2 30.4 16.8"/><path class="leaf-g" d="M30 17.8Q31.4 16.4 32.8 17Q31.8 18.4 30 17.8Z"/>
+      <path class="ra-arm" d="M20.6 20Q24.4 22.4 27.8 21.2M23.6 19.4Q26 20.6 28.2 19.6"/>
+      <g class="a-sniff"><circle class="ra-dark" cx="20.4" cy="8" r="2"/><circle class="ra-dark" cx="28.2" cy="7.8" r="2"/><circle class="ra-light" cx="20.6" cy="8.4" r="1.1"/><circle class="ra-light" cx="28" cy="8.2" r="1.1"/>
+      <ellipse class="ra" cx="24.4" cy="12.4" rx="5.9" ry="4.9"/>
+      <path class="ra-light" d="M18.8 13.6Q18.6 9.8 22.6 9.8Q24.4 9.8 24.4 11Q24.4 9.8 26.2 9.8Q30.2 9.8 30 13.6Q28 16 24.4 16.4Q20.8 16 18.8 13.6Z"/>
+      <path class="ra-dark" d="M18.8 13.2Q20.4 10.8 23.2 11.8L24.4 12.8L25.6 11.8Q28.4 10.8 30 13.2Q28.4 15.4 26 14.2L24.4 13.6L22.8 14.2Q20.4 15.4 18.8 13.2Z"/>
+      <circle class="ra-eye" cx="21.7" cy="12.9" r="0.85"/><circle class="ra-eye" cx="27.1" cy="12.9" r="0.85"/><circle class="animal-dark" cx="21.8" cy="12.9" r="0.5"/><circle class="animal-dark" cx="27" cy="12.9" r="0.5"/>
+      <ellipse class="animal-dark" cx="24.4" cy="14.9" rx="0.95" ry="0.68"/></g>`;
+  const WOLF = `
+      <path class="boulder" d="M0 30Q4 25 13 25.4Q26 24 36 25.8Q40.6 27.2 41.6 30Z"/><path class="wolf-snow" d="M2 28Q6 24.4 14 24.8Q26 23.6 35.6 25.2Q38.6 26 40.4 28Q32 26.4 20 26.8Q9 26.8 2 28Z"/>
+      <path class="wolf-leg back" d="M14.4 19.6L13.4 22.6L14.4 25.4M25 19.6L25.4 25.4"/>
+      <path class="wolf-shade" d="M9.6 14.8Q5 16.6 4 22.4Q4.6 25 6.6 23.8Q8.4 20.2 11.4 18.6Z"/>
+      <path class="wolf-leg" d="M11.6 19.4L10.2 22.4L11.4 25.6M27.4 18.8L28 25.4"/>
+      <path class="wolf" d="M8.6 16.6Q9.4 12.6 16.4 12.8Q22.4 12.8 25.6 10.6L29.8 16Q29.4 20.2 25.6 20.8Q17.4 22 11.6 20.8Q8.4 19.6 8.6 16.6Z"/>
+      <path class="wolf-shade" d="M9 18Q14 20.6 26 19Q28.6 18.2 29.6 16.4Q29.2 20.2 25.6 20.8Q17.4 22 11.6 20.8Q9.4 20 9 18Z"/>
+      <path class="wolf-hi" d="M11 13.8Q17 12.4 24.6 12.2Q18 13.4 11 13.8Z"/>
+      <g class="wolf-head">
+      <path class="wolf" d="M21.4 15Q23.4 8.6 27.4 6L32.6 9.4Q32 15.4 28.6 19.4Q24 19.4 21.4 15Z"/>
+      <path class="wolf-light" d="M29.6 10.4L32.4 9.6Q32 15.4 28.6 19.4Q26.8 14.4 29.6 10.4Z"/>
+      <path class="wolf-line thin" d="M24.4 13.4l1.4 1.2M25.6 15.6l1.4 1.2M26 11.4l1.3 1.1"/>
+      <path class="wolf-shade" d="M27.6 7.2L23 6.2L26.6 10.4Z"/>
+      <path class="wolf" d="M26.6 8.8Q26 4.4 29.6 3L33.4 -.4Q34.8 -.8 34.7 .8L33 5Q33 9.4 29.6 10.8Q27.2 10.8 26.6 8.8Z"/>
+      <path class="wolf-hi" d="M27.6 5.6Q28.4 3.8 30 3.2L33 .6Q31.4 3.4 29.2 4.4Q28.2 5 27.6 5.6Z"/>
+      <path class="wolf-mouth" d="M32.8 5.2L34.4 1.6L35.4 3.4Q34.8 6 32.4 7.6Z"/>
+      <path class="wolf-light" d="M32.4 7.8Q34.6 6.4 35.8 3.2Q36.8 4.4 35.6 6.6Q34 9.2 31.4 10Z"/>
+      <circle class="animal-dark" cx="34.2" cy="0" r="0.8"/><path class="wolf-line" d="M29 5.8Q30.2 6 30.8 4.8"/></g>
+      <g class="howl"><path class="howl-ring w1" d="M37.4 -3Q39.6 -1.4 39.2 1.2"/><path class="howl-ring w2" d="M39.6 -5.2Q42.8 -2.6 42 1.6"/><path class="howl-ring w3" d="M41.8 -7.4Q46 -3.8 44.8 2"/></g>`;
+  const LYNX = `
+      <ellipse class="a-shadow" cx="20.4" cy="29.8" rx="10" ry="1.3"/>
+      <path class="ly" d="M26.6 25.6Q30.4 25.6 31.4 22.4Q33.2 22 33 24.4Q32.2 28.4 26.8 28.8Z"/><path class="ly-dark" d="M31.4 22.4Q33.2 22 33 24.4L31 24Z"/>
+      <path class="ly" d="M12.8 29.6Q11.2 19.4 17.4 16.4H23.2Q29 19.4 27.6 29.6Z"/><path class="ly-light" d="M17.2 17.6Q20.2 19.6 23.2 17.6Q24.4 23 22.4 27Q20.2 28 18 27Q16 23 17.2 17.6Z"/>
+      <path class="ly-shade" d="M14.6 29.6Q14.6 27 17 27Q19.4 27 19.4 29.6ZM21 29.6Q21 27 23.4 27Q25.8 27 25.8 29.6Z"/>
+      <path class="ly-spot" d="M14.6 21.4h.01M14.2 24h.01M15.6 23h.01M26 21.6h.01M26.4 24.2h.01M25 23h.01M15.6 19.6h.01M25 19.8h.01"/>
+      <path class="ly" d="M14.8 9L13.4 2.4L19 6.4ZM25.6 9L27 2.4L21.4 6.4Z"/><path class="ly-dark" d="M13.4 2.4L12.6 -.8L14.9 3.6ZM27 2.4L27.8 -.8L25.5 3.6Z"/><path class="ly-light" d="M15.4 7.4L14.8 4.4L17.4 6.4ZM25 7.4L25.6 4.4L23 6.4Z"/>
+      <path class="ly-light" d="M14.8 11L11 17.2L16.4 16.2ZM25.6 11L29.4 17.2L24 16.2Z"/>
+      <ellipse class="ly" cx="20.2" cy="11.2" rx="6" ry="5.4"/><path class="ly-dark thin" d="M18.6 6.6L19 8.4M20.2 6.2V8.2M21.8 6.6L21.4 8.4M14.6 12.4L16.4 12.6M25.8 12.4L24 12.6"/>
+      <ellipse class="ly-light" cx="20.2" cy="13.8" rx="3.1" ry="2.3"/>
+      <g class="ly-eyes"><ellipse class="ly-eye" cx="17.7" cy="10.8" rx="1.25" ry="1.1"/><ellipse class="ly-eye" cx="22.7" cy="10.8" rx="1.25" ry="1.1"/><ellipse class="animal-dark" cx="17.7" cy="10.8" rx="0.4" ry="0.95"/><ellipse class="animal-dark" cx="22.7" cy="10.8" rx="0.4" ry="0.95"/></g>
+      <path class="ly-nose" d="M19.3 12.7H21.1L20.2 13.7Z"/><path class="ly-dark thin" d="M20.2 13.7V14.4M18.9 15Q20.2 15.4 21.5 15M17.6 13.6L14.4 13.2M17.6 14.4L14.6 15M22.8 13.6L26 13.2M22.8 14.4L25.8 15"/>`;
+  SPRITES.otter = `<ellipse class="mp-rim" cx="20" cy="26" rx="21" ry="4.6"/><ellipse class="mp-water" cx="20" cy="25.8" rx="20.4" ry="4.1"/><g class="ot-bob">${OTTER_FLOAT}</g>`;
+  SPRITES.boars = BOARS;
+  // These two change with the day and the season, so they are drawn when they are asked for.
+  Object.defineProperties(SPRITES, { swans: { enumerable: true, get: swansArt }, bear: { enumerable: true, get: () => bearArt() } });
+
   // Small things on the forest floor: bushes, stones, ferns and grass.
   // They are fixed per row, so the floor looks the same on every visit.
   function decorMarkup(seed, by) {
@@ -6474,6 +6809,12 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
         `<path class="wood" d="M5 -7.4L3.6 0H5.2L6.6 -7.4ZM23 -7.4L24.4 0H22.8L21.4 -7.4Z"/>` +
         `<path class="bridge-deck" d="M0 -4.8H28V-3.4H0Z"/><path class="wood" d="M1.4 -3.4V0H2.8V-3.4ZM25.2 -3.4V0H26.6V-3.4Z"/>` +
         (winter ? `<path class="snow" d="M2 -9.6H26V-10.6Q14 -11.8 2 -10.6Z"/>` : `<circle class="apple" cx="10" cy="-10.6" r="1.1"/><path class="cup" d="M16 -12.4H18.2V-9.6H16Z"/>`) + '</g>';
+      if (raccoonTonight()) {
+        // He sits on the table and helps himself.
+        b += `<g class="pick rare" data-info="x|waschbaer" transform="translate(11.4 -24.6) scale(0.5)"><title>Waschbär</title><rect x="0" y="0" width="36" height="30" fill="transparent"/>${RACCOON}</g>`;
+        const q = (LANDMARK_SCALE.rast || 1);
+        if (lightsAcc) lightsAcc.push(`<g class="night-eyes">${[21.7, 27.1].map((ex) => `<circle class="night-eye small" cx="${r1(x + (11.4 + ex * 0.5) * q)}" cy="${r1(y + (-24.6 + 12.9 * 0.5) * q)}" r="0.55"/>`).join('')}</g>`);
+      }
     } else if (k === 'turm') {
       b = `<ellipse class="ground" cx="2" cy="0.5" rx="18" ry="2.6"/>` +
         `<path class="tower-leg" d="M-13 0L-8 -70H-6.2L-11 0ZM13 0L8 -70H6.2L11 0Z"/>` +
@@ -6850,19 +7191,67 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
 
   // ---------- rare sightings ----------
   // Now and then, on opening the forest, something rare stands on the meadow up front.
-  // Tap it and it goes into the album; there are five to find.
+  // Tap it and it goes into the album; there are eight to find. The last three come only
+  // on certain nights: a raccoon to the resting place, a wolf when the moon is full, and
+  // very rarely a lynx, of which one first sees nothing but the eyes.
   const RARE = {
     hirsch: { name: 'Weißer Hirsch', when: (s, t) => t !== 'night' },
     polarfuchs: { name: 'Polarfuchs', when: (s, t) => s === 'winter' && t !== 'night' },
     eisvogel: { name: 'Eisvogel', when: (s, t) => s !== 'winter' && (t === 'day' || t === 'morning') },
     dachs: { name: 'Dachs', when: (s, t) => t === 'evening' || t === 'night' },
     mondeule: { name: 'Eule vor dem Mond', when: (s, t) => t === 'night' },
+    waschbaer: { name: 'Waschbär', when: (s, t) => t === 'night' && !forestMarks.some((m) => m.id.startsWith('l|rast')), hint: 'Nachts am Rastplatz', note: 'Er kommt nachts und stibitzt sich etwas vom Rastplatz' },
+    wolf: { name: 'Wolf', when: () => false, hint: 'Bei Vollmond', note: 'Er heult nur, wenn der Mond voll ist' },
+    luchs: { name: 'Luchs', when: () => false, hint: 'Augen im Dunkeln', note: 'Nur ganz selten zeigt er sich im Dunkeln' },
   };
+  // A night belongs to the evening it began on.
+  function nightKey(d = new Date()) { return d.getHours() < 12 ? dayBefore(dayKey(d), 1) : dayKey(d); }
+  const raccoonTonight = () => timeOfDay() === 'night' && hashStr(nightKey() + '#waschbaer398') % 5 < 2;
+  const wolfTonight = () => timeOfDay() === 'night' && Math.abs(moonPhase() - 0.5) < 0.066;
+  const lynxTonight = () => timeOfDay() === 'night' && hashStr(nightKey() + '#luchs') % 14 === 0;
+  // The wolf stands on the crest of the meadow, before the mountains; the lynx sits beside
+  // a tree further down. Both look for a spot where nothing hides them.
+  function wolfMarkup() {
+    if (!wolfTonight()) return '';
+    let best = null;
+    for (let x = 40; x <= 360; x += 5) {
+      const y = vMeadow(x) + VISTA_SKY + 6;
+      let room = Math.min(40, Math.abs(x - pathX(y + 6)) - 14);
+      for (const m of forestSpots) if (m.y > y - 4 && m.y - m.h * 0.94 < y) room = Math.min(room, Math.abs(m.x - x) - m.w * 0.9);
+      room -= Math.abs(x - 270) * 0.03;
+      if (!best || room > best[2]) best = [x, y, room];
+    }
+    if (!best) return '';
+    const k = 0.92;
+    return `<g class="pick rare" data-info="x|wolf" transform="translate(${r1(best[0] - 20 * k)} ${r1(best[1] - 30 * k)}) scale(${k})"><title>Wolf</title><rect x="0" y="-8" width="44" height="38" fill="transparent"/>${WOLF}</g>`;
+  }
+  function lynxMarkup(y1) {
+    if (!lynxTonight()) return '';
+    const trees = forestMarks.filter((m) => m.id.startsWith('t|') && m.y > forestCrestY + 40 && m.y < y1 - 10);
+    if (!trees.length) return '';
+    let best = null;
+    for (const t of trees) for (const side of [-1, 1]) {
+      const x = t.x + side * 21;
+      const y = t.y + 2;
+      if (x < 20 || x > 380 || Math.abs(x - pathX(y)) < PATH_W / 2 + 14) continue;
+      let room = 60;
+      for (const m of forestSpots) if (Math.abs(m.x - t.x) + Math.abs(m.y - t.y) > 1 && m.y > y - 4 && m.y - m.h < y) room = Math.min(room, Math.abs(m.x - x) - m.w * 0.9);
+      if (!best || room > best[2]) best = [x, y, room];
+    }
+    if (!best) return '';
+    const k = 0.72;
+    const [x, y] = best;
+    if (lightsAcc) lightsAcc.push(`<g class="night-eyes"><ellipse class="night-eye" cx="${r1(x - 2.5 * k + 0.2 * k)}" cy="${r1(y - 19.2 * k)}" rx="1.05" ry="0.95"/><ellipse class="night-eye" cx="${r1(x + 2.7 * k)}" cy="${r1(y - 19.2 * k)}" rx="1.05" ry="0.95"/></g>`);
+    return `<g class="pick rare" data-info="x|luchs" transform="translate(${r1(x - 20 * k)} ${r1(y - 30 * k)}) scale(${k})"><title>Zwei Augen im Dunkeln</title><rect x="6" y="-2" width="28" height="32" fill="transparent"/><g class="lx-body">${LYNX}</g></g>`;
+  }
   function rareSprite(kind) {
     if (kind === 'hirsch') return `<g class="albino">${SPRITES.deer}</g>`;
     if (kind === 'polarfuchs') return `<g class="albino">${SPRITES.fox}</g>`;
     if (kind === 'eisvogel') return SPRITES.kingfisher;
     if (kind === 'dachs') return SPRITES.badger;
+    if (kind === 'waschbaer') return RACCOON;
+    if (kind === 'wolf') return `<g transform="translate(2 5) scale(0.84)">${WOLF}</g>`;
+    if (kind === 'luchs') return `<g transform="translate(1 1.2) scale(0.95)">${LYNX}</g>`;
     return `<circle class="rare-moon" cx="20" cy="15" r="12"/><g transform="translate(20 16)">${owlFlight()}</g>`;
   }
   function owlFlight() {
@@ -6920,7 +7309,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     box.innerHTML = kinds.map((k) => {
       const r = got[k];
       return `<li><div class="find-tile${r ? '' : ' unknown'}"><span class="find-scene"><svg class="find-icon" viewBox="0 0 40 30" aria-hidden="true">${rareSprite(k)}</svg></span>` +
-        `<strong>${r ? RARE[k].name : '???'}</strong><span class="find-when">${r ? parseKey(r.first).toLocaleDateString('de-DE', { day: 'numeric', month: 'short' }) : 'Noch nicht gesehen'}</span></div></li>`;
+        `<strong>${r ? RARE[k].name : '???'}</strong><span class="find-when">${r ? parseKey(r.first).toLocaleDateString('de-DE', { day: 'numeric', month: 'short' }) : RARE[k].hint || 'Noch nicht gesehen'}</span></div></li>`;
     }).join('');
   }
 
@@ -7571,7 +7960,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     const oval2 = `M${r1(m.x - 39 * ls)} ${r1(m.y - 7.6 * ls)}A${r1(39 * ls)} ${r1(9.4 * ls)} 0 1 1 ${r1(m.x + 39 * ls)} ${r1(m.y - 7.6 * ls)}A${r1(39 * ls)} ${r1(9.4 * ls)} 0 1 1 ${r1(m.x - 39 * ls)} ${r1(m.y - 7.6 * ls)}Z`;
     return `<g transform="scale(${r3(1 / ls)}) translate(${r1(-m.x)} ${r1(-m.y)})">${mirrorTrees(near, farAt, nearAt, oval2, m.it.key + '#teich')}</g>`;
   }
-  function riverMarkup(y0, h, seed, refl = []) {
+  function riverMarkup(y0, h, seed, refl = [], otters = []) {
     const style = riverStyle(seed);
     const wide = style === 'brook' ? 0.58 : 1;
     const rnd = mulberry32(hashStr(seed + '#river'));
@@ -7782,6 +8171,15 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
       }
       if (k0 >= 0) rapids = rapidsMarkup(centre[k0], normal(k0), halfAt(k0), rr, season === 'winter');
     }
+    // An otter lets itself drift down the river on its back.
+    let drift = '';
+    otters.forEach((it, i) => {
+      const down = centre[n - 1][1] >= centre[0][1];
+      const spots = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((q) => q / 8).map((f) => centre[Math.round((down ? f : 1 - f) * (n - 1))]);
+      const k = halfAt(Math.round(n / 2)) > 8 ? 0.82 : 0.64;
+      const vars = spots.map(([x, y], q) => `--x${q}:${r1(x + (q === 0 ? -1 : q === 8 ? 1 : 0) * (down ? 22 : -22))}px;--y${q}:${r1(y + 1 + i * 2)}px`).join(';');
+      drift += `<g class="pick" data-info="a|${it.key}|otter"><title>Fischotter, entdeckt ${labelFor(it.key)}</title><g class="ot-drift" style="${vars};--d:-${20 + hashStr(it.key + '#drift') % 34}s"><g transform="scale(${down ? k : -k} ${k}) translate(-20 -26)"><rect x="-2" y="10" width="44" height="22" fill="transparent"/><g class="ot-bob">${OTTER_FLOAT}</g></g></g></g>`;
+    });
     // Mirror images of the trees on the bank, and light glittering on the water.
     const edgeAt = (x, up) => {
       let k = 1;
@@ -7875,7 +8273,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
       rockSvg(racc) +
       (grass ? `<path class="blade" d="${grass}"/>` : '') +
       (reeds ? `<path class="reed" d="${reeds}"/>` : '') +
-      (tails ? `<path class="cattail" d="${tails}"/>` : '') + lilies + rapids + (crossing ? `<g class="lit">${crossing}</g>` : '') + life.svg;
+      (tails ? `<path class="cattail" d="${tails}"/>` : '') + lilies + drift + rapids + (crossing ? `<g class="lit">${crossing}</g>` : '') + life.svg;
   }
   const hasRapids = (seed) => hashStr(seed + '#rapids') % 2 === 0;
   // Rocks lying across the stream; white water foams around them and rushes on downstream.
@@ -9372,6 +9770,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
   }, { passive: true });
   let pathFadeSeq = 0;
   let forestMarks = [];
+  let forestSpots = []; // everything standing in the forest, with its size
   let forestCrestY = 180;
   let sectionWatch = null;
   let liveWatch = null;
@@ -9566,7 +9965,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
         return [lw * ls, lh * ls];
       }
       return it.type === 'golden' ? [58, 132] : it.type === 'milestone' ? [52, 225] : it.type === 'heart' ? [28, 92] : it.type === 'month' ? [30, 34]
-        : it.type === 'family' ? [22, 30] : [11, 18];
+        : it.type === 'family' ? [22, 30] : it.type === 'animal' && BIG_ANIMAL[it.kind] ? [21 * BIG_ANIMAL[it.kind], 29 * BIG_ANIMAL[it.kind]] : [11, 18];
     };
     const small = (it) => it.type === 'animal' || it.type === 'month' || it.type === 'family';
     const overlap = (ax0, ax1, ay0, ay1, bx0, bx1, by0, by1) =>
@@ -9578,6 +9977,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     let riverEnd = null;
     const strips = [];
     const riverMarks = [];
+    const riverOtters = {};
     pathBends = [];
     // The path comes into the forest over the crest of the meadow below the hills.
     const crestY = vMeadow(pathX(190)) + VISTA_SKY + 1.5;
@@ -9593,7 +9993,8 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
       const area = hw * 2 * h;
       let best = null;
       let bestScore = -1e9;
-      const tries = it.type === 'month' ? 8 : 22;
+      const wildHere = glade.items.some((o) => BIG_ANIMAL[o.it.kind]);
+      const tries = it.type === 'month' ? (wildHere ? 30 : 8) : wildHere ? 34 : 22;
       for (let k = 0; k < tries; k++) {
         const edge = Math.min(190, hw0 + 4);
         let x = edge + rnd() * (400 - edge * 2);
@@ -9601,7 +10002,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
         if (it.type === 'month') x = pathX(glade.cursor) + (Number(it.key.slice(5, 7)) % 2 ? -1 : 1) * (PATH_W / 2 + 26 + rnd() * 6);
         // Below a river, trees stand back far enough that their crowns end at the bank.
         const minBy = glade.afterRiver && !small(it) ? glade.y0 + 20 + h * 0.95 : glade.y0 + 12 + h * 0.12;
-        const by = Math.max(minBy, Math.max(minBy - 10, glade.cursor) + (rnd() - 0.3) * 60);
+        const by = Math.max(minBy, Math.max(minBy - 10, glade.cursor) + (rnd() - 0.3) * (wildHere && k > 21 ? 110 : 60));
         const cx0 = x - hw;
         const cx1 = x + hw;
         const cy0 = by - h;
@@ -9615,7 +10016,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
           // Neither may something that was built (the treehouse is a tree, so it may).
           const shy = (q) => small(q) || (q.type === 'landmark' && !LANDMARK_TREE.includes(q.kind));
           const hidden = (shy(o.it) && o.y < by) || (shy(it) && by < o.y);
-          crowd += Math.pow(f, 1.4) * (hidden ? 5 : 1);
+          crowd += Math.pow(f, 1.4) * (hidden ? (o.y < by && BIG_ANIMAL[o.it.kind] ? 60 : 5) : 1);
           // Neighbours standing at the same depth would make a line: stagger them.
           if (!small(it) && !small(o.it) && Math.abs(x - o.x) < 170) crowd += 0.22 * Math.max(0, 1 - Math.abs(by - o.y) / 22);
           if (tree || small(it)) nearest = Math.min(nearest, Math.hypot((x - o.x) / 1.4, by - o.y));
@@ -9716,7 +10117,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
           }
           else if (it.type === 'advent') body += `<g class="pick adv" data-info="v|${it.n}" transform="translate(${r1(m.x)} ${r1(m.y)}) scale(${ADV_SCALE})"><title>${ADVENT[it.n - 1][1]}</title>${adventArt(ADVENT[it.n - 1][0])}</g>`;
           else if (it.type === 'month') body += signMarkup(it.key, m.x, m.y);
-          else if (it.type === 'animal') body += animalItem(it, Math.max(22, Math.min(378, m.x)), m.y);
+          else if (it.type === 'animal') { const hw = 22 * Math.max(1, BIG_ANIMAL[it.kind] || 1) + (it.kind === 'boars' ? 8 : 0); body += animalItem(it, Math.max(hw, Math.min(400 - hw, m.x)), m.y); }
           else if (it.type === 'family') {
             body += `<g class="pick" data-info="a|${it.key}|family" transform="translate(${r1(m.x - 18.4)} ${r1(m.y - 27.6)}) scale(0.92)">` +
               `<title>Rehfamilie, entdeckt ${labelFor(it.key)}</title><g class="motif" style="--d:-${hashStr(it.key) % 9}s">${SPRITES.family}</g></g>`;
@@ -9752,7 +10153,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
           if (!['tree', 'golden'].includes(m.it.type) || m.y > bottom || m.y < top - 84 || (m.it.type === 'tree' && levelFor(m.it.sec) < 2)) continue;
           refl.push(m);
         }
-        return `<g class="pick" data-info="r|${key}">${riverMarkup(top, h, key, refl)}</g>`;
+        return `<g class="pick" data-info="r|${key}">${riverMarkup(top, h, key, refl, riverOtters[key] || [])}</g>`;
       } });
       // The path bends to run straight over the bridge, and goes on from its far end.
       const cr = riverCrossing(top, h, key);
@@ -9850,9 +10251,19 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
       open.y1 = r.bottom;
     }
     if (!sections.length) sections.push({ y0: 0, y1: y, rows: [] });
-    sections[sections.length - 1].y1 += 8;
+    // Room at the bottom, so the hills at the forest's end cover nothing that stands there.
+    sections[sections.length - 1].y1 += 34;
     // Everything worth pointing out when it is new, with where it stands.
     forestMarks = riverMarks.slice();
+    if (seasonNow() !== 'winter' && riverMarks.length) {
+      for (const st of strips) for (const m of st.members) {
+        if (m.it.type !== 'animal' || m.it.kind !== 'otter') continue;
+        const r = riverMarks.reduce((a, b) => (Math.abs(b.y - m.y) < Math.abs(a.y - m.y) ? b : a));
+        const rk = r.id.slice(2);
+        m.it.afloat = r;
+        (riverOtters[rk] = riverOtters[rk] || []).push(m.it);
+      }
+    }
     for (const st of strips) {
       for (const m of st.members) {
         const it = m.it;
@@ -9866,9 +10277,11 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
         else if (it.type === 'golden') { id = 'g|' + it.key; label = 'Goldbaum'; }
         else if (it.type === 'family') { id = 'f|' + it.key; label = 'Rehfamilie'; }
         else if (it.type === 'advent') { id = 'v|' + adventYear() + '|' + it.n; label = ADVENT[it.n - 1][1]; }
-        if (id) forestMarks.push({ id, x: m.x, y: m.y, h: Math.min(90, m.h || 30), label });
+        if (id) forestMarks.push(it.afloat ? { id, x: 200, y: it.afloat.y, h: 20, label } : { id, x: m.x, y: m.y, h: Math.min(90, m.h || 30), label });
       }
     }
+    forestSpots = [];
+    for (const st of strips) for (const m of st.members) if (m.it.type !== 'animal') forestSpots.push({ x: m.x, y: m.y, h: m.h || 30, w: m.hw || 12 });
     forestMarks.sort((a, b) => a.y - b.y);
     const vista = vistaMarkup();
     const head = vista.meadow;
@@ -9921,7 +10334,8 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
       fineDetail = false;
       lightsAcc = timeOfDay() === 'day' ? null : [];
       try {
-        el.innerHTML = (el.dataset.i === '0' ? head : '') + sec.rows.map((r) => r.make()).join('');
+        const first = el.dataset.i === '0' && shown.length > 0;
+        el.innerHTML = (el.dataset.i === '0' ? head : '') + (first ? wolfMarkup() : '') + sec.rows.map((r) => r.make()).join('') + (first ? lynxMarkup(sec.y1) : '');
         if (lightsAcc && lightsAcc.length) {
           const all = forestSections[forestSections.length - 1].y1 - forestSections[0].y0;
           const box = document.createElement('div');
@@ -9988,7 +10402,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
   // The discoveries as a collection: one card for each kind, the latest first, with how
   // often it was found and when last; what is still missing waits as a shadow. Tapping a
   // card shows where the latest one is in the forest.
-  const FIND_ORDER = ['river', 'rabbit', 'fox', 'deer', 'family', 'hedgehog', 'owl', 'bird', 'squirrel', 'woodpecker', 'badger', 'kingfisher', 'beaver', 'ducks', 'frog', 'butterflies'];
+  const FIND_ORDER = ['river', 'rabbit', 'fox', 'deer', 'family', 'hedgehog', 'owl', 'bird', 'squirrel', 'woodpecker', 'badger', 'kingfisher', 'beaver', 'ducks', 'frog', 'butterflies', 'otter', 'swans', 'boars', 'bear'];
   const FIND_WHERE = { squirrel: 'Bei Laubbäumen', woodpecker: 'Bei einer Birke', badger: 'Bei einer Tanne', kingfisher: 'Bei einer Weide', frog: 'Ab März', butterflies: 'Ab April', family: 'Am goldenen Baum' };
   function renderFinds(finds) {
     lastFinds = finds;
@@ -10942,13 +11356,19 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
 
   // Animals that roam get a wrapper for where they are, how they bob and which way they face.
   const ANIMAL_SCALE = 0.8;
+  const BIG_ANIMAL = { otter: 0.95, swans: 1.25, boars: 1.1, bear: 1.5 };
   function animalItem(it, cx, baseY) {
     const [, name] = KIND_INFO[it.kind];
     let body = SPRITES[it.kind];
+    // In winter the otter slides about in the snow; the rest of the year it is out on the river.
+    if (it.kind === 'otter') { if (it.afloat) return ''; if (seasonNow() === 'winter') body = OTTER_SLIDE; }
+    else if (it.kind === 'swans') body = swansArt();
+    else if (it.kind === 'bear') body = bearArt();
+    const ANIMAL_K = BIG_ANIMAL[it.kind] || ANIMAL_SCALE;
     // On cold mornings and in the rutting season the buck's breath shows.
     if (it.kind === 'deer' && ['autumn', 'winter'].includes(seasonNow())) body += `<g class="breath"><circle cx="38.6" cy="10.6" r="1.4"/><circle cx="40.2" cy="9.8" r="1.1"/></g>`;
     if (MOVERS[it.kind]) body = `<g class="roam" data-k="${it.kind}" data-x="${r1(cx)}"><g class="gait"><g class="face">${body}</g></g></g>`;
-    return `<g class="pick" data-info="a|${it.key}|${it.kind}" transform="translate(${r1(cx - 20 * ANIMAL_SCALE)} ${r1(baseY - 30 * ANIMAL_SCALE)}) scale(${ANIMAL_SCALE})">` +
+    return `<g class="pick" data-info="a|${it.key}|${it.kind}" transform="translate(${r1(cx - 20 * ANIMAL_K)} ${r1(baseY - 30 * ANIMAL_K)}) scale(${ANIMAL_K})">` +
       `<title>${name}, entdeckt ${labelFor(it.key)}</title>` +
       `<g class="motif${enterClass(it.key + it.kind, it.key === dayKey())}" style="--d:-${hashStr(it.key) % 9}s">${body}</g></g>`;
   }
@@ -10964,6 +11384,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     deer: { rx: 38, ry: 7, v: 8, acc: 1.4, rest: [2.5, 7], gait: 'step', bob: 0.5, stride: 8, swing: 20, turn: 5 },
     badger: { rx: 30, ry: 6, v: 7, acc: 1.8, rest: [2, 5], gait: 'step', bob: 0.5, stride: 4.5, swing: 24, turn: 7 },
     hedgehog: { rx: 24, ry: 5, v: 5, acc: 2.2, rest: [1.5, 4.5], gait: 'step', bob: 0.3, stride: 2.6, swing: 30, turn: 7 },
+    boars: { rx: 46, ry: 7, v: 11, acc: 1.8, rest: [2, 5.5], gait: 'step', bob: 0.45, stride: 7, swing: 22, turn: 6 },
     rabbit: { rx: 42, ry: 8, v: 20, acc: 3, rest: [1.5, 5], gait: 'hop', bob: 5, stride: 9, turn: 12 },
     squirrel: { rx: 28, ry: 5, v: 20, acc: 3.4, rest: [2.5, 7], gait: 'hop', bob: 3.6, stride: 7, turn: 12 },
     duck: { rx: 4.4, ry: 0.6, v: 1.6, acc: 0.8, rest: [1, 4], gait: 'glide', turn: 2.5 },
@@ -11112,6 +11533,8 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     if (m.gait === 'step') {
       a.gp += speed * dt / m.stride;
       const w = a.gp * Math.PI * 2;
+      // The little ones scamper along while their mother walks.
+      if (a.kind === 'boars' && a.trot !== moving > 0.2) { a.trot = moving > 0.2; a.el.classList.toggle('on-move', a.trot); }
       lift = -Math.abs(Math.sin(w)) * m.bob * moving;
       tilt = Math.sin(w) * 1.2 * moving;
       if (a.legs && (moving > 0.02 || a.legsOut)) {
@@ -11788,7 +12211,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     }
     if (type === 'x') {
       const r = (state.rare || {})[key] || { n: 1 };
-      return `<strong>Seltene Sichtung: ${RARE[key] ? RARE[key].name : ''}</strong>` + line(r.n <= 1 ? 'Zum ersten Mal gesehen! Jetzt in eurem Album' : `Schon ${r.n}-mal gesehen`);
+      return `<strong>Seltene Sichtung: ${RARE[key] ? RARE[key].name : ''}</strong>` + line(r.n <= 1 ? 'Zum ersten Mal gesehen! Jetzt in eurem Album' : `Schon ${r.n}-mal gesehen`) + (RARE[key] && RARE[key].note ? line(RARE[key].note) : '');
     }
     if (type === 'w') {
       return `<strong>Mathilda und Philipp</strong>` + line(more ? `Machen gerade Halt: ${LANDMARK_NAME[more] || 'ein Bauwerk'}` : 'Unterwegs zu den Bergen') +
@@ -11993,8 +12416,10 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
       flush();
       tick();
       // Back after a night away: the first look of the day, and a new month's review.
-      if (introDue() && !views.timer.hidden) { renderHero(); maybeRecap(playIntro() ? 2900 : 900); }
-      else maybeRecap(900);
+      let wait = 900;
+      if (introDue() && !views.timer.hidden) { renderHero(); if (playIntro()) wait = 2900; }
+      maybeRecap(wait);
+      maybeNote(wait);
     }
   });
 
@@ -12181,6 +12606,7 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (!recapEl.hidden) closeRecap();
+    else if (!noteEl.hidden) closeNote();
     else if (!forestTip.hidden) closeTip();
     else if (!settings.hidden) closeSettings();
     else if (!adventSheet.hidden) closeAdvent();
@@ -12563,8 +12989,51 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
     try { seen = localStorage.getItem(RECAP_KEY) || ''; } catch (e) { return; }
     if (seen >= ym || !monthStudyDays(ym).length) return;
     setTimeout(() => {
-      if (!recapEl.hidden || !sheet.hidden || !resumeBox.hidden || !settings.hidden || !adventSheet.hidden || state.session && isRunning()) return;
+      if (!recapEl.hidden || !sheet.hidden || !noteEl.hidden || !resumeBox.hidden || !settings.hidden || !adventSheet.hidden || state.session && isRunning()) return;
       openRecap(ym);
+    }, delay);
+  }
+
+  // ---------- a note, shown once: finds stay, guests move on ----------
+  const NOTE_KEY = 'lernwald.note.besucher';
+  const noteEl = $('note');
+  function noteScenes() {
+    const fir = (x, y, h) => `<path class="note-fir" d="M${x} ${y - h}L${r1(x + h * 0.3)} ${y}H${r1(x - h * 0.3)}Z"/>`;
+    const at = (x, y, k, art) => `<g transform="translate(${r1(x - 20 * k)} ${r1(y - 30 * k)}) scale(${k})">${art}</g>`;
+    $('noteStay').innerHTML = '<svg viewBox="0 0 336 112">' +
+      '<path class="note-far" d="M0 62Q70 40 150 54T336 44V112H0Z"/>' +
+      [[14, 64, 26], [34, 60, 34], [134, 60, 28], [152, 62, 38], [212, 60, 30], [300, 56, 36], [322, 56, 26]].map((f) => fir(...f)).join('') +
+      '<path class="note-near" d="M0 72Q90 56 180 66T336 58V112H0Z"/>' +
+      at(66, 99, 1.85, bearArt()) + at(165, 92, 1.42, BOARS) + at(272, 100, 1.75, SPRITES.swans) + '</svg>';
+    const stars = [[22, 16], [52, 32], [88, 12], [120, 26], [206, 14], [236, 34], [262, 12], [304, 24], [322, 10]]
+      .map(([x, y], i) => `<circle class="star${i % 3 ? '' : ' twinkle'}" cx="${x}" cy="${y}" r="${i % 2 ? 0.8 : 1.2}"/>`).join('');
+    $('noteVisit').innerHTML = '<svg viewBox="0 0 336 112">' +
+      '<path class="note-far" d="M0 58Q80 70 160 54T336 60V112H0Z"/>' +
+      [[196, 62, 30], [214, 62, 38], [280, 62, 34], [318, 64, 40], [20, 66, 38], [44, 66, 28]].map((f) => fir(...f)).join('') +
+      '<path class="note-near" d="M0 82Q60 60 120 66T230 84T336 78V112H0Z"/>' +
+      at(102, 86, 1.6, WOLF) + at(244, 104, 1.7, RACCOON) +
+      `<rect class="note-tint" width="336" height="112"/>${stars}<circle class="moon-glow" cx="166" cy="31" r="44"/><circle class="moon" cx="166" cy="31" r="16"/>` +
+      '<g class="a-blink"><circle class="note-eye" cx="311" cy="72" r="1.5"/><circle class="note-eye" cx="317.4" cy="72" r="1.5"/></g></svg>';
+  }
+  function closeNote() {
+    if (noteEl.hidden) return;
+    try { localStorage.setItem(NOTE_KEY, dayKey()); } catch (e) { /* fine */ }
+    sheetExit(noteEl);
+    noteEl.hidden = true;
+    setBackdrop(noteEl, false);
+  }
+  $('noteClose').addEventListener('click', closeNote);
+  // It waits for a calm moment: never over another card, never while the timer runs.
+  function maybeNote(delay) {
+    if (navigator.webdriver) return;
+    try { if (localStorage.getItem(NOTE_KEY)) return; } catch (e) { return; }
+    if (!Object.keys(state.days).length) return;
+    setTimeout(() => {
+      if (!noteEl.hidden || !recapEl.hidden || !sheet.hidden || !resumeBox.hidden || !confirmBox.hidden || !settings.hidden || !adventSheet.hidden || state.session && isRunning()) return;
+      noteScenes();
+      noteEl.hidden = false;
+      setBackdrop(noteEl, true);
+      $('noteCard').focus({ preventScroll: true });
     }, delay);
   }
 
@@ -12590,7 +13059,9 @@ html { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-i
   setInterval(tick, 200);
   connect();
   renderRecapCard();
-  maybeRecap(playIntro() ? 2900 : 900);
+  const firstLook = playIntro() ? 2900 : 900;
+  maybeRecap(firstLook);
+  maybeNote(firstLook);
 })();
 </script>
 
